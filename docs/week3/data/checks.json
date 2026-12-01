@@ -133,6 +133,20 @@
   "ok": true
  },
  {
+  "name": "mean journey among the stations that stay connected, before closing",
+  "how": "own BFS, all pairs",
+  "got": "2.68",
+  "want": "2.68",
+  "ok": true
+ },
+ {
+  "name": "closing Spider-Man removes only him from the largest SCC",
+  "how": "reachability sets via Hulk",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
   "name": "Spider-Man: share needing it",
   "how": "path counting vs closing it",
   "got": "0.116522",
@@ -256,6 +270,13 @@
   "how": "igraph vs networkx",
   "got": "True",
   "want": "True",
+  "ok": true
+ },
+ {
+  "name": "re-ranked betweenness with random tie-breaks: always the same split",
+  "how": "closures.py tie runs",
+  "got": "('63', '63')",
+  "want": "('63', '63')",
   "ok": true
  },
  {

@@ -142,6 +142,18 @@ def main():
           net["sm_close"]["cut"], 5 * (N - 1 - 5) + comb(5, 2))
     check("journeys that need Spider-Man (longer + cut)", "path counting: all shortest paths via him",
           need, net["sm_close"]["longer"] + net["sm_close"]["cut"])
+    # mean journey among the 271 that stay connected, before the closure: own BFS distances
+    main = [v for v in H if v != SPIDEY and v not in stranded]
+    m_before = sum(all_d[a][b] for a in main for b in main if a != b) / (len(main) * (len(main) - 1))
+    check("mean journey among the stations that stay connected, before closing", "own BFS, all pairs",
+          round(m_before, 2), float(net["headline"]["aspl_main_before"]))
+    # the largest strongly connected component loses only Spider-Man: as reachability sets
+    # (descendants and ancestors of a member), not nx.strongly_connected_components
+    scc = lambda D, v: (nx.descendants(D, v) | {v}) & (nx.ancestors(D, v) | {v})
+    G2 = G.copy()
+    G2.remove_node(SPIDEY)
+    check("closing Spider-Man removes only him from the largest SCC", "reachability sets via Hulk",
+          scc(G, SPIDEY) - scc(G2, "Hulk") == {SPIDEY} and len(scc(G2, "Hulk")) == int(net["headline"]["scc_after"]), True)
     # and the same for the whole disruption board
     for row in net["board"]:
         v = nodes[row["id"]]
@@ -171,6 +183,11 @@ def main():
     same = next((k for k, (a, b) in enumerate(zip(order, real["order"])) if a != b), len(order))
     check("re-ranked betweenness: same closing order up to the split", "igraph vs networkx",
           same >= real["half"], True)
+
+    # random tie-breaks never move the betweenness split (the page says "in all runs")
+    hc = clo["headline"]
+    check("re-ranked betweenness with random tie-breaks: always the same split", "closures.py tie runs",
+          (hc["tie_btw_lo"], hc["tie_btw_hi"]), (hc["half_btw_rerank"], hc["half_btw_rerank"]))
 
     # ---- 6. the null ------------------------------------------------------------------
     R = H.copy()

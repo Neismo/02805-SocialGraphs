@@ -21,7 +21,7 @@
   const fmt = (x) => x.toLocaleString("en-US");
 
   /* ------------------------------------------------------------------ graph */
-  let NET, CLO, nodes, outAdj, inAdj, undAdj, byLabel;
+  let NET, CLO, nodes, outAdj, inAdj, undAdj, byLabel, NET_IDX;
 
   function buildAdjacency(net) {
     const n = net.nodes.length;
@@ -56,7 +56,8 @@
   }
 
   /* One shortest route src -> dst, walking back from dst. Among equally short routes we
-     take the alphabetically first station at each step, so the answer is stable. */
+     take the alphabetically first station at each step back, so the answer is stable
+     (it is not necessarily the alphabetically first route read from the start). */
   function route(adjBack, res, dst) {
     if (res.dist[dst] < 0) return null;
     const path = [dst];
@@ -87,10 +88,50 @@
     return m ? [m[1], "(" + m[2] + ")"] : [l, ""];
   }
 
+  /* ============================================================ tooltip */
+  /* One small tooltip per figure. `rows` is a list: a string is a line of text, a pair
+     [label, value] is a label with its value right-aligned. The first entry is the title.
+     (x, y) is the anchor point in page coordinates; the tip sits beside it, inside the figure. */
+  function makeTip(host) {
+    host.classList.add("has-tip");
+    const tip = el("div", { class: "tip", role: "status", "aria-live": "polite" });
+    host.appendChild(tip);
+    return {
+      show(rows, x, y, above = false) {
+        tip.innerHTML = "";
+        rows.forEach((r, i) => {
+          if (i === 0) tip.appendChild(el("div", { class: "t" }, r));
+          else if (typeof r === "string") tip.appendChild(el("div", { class: "s" }, r));
+          else {
+            const d = el("div", { class: "r" + (r[2] ? " " + r[2] : "") });
+            d.append(el("span", {}, r[0]), el("b", {}, r[1]));
+            tip.appendChild(d);
+          }
+        });
+        tip.classList.add("on");
+        const hr = host.getBoundingClientRect();
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        const ax = x - hr.left, ay = y - hr.top;
+        let left = ax + 16, top = above ? ay - th - 22 : ay + 16;
+        if (left + tw > hr.width - 6) left = ax - tw - 16;
+        if (left < 6) left = Math.max(6, Math.min(hr.width - tw - 6, ax - tw / 2));
+        if (top + th > hr.height - 6) top = ay - th - 16;
+        if (top < 6) top = Math.min(hr.height - th - 6, ay + 22);
+        tip.style.left = left + "px";
+        tip.style.top = Math.max(6, top) + "px";
+      },
+      hide() { tip.classList.remove("on"); },
+    };
+  }
+
   /* ============================================================ hero map */
+  /* Hover, tap or tab to a station for its numbers; its line lights up and the rest dims.
+     Tapping pins the tooltip until you tap somewhere else. */
   function drawHeroMap() {
     const host = $("#hero-map");
     if (!host) return;
+    const fig = host.closest("figure");
+    const tip = makeTip(fig);
     const W = 960, H = 450;
     const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
       "aria-labelledby": "hero-map-title" });
@@ -111,8 +152,12 @@
     const far = NET.far.to_sm.slice().sort((a, b) => a.routes - b.routes);
     const order = [far[0], far[2], far[1]].filter(Boolean);
 
-    const gLines = sv("g"), gSt = sv("g"), gLab = sv("g");
-    svg.append(gLines, gSt, gLab);
+    const gLines = sv("g"), gSt = sv("g"), gLab = sv("g"), gHit = sv("g");
+    svg.append(gLines, gSt, gLab, gHit);
+    const tag = (e, line) => { e.dataset.line = line; return e; };
+    const pct = (x) => (100 * x).toFixed(1) + "%";
+    const linksOf = (id) => `Page links to ${nodes[id].o}, linked from ${nodes[id].i}`;
+    const hits = [];   // [x, y, line, rows]
 
     // the five single-track spurs (stranded if Spider-Man closes)
     const spurDirs = [[0, -1], [0.7071, -0.7071], [1, 0], [0.7071, 0.7071], [0, 1]];
@@ -120,29 +165,33 @@
     NET.sm_close.stranded.forEach((id, i) => {
       const [dx, dy] = spurDirs[i];
       const x = hub[0] + dx * spurLen[i], y = hub[1] + dy * spurLen[i];
-      gLines.appendChild(sv("line", { x1: hub[0], y1: hub[1], x2: x, y2: y,
-        stroke: "#8b8f98", "stroke-width": 7, "stroke-linecap": "round" }));
-      gSt.appendChild(sv("circle", { cx: x, cy: y, r: 8, fill: "#ffd23f", stroke: "#16181d", "stroke-width": 3 }));
+      gLines.appendChild(tag(sv("line", { x1: hub[0], y1: hub[1], x2: x, y2: y,
+        stroke: "#8b8f98", "stroke-width": 7, "stroke-linecap": "round" }), "spur" + i));
+      gSt.appendChild(tag(sv("circle", { cx: x, cy: y, r: 8, fill: "#ffd23f", stroke: "#16181d", "stroke-width": 3 }), "spur" + i));
       const [main, sub] = splitLabel(nodes[id].l);
       let tx = x, ty = y, anchor = "start";
       if (dx === 0) { anchor = "middle"; ty = dy < 0 ? y - 16 : y + 28; }
       else { tx = x + 14; ty = y + 5; }
-      const t = sv("text", { x: tx, y: ty, "text-anchor": anchor, class: "map-label" }, main);
-      gLab.appendChild(t);
-      if (sub) gLab.appendChild(sv("text", { x: tx, y: ty + 16, "text-anchor": anchor, class: "map-label small" }, sub));
+      gLab.appendChild(tag(sv("text", { x: tx, y: ty, "text-anchor": anchor, class: "map-label" }, main), "spur" + i));
+      if (sub) gLab.appendChild(tag(sv("text", { x: tx, y: ty + 16, "text-anchor": anchor, class: "map-label small" }, sub), "spur" + i));
+      hits.push([x, y, "spur" + i, [nodes[id].l, "Only track: Spider-Man, in either direction",
+        linksOf(id), "Close Spider-Man and it is stranded"]]);
     });
 
     order.forEach((f, li) => {
       const L = layouts[li];
-      gLines.appendChild(sv("polyline", { points: L.pts.map((p) => p.join(",")).join(" "),
-        fill: "none", stroke: colours[li], "stroke-width": 9, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      gLines.appendChild(tag(sv("polyline", { points: L.pts.map((p) => p.join(",")).join(" "),
+        fill: "none", stroke: colours[li], "stroke-width": 9, "stroke-linejoin": "round", "stroke-linecap": "round" }), "j" + li));
+      const start = nodes[f.route[0]].l;
+      const routes = f.routes === 1 ? "The only shortest route"
+        : `1 of ${f.routes} equally short routes (the planner may show another)`;
       f.route.slice(0, -1).forEach((id, k) => {
         const [x, y] = L.at[k];
         const terminus = k === 0;
         if (terminus) {
-          gSt.appendChild(sv("rect", { x: x - 4, y: y - 14, width: 8, height: 28, rx: 2, fill: colours[li] }));
+          gSt.appendChild(tag(sv("rect", { x: x - 4, y: y - 14, width: 8, height: 28, rx: 2, fill: colours[li] }), "j" + li));
         } else {
-          gSt.appendChild(sv("circle", { cx: x, cy: y, r: 7, fill: "#fff", stroke: colours[li], "stroke-width": 4 }));
+          gSt.appendChild(tag(sv("circle", { cx: x, cy: y, r: 7, fill: "#fff", stroke: colours[li], "stroke-width": 4 }), "j" + li));
         }
         const [main, sub] = splitLabel(nodes[id].l);
         const pos = L.lab[k];
@@ -155,13 +204,49 @@
           anchor = "end"; tx = x - 16; ty = fromBelow && sub ? y - 12 : y + 4;
         }
         if (k === 0) { anchor = "start"; tx = x - 6; }
-        gLab.appendChild(sv("text", { x: tx, y: ty, "text-anchor": anchor, class: "map-label" }, main));
-        if (sub) gLab.appendChild(sv("text", { x: tx, y: ty + 16, "text-anchor": anchor, class: "map-label small" }, sub));
+        gLab.appendChild(tag(sv("text", { x: tx, y: ty, "text-anchor": anchor, class: "map-label" }, main), "j" + li));
+        if (sub) gLab.appendChild(tag(sv("text", { x: tx, y: ty + 16, "text-anchor": anchor, class: "map-label small" }, sub), "j" + li));
+        hits.push([x, y, "j" + li, terminus
+          ? [nodes[id].l, `Start: ${f.stops} stops to Spider-Man, following the links`, linksOf(id), routes]
+          : [nodes[id].l, `Stop ${k} of ${f.stops} on ${start} → Spider-Man`, linksOf(id)]]);
       });
     });
     // the interchange itself
     gSt.appendChild(sv("circle", { cx: hub[0], cy: hub[1], r: 22, fill: "#fff", stroke: "#16181d", "stroke-width": 6 }));
     gLab.appendChild(sv("text", { x: hub[0] - 32, y: hub[1] - 14, "text-anchor": "end", class: "map-hub" }, nodes[NET.spidey].l));
+    const smRow = NET.board.find((r) => r.id === NET.spidey);
+    hits.push([hub[0], hub[1], "hub", [nodes[NET.spidey].l,
+      `${nodes[NET.spidey].k} two-way tracks`, linksOf(NET.spidey),
+      `Betweenness ${pct(smRow.b)} (the highest)`]]);
+
+    // invisible, finger-sized hit targets on top of everything
+    let pinned = null;
+    const highlight = (line) => svg.querySelectorAll("[data-line]").forEach((e) =>
+      e.classList.toggle("dim", line != null && line !== "hub" && e.dataset.line !== line));
+    const clear = () => { pinned = null; highlight(null); tip.hide(); };
+    hits.forEach(([x, y, line, rows]) => {
+      const c = sv("circle", { cx: x, cy: y, r: line === "hub" ? 28 : 20, class: "hit", tabindex: 0,
+        role: "button", "aria-label": rows.join(". ") });
+      const show = () => {
+        highlight(line);
+        const r = c.getBoundingClientRect();
+        tip.show(rows, r.left + r.width / 2, r.top + r.height / 2);
+      };
+      c.addEventListener("pointerover", () => { if (!pinned) show(); });
+      c.addEventListener("pointerout", () => { if (!pinned) { highlight(null); tip.hide(); } });
+      c.addEventListener("focus", show);
+      c.addEventListener("blur", () => { if (pinned !== c) { highlight(null); tip.hide(); } });
+      c.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pinned === c) { clear(); return; }
+        pinned = c; show();
+      });
+      gHit.appendChild(c);
+    });
+    // tap anywhere else (or scroll the map) to let go
+    document.addEventListener("click", (e) => { if (pinned && !svg.contains(e.target)) clear(); });
+    svg.addEventListener("click", (e) => { if (!e.target.classList.contains("hit")) clear(); });
+    host.addEventListener("scroll", () => { if (pinned) clear(); }, { passive: true });
     host.appendChild(svg);
     // on a phone the map scrolls sideways: start with the interchange in view
     requestAnimationFrame(() => {
@@ -260,7 +345,7 @@
       summary.textContent = `${n} stop${n === 1 ? "" : "s"}`;
       const how = mode === "one" ? "following the links as written on each page" : "on two-way tracks";
       summary.appendChild(el("span", { class: "why" },
-        `${how}; ${fmt(s)} equally short route${s === 1 ? "" : "s"}${s > 1 ? " (showing the alphabetically first)" : ""}.`));
+        `${how}; ${fmt(s)} equally short route${s === 1 ? "" : "s"}${s > 1 ? " (showing one of them)" : ""}.`));
     }
     out.appendChild(summary);
 
@@ -369,33 +454,68 @@
   }
 
   /* ===================================================== closures chart */
+  /* Lines are the six closing orders on the real network (the four fixed lists start
+     hidden); bands are the two ensembles. Click a legend entry to show or hide it, hover or
+     tap (or drag) on the chart for exact values, and zoom the x-axis onto the split. */
   const SERIES = [
-    { key: "betweenness_rerank", name: "Betweenness, re-ranked after each closure", colour: "#257de0" },
-    { key: "degree_rerank", name: "Degree, re-ranked after each closure", colour: "#f47230" },
+    { key: "betweenness_rerank", name: "Betweenness, re-ranked", colour: "#257de0", w: 2.5 },
+    { key: "degree_rerank", name: "Degree, re-ranked", colour: "#f47230", w: 2.5 },
+    { key: "degree_fixed", name: "Degree, fixed list", colour: "#6a4ce2", w: 1.75 },
+    { key: "betweenness_fixed", name: "Betweenness, fixed list", colour: "#008a17", w: 1.75 },
+    { key: "pagerank_fixed", name: "PageRank, fixed list", colour: "#ec4647", w: 1.75 },
+    { key: "closeness_fixed", name: "Closeness, fixed list", colour: "#a36f00", w: 1.75 },
   ];
-  const XMAX = 180;
+  const BANDS = [
+    { key: "null_btw", name: "Betweenness, re-ranked, shuffles", colour: "#257de0", fill: 0.13, dash: "6 5" },
+    { key: "random", name: "Random order", colour: "#8b8f98", fill: 0.18 },
+  ];
+  const RANGES = { all: [0, 180], split: [40, 110] };
+  const shown = new Set(["betweenness_rerank", "degree_rerank", "null_btw", "random"]);
+  let dom = RANGES.all;
   let chartK = 0;
+  let chartTip = null;
+  const mean = (a) => a.reduce((p, c) => p + c, 0) / a.length;
+  const num = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+
+  function tipRows(k) {
+    const lab = (id) => nodes[NET_IDX.get(id)].l;
+    const rows = [k ? `After ${k} closure${k === 1 ? "" : "s"}` : "Nothing closed yet",
+      "Stations in the largest connected piece:"];
+    SERIES.filter((s) => shown.has(s.key)).forEach((s) => {
+      const L = CLO.lines[s.key];
+      rows.push([s.name, String(L.sizes[k])]);
+      if (k) rows.push([`closed #${k}: ${lab(L.order[k - 1])}` + (k === L.half ? " (first below half)" : ""), "", "sub"]);
+    });
+    BANDS.filter((b) => shown.has(b.key)).forEach((b) => {
+      const B = CLO[b.key];
+      rows.push([b.name + ", mean", B.mean[k].toFixed(1)]);
+      rows.push([`5–95%: ${num(B.lo[k])}–${num(B.hi[k])}`, "", "sub"]);
+    });
+    return rows;
+  }
 
   function drawChart() {
     const host = $("#chart");
     if (!host) return;
     host.innerHTML = "";
-    const W = Math.max(320, host.clientWidth);
+    const W = Math.max(300, host.clientWidth);
     const narrow = W < 560;
     const H = Math.round(Math.min(460, Math.max(320, W * 0.56)));
     const m = { l: narrow ? 40 : 52, r: narrow ? 12 : 24, t: 14, b: 44 };
     const N = CLO.N;
-    const x = (k) => m.l + (k / XMAX) * (W - m.l - m.r);
+    const [x0, x1] = dom;
+    const x = (k) => m.l + ((k - x0) / (x1 - x0)) * (W - m.l - m.r);
     const y = (s) => m.t + (1 - s / 280) * (H - m.t - m.b);
     const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
-      "aria-label": "Stations still in the largest connected piece, against the number of stations closed, for four closing orders." });
+      "aria-label": "Stations still in the largest connected piece, against the number of stations closed, for each closing order." });
     const ax = sv("g", { class: "axis" });
     for (let s = 0; s <= 250; s += 50) {
       ax.appendChild(sv("line", { x1: m.l, x2: W - m.r, y1: y(s), y2: y(s), class: s === 0 ? "base" : "" }));
       ax.appendChild(sv("text", { x: m.l - 8, y: y(s) + 4, "text-anchor": "end" }, String(s)));
     }
-    const step = narrow ? 40 : 20;
-    for (let k = 0; k <= XMAX; k += step) {
+    const span = x1 - x0;
+    const step = span > 100 ? (narrow ? 40 : 20) : (narrow ? 20 : 10);
+    for (let k = Math.ceil(x0 / step) * step; k <= x1; k += step) {
       ax.appendChild(sv("text", { x: x(k), y: H - m.b + 20, "text-anchor": "middle" }, String(k)));
     }
     ax.appendChild(sv("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, "stations closed"));
@@ -403,34 +523,35 @@
     // half-the-network reference
     svg.appendChild(sv("line", { x1: m.l, x2: W - m.r, y1: y(N / 2), y2: y(N / 2), stroke: "#16181d", "stroke-width": 1 }));
 
-    const area = (lo, hi) => {
-      let d = "";
-      for (let k = 0; k <= XMAX; k++) d += (k ? "L" : "M") + x(k) + "," + y(hi[k]);
-      for (let k = XMAX; k >= 0; k--) d += "L" + x(k) + "," + y(lo[k]);
-      return d + "Z";
-    };
-    const line = (arr) => {
-      let d = "";
-      for (let k = 0; k <= XMAX; k++) d += (k ? "L" : "M") + x(k) + "," + y(arr[k]);
-      return d;
-    };
-    svg.appendChild(sv("path", { d: area(CLO.random.lo, CLO.random.hi), fill: "#8b8f98", opacity: 0.18 }));
-    svg.appendChild(sv("path", { d: line(CLO.random.mean), fill: "none", stroke: "#8b8f98", "stroke-width": 2 }));
-    svg.appendChild(sv("path", { d: area(CLO.null_btw.lo, CLO.null_btw.hi), fill: "#257de0", opacity: 0.13 }));
-    svg.appendChild(sv("path", { d: line(CLO.null_btw.mean), fill: "none", stroke: "#257de0", "stroke-width": 2, "stroke-dasharray": "6 5" }));
-    SERIES.slice().reverse().forEach((s) => {
-      svg.appendChild(sv("path", { d: line(CLO.lines[s.key].sizes), fill: "none", stroke: s.colour,
-        "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    const ks = [];
+    for (let k = x0; k <= x1; k++) ks.push(k);
+    const path = (arr) => ks.map((k, i) => (i ? "L" : "M") + x(k) + "," + y(arr[k])).join("");
+    const area = (lo, hi) => path(hi) + ks.slice().reverse().map((k) => "L" + x(k) + "," + y(lo[k])).join("") + "Z";
+    BANDS.slice().reverse().forEach((b) => {
+      if (!shown.has(b.key)) return;
+      const B = CLO[b.key];
+      svg.appendChild(sv("path", { d: area(B.lo, B.hi), fill: b.colour, opacity: b.fill }));
+      svg.appendChild(sv("path", { d: path(B.mean), fill: "none", stroke: b.colour, "stroke-width": 2,
+        "stroke-dasharray": b.dash || "" }));
     });
-    // split-in-half markers (interchange circles) with their closure counts
-    const mean = (a) => a.reduce((p, c) => p + c, 0) / a.length;
-    const marks = [
-      { k: CLO.lines.betweenness_rerank.half, c: "#257de0", lab: String(CLO.lines.betweenness_rerank.half), dy: 22, anchor: "end", dx: -6 },
-      { k: CLO.lines.degree_rerank.half, c: "#f47230", lab: String(CLO.lines.degree_rerank.half), dy: 22, anchor: "start", dx: 6 },
-      { k: mean(CLO.null_btw.half), c: "#257de0", lab: "", dy: 0, anchor: "middle", dx: 0, ghost: true },   // value in the legend
-      { k: mean(CLO.random.half), c: "#8b8f98", lab: mean(CLO.random.half).toFixed(0), dy: -12, anchor: "middle", dx: 0 },
-    ];
-    marks.forEach((mk) => {
+    SERIES.slice().reverse().forEach((s) => {
+      if (!shown.has(s.key)) return;
+      svg.appendChild(sv("path", { d: path(CLO.lines[s.key].sizes), fill: "none", stroke: s.colour,
+        "stroke-width": s.w, "stroke-linejoin": "round" }));
+    });
+    // split-in-half markers (interchange circles); the two re-ranked lines get their count
+    const marks = [];
+    SERIES.forEach((s) => {
+      if (!shown.has(s.key)) return;
+      const k = CLO.lines[s.key].half;
+      const lab = s.key === "betweenness_rerank" ? { dy: 22, anchor: "end", dx: -6 }
+        : s.key === "degree_rerank" ? { dy: 22, anchor: "start", dx: 6 } : null;
+      marks.push({ k, c: s.colour, lab: lab && String(k), ...(lab || {}) });
+    });
+    if (shown.has("null_btw")) marks.push({ k: mean(CLO.null_btw.half), c: "#257de0", ghost: true });
+    if (shown.has("random")) marks.push({ k: mean(CLO.random.half), c: "#8b8f98",
+      lab: mean(CLO.random.half).toFixed(0), dy: -12, anchor: "middle", dx: 0 });
+    marks.filter((mk) => mk.k >= x0 && mk.k <= x1).forEach((mk) => {
       svg.appendChild(sv("circle", { cx: x(mk.k), cy: y(N / 2), r: 6, fill: "#fff",
         stroke: mk.c, "stroke-width": 3, "stroke-dasharray": mk.ghost ? "3 2" : "" }));
       if (mk.lab) svg.appendChild(sv("text", { x: x(mk.k) + mk.dx, y: y(N / 2) + mk.dy, "text-anchor": mk.anchor, class: "lbl" }, mk.lab));
@@ -438,27 +559,69 @@
     // cursor
     const cur = sv("g");
     svg.appendChild(cur);
+    // hit area for hover, tap and horizontal drag (vertical swipes still scroll the page)
+    const hit = sv("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b,
+      fill: "transparent", class: "hitarea" });
+    svg.appendChild(hit);
     host.appendChild(svg);
     const drawCursor = () => {
       cur.innerHTML = "";
+      if (chartK < x0 || chartK > x1) return;
       cur.appendChild(sv("line", { x1: x(chartK), x2: x(chartK), y1: m.t, y2: H - m.b, stroke: "#16181d", "stroke-width": 1, opacity: 0.5 }));
-      const pts = [
-        [CLO.lines.betweenness_rerank.sizes[chartK], "#257de0"],
-        [CLO.lines.degree_rerank.sizes[chartK], "#f47230"],
-        [CLO.random.mean[chartK], "#8b8f98"],
-      ];
+      const pts = SERIES.filter((s) => shown.has(s.key)).map((s) => [CLO.lines[s.key].sizes[chartK], s.colour])
+        .concat(BANDS.filter((b) => shown.has(b.key)).map((b) => [CLO[b.key].mean[chartK], b.colour]));
       pts.forEach(([s, c]) => cur.appendChild(sv("circle", { cx: x(chartK), cy: y(s), r: 5, fill: c, stroke: "#fff", "stroke-width": 2 })));
     };
+    const kAt = (e) => {
+      const r = svg.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (W / r.width);
+      return Math.max(x0, Math.min(x1, Math.round(x0 + ((px - m.l) / (W - m.l - m.r)) * (x1 - x0))));
+    };
+    const point = (e) => {
+      setK(kAt(e));
+      chartTip.show(tipRows(chartK), e.clientX, e.clientY, e.pointerType === "touch");
+    };
+    hit.addEventListener("pointermove", point);
+    hit.addEventListener("pointerdown", point);
+    hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") chartTip.hide(); });
     drawCursor();
     host._drawCursor = drawCursor;
+  }
+
+  let setK = () => {};
+
+  function setupChartControls() {
+    const fig = $("#chart") && $("#chart").closest("figure");
+    if (!fig) return;
+    chartTip = makeTip(fig);
+    // a tap outside the chart lets the tooltip go
+    document.addEventListener("pointerdown", (e) => { if (!$("#chart").contains(e.target)) chartTip.hide(); });
+    fig.querySelectorAll("[data-series]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(shown.has(b.dataset.series)));
+      b.addEventListener("click", () => {
+        const k = b.dataset.series;
+        if (shown.has(k)) shown.delete(k); else shown.add(k);
+        b.setAttribute("aria-pressed", String(shown.has(k)));
+        chartTip.hide();
+        drawChart();
+      });
+    });
+    fig.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
+      dom = RANGES[b.dataset.range];
+      fig.querySelectorAll("[data-range]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      const input = $("#k");
+      input.min = dom[0]; input.max = dom[1];
+      chartTip.hide();
+      drawChart();
+      setK(Math.max(dom[0], Math.min(dom[1], chartK)));
+    }));
   }
 
   function setupSlider() {
     const input = $("#k"), outp = $("#k-out");
     if (!input) return;
-    input.max = XMAX;
+    input.min = dom[0]; input.max = dom[1];
     chartK = CLO.lines.betweenness_rerank.half;   // open on the moment it splits in half
-    const byId = new Map(nodes.map((n, i) => [n.id, n.l]));
     const update = () => {
       chartK = +input.value;
       outp.value = chartK;
@@ -470,15 +633,16 @@
         r.append(el("span", { class: "k" }, k), el("span", { class: "v big" }, v), el("span", { class: "n" }, n));
         rows.appendChild(r);
       };
-      SERIES.forEach((s) => {
+      SERIES.slice(0, 2).forEach((s) => {
         const L = CLO.lines[s.key];
-        const last = chartK ? byId.get(L.order[chartK - 1]) : "—";
-        add(s.name, fmt(L.sizes[chartK]), chartK ? `closure #${chartK}: ${last}` : "nothing closed yet");
+        const last = chartK ? nodes[NET_IDX.get(L.order[chartK - 1])].l : "—";
+        add(s.name + " after each closure", fmt(L.sizes[chartK]), chartK ? `closure #${chartK}: ${last}` : "nothing closed yet");
       });
       add("Betweenness, re-ranked, on shuffled networks", CLO.null_btw.mean[chartK].toFixed(1), `mean of ${CLO.null_btw.half.length} shuffles`);
       add("Random order", CLO.random.mean[chartK].toFixed(1), `mean of ${fmt(CLO.random.half.length)} orders`);
     };
-    input.addEventListener("input", update);
+    setK = (k) => { input.value = k; update(); };
+    input.addEventListener("input", () => { chartTip && chartTip.hide(); update(); });
     input.value = chartK;
     update();
   }
@@ -490,6 +654,7 @@
       fetch("data/closures.json").then((r) => r.json()),
     ]);
     NET = net; CLO = clo; nodes = net.nodes;
+    NET_IDX = new Map(nodes.map((n, i) => [n.id, i]));
     ({ out: outAdj, inn: inAdj, und: undAdj } = buildAdjacency(net));
     byLabel = new Map(nodes.map((n, i) => [n.l.toLowerCase(), i]));
     Object.assign(window.metro, { net, outAdj, inAdj, undAdj, ready: true });
@@ -498,6 +663,7 @@
     drawBoard();
     drawPieces();
     drawChart();
+    setupChartControls();
     setupSlider();
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(drawChart, 120); });

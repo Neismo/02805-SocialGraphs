@@ -58,8 +58,12 @@ def journeys_through(H, v, before):
     main = max(nx.connected_components(K), key=len)
     stranded = sorted(n for n in K if n not in main)
     pairs = same + longer + cut
+    # mean journey among the stations that stay connected, before and after: the same
+    # pairs both times, so the difference is the closure's effect alone
+    aspl_before = (sum(before[a][b] for a, b in itertools.permutations(main, 2))
+                   / (len(main) * (len(main) - 1)))
     return dict(same=same, longer=longer, cut=cut, pairs=pairs, extra=dict(extra),
-                stranded=stranded, main=len(main),
+                stranded=stranded, main=len(main), aspl_before=aspl_before,
                 aspl_after=nx.average_shortest_path_length(K.subgraph(main)))
 
 
@@ -164,7 +168,7 @@ def main():
         "sm_longer_by1": f"{sm['extra'].get(1, 0):,}",
         "sm_cut": f"{sm['cut']:,}", "sm_cut_pct": pct(sm["cut"] / sm["pairs"]),
         "sm_stranded": f"{len(sm['stranded'])}", "sm_main": f"{sm['main']}",
-        "aspl_after": f"{sm['aspl_after']:.2f}",
+        "aspl_main_before": f"{sm['aspl_before']:.2f}", "aspl_after": f"{sm['aspl_after']:.2f}",
         "scc_before": f"{scc_before}", "scc_after": f"{scc_after}",
         "strand2_name": labels[strand_rank[1]["id"]], "strand2_n": f"{strand_rank[1]['stranded']}",
         "need_top_name": labels[need_rank[0]["id"]],

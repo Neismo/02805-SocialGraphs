@@ -17,6 +17,8 @@ Closure orders ("lines"):
   re-ranked    after every closure, recompute the measure on what is left and close
                the new top station (greedy; it finds the next bridge once the hubs are gone)
 Ties in a score are broken alphabetically by page title, so every run is identical.
+Degree has many ties, so we also re-run both re-ranked attacks with random tie-breaks
+(TIE_RUNS_*) to see how much the halving point depends on that convention.
 
 Compared to what: the same re-ranked attacks on SHUFFLES degree-preserving shuffles of
 the giant component (week 2's null: every station keeps its number of tracks, who
@@ -29,37 +31,47 @@ import numpy as np
 
 from marvel import giant, load, write
 
-SHUFFLES = 100          # null ensemble; the halving point's spread is ~2 closures, so
-                        # 100 runs pin its mean to about +-0.25
+SHUFFLES = 100          # null ensemble; the halving point's spread is ~3 closures, so
+                        # 100 runs pin its mean to about +-0.3
 SWAPS_PER_EDGE = 10     # week 2's rule: ten times the number of links in swaps
 RANDOM_ORDERS = 1000    # random closure orders; cheap, so many
 DIVERGE = 10            # "the two re-ranked lines part" = first closure where their
                         # largest pieces differ by at least this many stations
 SEED = 2026             # random orders: numpy seed. Shuffle i uses seed i.
 PAGERANK_ALPHA = 0.85   # the course's convention: follow a link with prob. 0.85
+TIE_RUNS_DEG = 200      # re-ranked degree with random tie-breaks (cheap, so many)
+TIE_RUNS_BTW = 20       # re-ranked betweenness with random tie-breaks (slow; ties are rare)
+OVERLAP = 50            # "how alike are the two re-ranked orders": shared stations in the first 50
 
 
 def gcc_size(K):
     return max((len(c) for c in nx.connected_components(K)), default=0)
 
 
-def attack(H, score, rerank):
-    """Close stations by `score`; return (closing order, largest-piece size after k closures)."""
+def attack(H, score, rerank, tie=None, stop_below=None):
+    """Close stations by `score`; return (closing order, largest-piece size after k closures).
+
+    tie: station -> tie-break key (default: the page title, i.e. alphabetical).
+    stop_below: stop as soon as the largest piece is smaller than this (None = close all).
+    """
+    tie = tie or {n: n for n in H}
     K = H.copy()
     sizes = [gcc_size(K)]
     order = []
     if not rerank:
         s = score(K)
-        fixed = sorted(K, key=lambda n: (-s[n], n))
+        fixed = sorted(K, key=lambda n: (-s[n], tie[n]))
     while K.number_of_nodes():
         if rerank:
             s = score(K)
-            v = min(K, key=lambda n: (-s[n], n))
+            v = min(K, key=lambda n: (-s[n], tie[n]))
         else:
             v = fixed[len(order)]
         K.remove_node(v)
         order.append(v)
         sizes.append(gcc_size(K))
+        if stop_below is not None and sizes[-1] < stop_below:
+            break
     return order, sizes
 
 
@@ -110,6 +122,22 @@ DEG = lambda K: dict(K.degree())
 BTW = nx.betweenness_centrality
 
 
+def BTW_ROUNDED(K):
+    # rounded so that equal betweenness computed in a different summation order still ties
+    return {n: round(b, 9) for n, b in nx.betweenness_centrality(K).items()}
+
+
+def tie_run(args):
+    """One re-ranked attack on the real network with random tie-breaks; returns the halving point."""
+    kind, seed = args
+    H = giant(load()[0])
+    rng = np.random.default_rng(seed)
+    tie = dict(zip(sorted(H), rng.permutation(len(H)).tolist()))
+    score = DEG if kind == "deg" else BTW_ROUNDED
+    _, sizes = attack(H, score, rerank=True, tie=tie, stop_below=len(H) / 2)
+    return halving(sizes, len(H))
+
+
 def null_run(seed):
     H = giant(load()[0])
     R = H.copy()
@@ -152,6 +180,11 @@ def main():
 
     with ProcessPoolExecutor() as ex:
         null = list(ex.map(null_run, range(SHUFFLES)))
+        # tie-break sensitivity: seeds SEED+1 .. so they do not reuse the random orders' stream
+        tie_deg = np.array(list(ex.map(tie_run, [("deg", SEED + 1 + i) for i in range(TIE_RUNS_DEG)])))
+        tie_btw = np.array(list(ex.map(tie_run, [("btw", SEED + 1001 + i) for i in range(TIE_RUNS_BTW)])))
+    print(f"random tie-breaks: degree re-ranked {tie_deg.mean():.1f} ({tie_deg.min()}-{tie_deg.max()}) over "
+          f"{TIE_RUNS_DEG}; betweenness re-ranked {tie_btw.min()}-{tie_btw.max()} over {TIE_RUNS_BTW}")
     nb = np.array([r["btw"] for r in null])
     nd = np.array([r["deg"] for r in null])
     nb_half = np.array([halving(c, N) for c in nb])
@@ -185,6 +218,19 @@ def main():
     diverge = next(k for k in range(N + 1)
                    if abs(real_b["sizes"][k] - out["degree_rerank"]["sizes"][k]) >= DIVERGE)
     starts = [r["btw"][0] for r in null]
+    # the degree-minus-betweenness gap, shuffle by shuffle (paired: same shuffle, both attacks)
+    gap = nd_half - nb_half
+    gap_real = out["degree_rerank"]["half"] - real_b["half"]
+    print(f"gap per shuffle: {gap.mean():.1f} +- {gap.std(ddof=1):.1f} (min {gap.min()}, max {gap.max()}); "
+          f"real {gap_real}; shuffles with gap >= real: {(gap >= gap_real).sum()}; betweenness no better: {(gap <= 0).sum()}")
+    # how alike are the orders? common opening of all six, and overlap of the two re-ranked ones
+    orders = [v["order"] for v in out.values()]
+    common_open = next(k for k in range(N) if len({o[k] for o in orders}) > 1)
+    rr = [out["betweenness_rerank"]["order"], out["degree_rerank"]["order"]]
+    rerank_open = next(k for k in range(N) if rr[0][k] != rr[1][k])
+    rerank_overlap = len(set(rr[0][:OVERLAP]) & set(rr[1][:OVERLAP]))
+    print(f"all six orders open with the same {common_open}; re-ranked: same first {rerank_open}, "
+          f"{rerank_overlap} shared in the first {OVERLAP}")
 
     band = lambda a: dict(mean=np.round(a.mean(0), 2).tolist(),
                           lo=np.percentile(a, 5, axis=0).tolist(),
@@ -213,7 +259,15 @@ def main():
         "shuffles": f"{SHUFFLES}", "random_orders": f"{RANDOM_ORDERS:,}",
         "shuffles_connected": f"{sum(r['connected'] for r in null)}",
         "gap_real": f"{out['degree_rerank']['half'] - real_b['half']}",
-        "gap_null": f"{nd_half.mean() - nb_half.mean():.1f}",
+        "gap_null": f"{gap.mean():.1f}", "gap_null_sd": f"{gap.std(ddof=1):.1f}",
+        "gap_null_ge_real": f"{int((gap >= gap_real).sum())}",
+        "gap_null_le0": f"{int((gap <= 0).sum())}",
+        "tie_runs_deg": f"{TIE_RUNS_DEG}", "tie_runs_btw": f"{TIE_RUNS_BTW}",
+        "tie_deg_lo": f"{tie_deg.min()}", "tie_deg_hi": f"{tie_deg.max()}",
+        "tie_btw_lo": f"{tie_btw.min()}", "tie_btw_hi": f"{tie_btw.max()}",
+        "gap_tie_lo": f"{tie_deg.min() - tie_btw.max()}", "gap_tie_hi": f"{tie_deg.max() - tie_btw.min()}",
+        "common_open": f"{common_open}", "rerank_open": f"{rerank_open}",
+        "rerank_overlap": f"{rerank_overlap}", "overlap_n": f"{OVERLAP}",
         "R_null_sd": f"{nb_R.std(ddof=1):.3f}",
         "tri_real": f"{sum(nx.triangles(H).values()) // 3:,}",
         "tri_null": f"{np.mean([r['triangles'] for r in null]):,.0f}",

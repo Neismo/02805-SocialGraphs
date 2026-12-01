@@ -44,7 +44,7 @@ def load():
 def label(node_id):
     """Station sign for a page: its title, minus a generic disambiguator.
 
-    We label by page title (node_id), not by the node file's `name` column: for 4 rows
+    We label by page title (node_id), not by the node file's `name` column: for 5 rows
     the two disagree (e.g. Phoenix_Force is named "Phoenix (Guardians of the Galaxy)"),
     and the links point at the node_id's page. journeys.py counts these rows.
     """
