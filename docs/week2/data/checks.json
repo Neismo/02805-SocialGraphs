@@ -1,0 +1,216 @@
+{
+ "n_side": 200,
+ "n_repro": 20,
+ "real_values": [
+  {
+   "id": "reciprocity",
+   "networkx": 0.3923766816143498,
+   "independent": 0.3923766816143498,
+   "abs_diff": 0.0
+  },
+  {
+   "id": "clustering",
+   "networkx": 0.3074542597648072,
+   "independent": 0.3074542597648072,
+   "abs_diff": 0.0
+  },
+  {
+   "id": "stranded",
+   "networkx": 9,
+   "independent": 9,
+   "abs_diff": 0
+  },
+  {
+   "id": "distance",
+   "networkx": 2.674331606759797,
+   "independent": 2.674331606759797,
+   "abs_diff": 0.0
+  },
+  {
+   "id": "assortativity",
+   "networkx": -0.0976926464912125,
+   "independent": -0.09769264649121272,
+   "abs_diff": 2.220446049250313e-16
+  },
+  {
+   "id": "friend_degree",
+   "networkx": 24.22328668145838,
+   "independent": 24.22328668145838,
+   "abs_diff": 0.0
+  },
+  {
+   "id": "hub_share",
+   "networkx": 0.07391910739191074,
+   "independent": 0.07391910739191074,
+   "abs_diff": 0.0
+  },
+  {
+   "id": "isolates",
+   "networkx": 17,
+   "independent": 17,
+   "abs_diff": 0
+  }
+ ],
+ "triangles": {
+  "numpy_trace": 1839,
+  "networkx": 1839
+ },
+ "transitivity": 0.18249479011610598,
+ "hand_counts": {
+  "edge_rows": 1784,
+  "node_rows": 303,
+  "distinct_undirected_links": 1434,
+  "hub": "Spider-Man",
+  "hub_distinct_neighbours": 106,
+  "isolates_in_no_edge_row": 17,
+  "island_rows_touching": 22,
+  "island_rows_leaving": 0
+ },
+ "reproduce_from_seeds": {
+  "shuffles": 20,
+  "stored_decimals": 6,
+  "max_abs_diff": {
+   "reciprocity": 0.0,
+   "clustering": 0.0,
+   "stranded": 0.0,
+   "distance": 0.0,
+   "assortativity": 0.0,
+   "friend_degree": 0.0,
+   "hub_share": 0.0,
+   "isolates": 0.0
+  }
+ },
+ "second_road": {
+  "analytic_reciprocity": 0.05628188110556977,
+  "config_clustering": {
+   "mean": 0.10225950716111543,
+   "sd": 0.008301630942368835,
+   "n": 200
+  },
+  "config_links_lost": {
+   "mean": 101.61,
+   "sd": 8.408412872544728,
+   "n": 200
+  },
+  "config_lost_on_top10_hubs": {
+   "mean": 0.4262632717173576,
+   "sd": 0.03314844496808381,
+   "n": 200
+  },
+  "swap_clustering": {
+   "mean": 0.14305557857186602,
+   "sd": 0.0084379248122465
+  },
+  "directed_config_reciprocity": {
+   "mean": 0.051469511120374616,
+   "sd": 0.007132769828674231,
+   "n": 200
+  },
+  "directed_config_links_lost": {
+   "mean": 99.735,
+   "sd": 8.575691659404852,
+   "n": 200
+  },
+  "nx_3edge_swap_reciprocity": {
+   "mean": 0.0634304932735426,
+   "sd": 0.007500107828214108,
+   "n": 200
+  },
+  "swap_reciprocity": {
+   "mean": 0.057431614349775784,
+   "sd": 0.006899168303896977
+  }
+ },
+ "twenty_x_m": {
+  "clustering": {
+   "mean": 0.14347308904131587,
+   "sd": 0.00887386725972117,
+   "n": 200
+  },
+  "reciprocity": {
+   "mean": 0.05780269058295964,
+   "sd": 0.00697594133906011,
+   "n": 200
+  },
+  "assortativity": {
+   "mean": -0.11955831747660546,
+   "sd": 0.012122991852879727,
+   "n": 200
+  },
+  "kept_undirected": {
+   "mean": 0.15002092050209204,
+   "sd": 0.0076241367564112645,
+   "n": 200
+  },
+  "kept_undirected_10x": 0.14925174337517433
+ },
+ "course": [
+  {
+   "what": "undirected links",
+   "course": "1,434",
+   "ours": 1434
+  },
+  {
+   "what": "reciprocity",
+   "course": "39%",
+   "ours": 0.3923766816143498
+  },
+  {
+   "what": "average clustering, whole network",
+   "course": "0.31",
+   "ours": 0.3074542597648072
+  },
+  {
+   "what": "transitivity",
+   "course": "0.18",
+   "ours": 0.18249479011610598
+  },
+  {
+   "what": "mean distance, giant component",
+   "course": "2.7",
+   "ours": 2.674331606759797
+  },
+  {
+   "what": "Spider-Man's degree",
+   "course": "106",
+   "ours": 106
+  },
+  {
+   "what": "clustering, giant component (277 nodes)",
+   "course": "0.32",
+   "ours": 0.31994695803394674
+  },
+  {
+   "what": "shuffled clustering, giant component",
+   "course": "0.155 \u00b1 0.009",
+   "ours": "0.156 \u00b1 0.009"
+  },
+  {
+   "what": "z-score of real clustering, giant component",
+   "course": "eighteen",
+   "ours": 19.174593067473822
+  },
+  {
+   "what": "mean degree of a random character",
+   "course": "about 10",
+   "ours": 10.027972027972028
+  },
+  {
+   "what": "mean degree of a random friend",
+   "course": "about 25",
+   "ours": 24.22328668145838
+  },
+  {
+   "what": "friend at least as connected",
+   "course": "three out of four",
+   "ours": 0.7528865210007157
+  }
+ ],
+ "island_text": {
+  "island_pages_mentioning_morituri": 9,
+  "island_pages": 9,
+  "other_pages_mentioning_morituri": [
+   "Silencer (comics)"
+  ]
+ }
+}
