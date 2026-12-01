@@ -5,7 +5,7 @@ ends with one post on our public site: take the week's tools to the shared playg
 dataset and write up what we found.
 
 **Authors:**
-- **Noah Ruy** (`s244207`)
+- **Noah** (`s224207`)
 - **Oliver** (`s194591`)
 
 ---
