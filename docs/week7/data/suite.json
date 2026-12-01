@@ -213,6 +213,46 @@
    "n": 54
   }
  },
+ "attack_totals_wiki_as_neu": {
+  "labmt": {
+   "pass": 13,
+   "n": 58
+  },
+  "vader": {
+   "pass": 20,
+   "n": 58
+  },
+  "distilbert": {
+   "pass": 38,
+   "n": 58
+  },
+  "roberta": {
+   "pass": 36,
+   "n": 58
+  }
+ },
+ "blind_second_labelling": {
+  "n": 68,
+  "agree": 66,
+  "differ": [
+   {
+    "id": "R2",
+    "ours": "pos",
+    "blind": "neu"
+   },
+   {
+    "id": "R3",
+    "ours": "pos",
+    "blind": "neu"
+   }
+  ],
+  "wiki_n": 8,
+  "wiki_hesitated_pos_neu": 8,
+  "hesitated_elsewhere": [
+   "NG8",
+   "PS1"
+  ]
+ },
  "items": [
   {
    "id": "C1",

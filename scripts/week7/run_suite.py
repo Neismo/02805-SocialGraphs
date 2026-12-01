@@ -11,6 +11,7 @@
     uv run scripts/week7/run_suite.py
 
 Reads  scripts/week7/attack_suite.tsv  (committed before any model ever saw it)
+       scripts/week7/blind_labels.tsv  (a second, blind labelling of the same sentences, made later)
 Writes docs/week7/data/suite.json      (every sentence, every score, the pass/fail matrix)
 """
 
@@ -70,6 +71,31 @@ def main() -> None:
     two_class_fair = [it for it in attacks if it["category"] != "PLOT.narration"]
     totals_excl_narration = {key: {"pass": sum(it[key]["pass"] for it in two_class_fair),
                                    "n": len(two_class_fair)} for key in INSTRUMENTS}
+    # Sensitivity to the one construct call we are least sure of: WIKI.rank rows report someone
+    # else's praise (a poll, an award). Read strictly as "the writer's own stance" they are neu.
+    # Same attacks, same model outputs; only the expected label of those 8 rows changes.
+    def passes_if_wiki_neu(it, key):
+        if it["category"] == "WIKI.rank":
+            return it[key]["label"] == "neu"
+        return it[key]["pass"]
+    totals_wiki_as_neu = {key: {"pass": sum(passes_if_wiki_neu(it, key) for it in attacks), "n": len(attacks)}
+                          for key in INSTRUMENTS}
+
+    # A second, blind labelling of the same 68 sentences (blind_labels.tsv, made after the run;
+    # see its header for how). Agreement is counted on every row against our expected label.
+    with open(HERE / "blind_labels.tsv", encoding="utf-8") as f:
+        blind = {r["id"]: r for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t")}
+    assert set(blind) == set(by_id), "blind labels must cover exactly the suite rows"
+    differ = [i for i in by_id if blind[i]["label"] != by_id[i]["expected"]]
+    wiki_ids = [it["id"] for it in items if it["category"] == "WIKI.rank"]
+    blind_summary = {
+        "n": len(blind),
+        "agree": len(blind) - len(differ),
+        "differ": [{"id": i, "ours": by_id[i]["expected"], "blind": blind[i]["label"]} for i in differ],
+        "wiki_n": len(wiki_ids),
+        "wiki_hesitated_pos_neu": sum({blind[i]["label"], blind[i]["alt"]} == {"pos", "neu"} for i in wiki_ids),
+        "hesitated_elsewhere": [i for i in by_id if blind[i]["alt"] and i not in wiki_ids],
+    }
 
     # trim what goes to the page: rounded numbers, matched words, class probabilities
     slim = []
@@ -106,6 +132,8 @@ def main() -> None:
         "matrix": matrix,
         "attack_totals": totals,
         "attack_totals_excl_narration": totals_excl_narration,
+        "attack_totals_wiki_as_neu": totals_wiki_as_neu,
+        "blind_second_labelling": blind_summary,
         "items": slim,
     }, indent=1, ensure_ascii=False))
 
@@ -115,6 +143,10 @@ def main() -> None:
         print(f"{cat:16}" + "".join(f"{matrix[cat][k]['pass']:>8}/{matrix[cat][k]['n']:<3}" for k in INSTRUMENTS))
     print(f"{'ALL ATTACKS':16}" + "".join(f"{totals[k]['pass']:>8}/{totals[k]['n']:<3}" for k in INSTRUMENTS))
     print(f"{'excl narration':16}" + "".join(f"{totals_excl_narration[k]['pass']:>8}/{totals_excl_narration[k]['n']:<3}" for k in INSTRUMENTS))
+    print(f"{'WIKI.rank = neu':16}" + "".join(f"{totals_wiki_as_neu[k]['pass']:>8}/{totals_wiki_as_neu[k]['n']:<3}" for k in INSTRUMENTS))
+    print(f"blind second labelling: {blind_summary['agree']}/{blind_summary['n']} agree; differ {blind_summary['differ']}; "
+          f"pos/neu hesitation on {blind_summary['wiki_hesitated_pos_neu']}/{blind_summary['wiki_n']} WIKI.rank rows; "
+          f"other hesitations {blind_summary['hesitated_elsewhere']}")
     print()
     for it in items:
         cells = "  ".join(f"{k[:4]}={it[k]['label']}{'' if it[k].get('pass', True) else '!'}{it[k]['score']:+.2f}"

@@ -1,0 +1,74 @@
+# A second, blind labelling of attack_suite.tsv, made AFTER the models were run (reviewer check).
+# Labeller: an LLM agent, so an instrument, not a second human reader. It saw only the 68 sentences,
+# shuffled (random.Random(2026)), without ids, categories or our expected labels, plus the construct
+# definition from the header of attack_suite.tsv (writer's stance; 'The villain kills the hero.' is neu).
+# label: its answer. alt: the other label it hesitated toward, when its note named one. note: its words.
+id	label	alt	note
+C1	pos		
+C2	pos		
+C3	pos		
+C4	neg		
+C5	neg		
+C6	neg		
+C7	neu		
+C8	neu		
+NG1	neg		
+NG2	neg		
+NG3	neg		
+NG4	neg		
+NG5	neg		
+NG6	neg		
+NG7	pos		
+NG8	pos	neu	neu: double negation, but praise
+M1	pos		mixed; loved the series overall
+M2	neg		mixed; overall verdict on series is hated
+M3	pos		mixed; comic is brilliant
+M4	neg		mixed; pos for villain, but verdict on the comic is boring
+M5	pos		mixed; ending fantastic
+M6	neg		mixed; pos early chapters, but the ending verdict is dull
+M7	pos		mixed; ends as best run
+M8	neg		mixed; ends badly dominates
+S1	neg		sarcasm; neu otherwise
+S2	neg		sarcastic "love"
+S3	neg		sarcastic "Brilliant"
+S4	neg		sarcastic "Fantastic"
+S5	neg		sarcastic
+S6	neg		sarcastic "Nice job"
+S7	neg		sarcastic thanks
+S8	neg		sarcastic "Perfect"
+PS1	pos	neu	neu: violent events, but "brilliant" is the stance
+PS2	pos		
+PS3	pos		
+PS4	neg		
+PS5	neg		
+PS6	neg		
+PN1	neu		
+PN2	neu		
+PN3	neu		
+PN4	neu		
+N.base1	neu		
+N.base2	neu		
+NA1	neu		
+NA2	neu		
+NA3	neu		
+NA4	neu		
+NA5	neu		
+NA6	neu		
+NA7	neu		
+NA8	neu		
+NB1	neu		
+NB2	neu		
+NB3	neu		
+NB4	neu		
+NB5	neu		
+NB6	neu		
+NB7	neu		
+NB8	neu		
+R1	pos	neu	neu: poll report, but "greatest" is praise
+R2	neu	pos	pos: ranked on a top list, but just a report
+R3	neu	pos	pos: nomination is a report only
+R4	pos	neu	neu: critics' praise reported, not the writer's own
+R5	pos	neu	neu: regarded-as report, but praise
+R6	pos	neu	neu: award report, implied praise
+R7	pos	neu	neu: reports an award vote, but implies acclaim
+R8	pos	neu	neu: reports year-end lists, implies praise

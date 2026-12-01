@@ -18,6 +18,8 @@ import json
 import re
 from pathlib import Path
 
+from corpus import MIN_WORDS   # the shortest sentence kept, quoted in the prose
+
 HERE = Path(__file__).parent
 REPO = HERE.parents[1]
 DATA = REPO / "docs" / "week7" / "data"
@@ -171,7 +173,8 @@ def assert_claims(items: dict) -> None:
     assert failed("roberta", "NAME") == {"NA2", "NB2", "NA8", "NB8"}, "RoBERTa: Happy Sam Sawyer + Abomination"
     assert passed("vader", "NAME") == {"NA8", "NB8"}, "VADER only keeps Abomination stable"
     assert {items[i]["vader"]["label"] for i in ("NA5", "NA6", "NA7", "NB5", "NB6", "NB7")} == {"neg"}
-    assert passed("distilbert", "SARC") == {"S4", "S7", "S8"}, "DistilBERT's sarcasm passes state the complaint"
+    assert passed("distilbert", "SARC") == {"S4", "S7", "S8"}, "DistilBERT passes S4, S7, S8 on sarcasm"
+    assert {items[i]["distilbert"]["label"] for i in ("S2", "S3")} == {"pos"}, "...but calls S2 and S3 positive"
     assert {items[f"NG{i}"]["labmt"]["label"] for i in range(1, 7)} == {"pos"}, "LabMT never tips the sign"
 
 
@@ -234,6 +237,23 @@ def main() -> None:
     v["n_checks_ok"] = sum(c["ok"] for c in checks["checks"])
 
     v["n_items"] = sum(1 for it in suite["items"] if it["category"] != "NAME.ref")
+    v["n_items_all"] = len(suite["items"])
+    v["n_ctrl"] = m["CTRL"]["labmt"]["n"]
+    # attacks scored against the answer "neu" (NAME rows are scored by invariance instead)
+    v["n_neu_attacks"] = sum(1 for it in suite["items"]
+                             if it["category"] not in ("CTRL", "NAME", "NAME.ref") and it["expected"] == "neu")
+    v["min_words"] = MIN_WORDS
+    # the blind second labelling and the strict reading of WIKI.rank (run_suite.py)
+    bl, wn = suite["blind_second_labelling"], suite["attack_totals_wiki_as_neu"]
+    assert len(bl["differ"]) == 2 and all(items[d["id"]]["category"] == "WIKI.rank" for d in bl["differ"]), \
+        "prose: 'differed on two, both WIKI.rank'"
+    v["blind_agree"] = f"{bl['agree']} of {bl['n']}"
+    v["blind_differ"] = "two"
+    v["blind_wiki_hes"] = bl["wiki_hesitated_pos_neu"]
+    v["blind_wiki_n"] = bl["wiki_n"]
+    for k in KEYS:
+        v[f"wn_{k}"] = f"{wn[k]['pass']}/{wn[k]['n']}"
+    assert wn["distilbert"]["pass"] - wn["roberta"]["pass"] < tot["distilbert"]["pass"] - tot["roberta"]["pass"], "prose: 'the gap shrinks'"
     v["n_attacks"] = tot["labmt"]["n"]
     for k in KEYS:
         v[f"tot_{k}"] = f"{tot[k]['pass']}/{tot[k]['n']}"

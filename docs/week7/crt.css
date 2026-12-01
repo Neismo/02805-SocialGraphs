@@ -115,7 +115,7 @@ section.cmd-block { margin: 44px 0 0; }
   letter-spacing: .08em;
   max-width: 72ch;
 }
-.banner small { display: block; font-family: var(--mono); font-size: 15px; letter-spacing: 0; margin-top: 8px; color: var(--fg); text-shadow: none; line-height: 1.5; }
+.banner small { display: block; font-family: var(--mono); font-size: 16px; letter-spacing: 0; margin-top: 8px; color: var(--fg); text-shadow: none; line-height: 1.5; }
 .banner.alert { border-color: var(--amber); color: var(--amber); text-shadow: 0 0 8px var(--amber-glow); }
 
 /* ---------------------------------------------------------------- panels, tables, ascii */
