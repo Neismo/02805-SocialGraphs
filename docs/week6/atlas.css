@@ -248,3 +248,21 @@ footer .fin { font: italic 26px var(--engraved); color: var(--ink); display: blo
   .formula { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- tooltips (map and survey) ---------- */
+#survey { position: relative; }
+.tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  max-width: min(330px, calc(100% - 8px));
+  background: var(--paper-3); border: 1px solid var(--ink); padding: 8px 11px;
+  box-shadow: 3px 4px 0 rgba(140, 118, 81, .35);
+  font: 16px/1.4 var(--body); color: var(--ink); font-variant-numeric: lining-nums tabular-nums;
+}
+.tip[hidden] { display: none; }
+.tip b { font: 19px/1.2 var(--engraved); font-weight: 400; }
+.tip .tag { font: 13px var(--engraved-sc); letter-spacing: .08em; color: var(--rust); border: 1px solid var(--rust); padding: 0 4px; margin-left: 4px; white-space: nowrap; }
+.tip .muted { color: var(--ink-soft); }
+.tip .words { display: block; margin-top: 3px; }
+.tip table { border-collapse: collapse; margin: 6px 0 4px; width: 100%; }
+.tip td { padding: 1px 0; vertical-align: top; }
+.tip td.num { text-align: right; padding-left: 12px; white-space: nowrap; }

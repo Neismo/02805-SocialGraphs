@@ -49,8 +49,11 @@ WINDOW, MIN_COUNT, K = 5, 5, 50           # must match build_atlas.py (they are 
 TOL = 1e-9                                # numbers must agree to floating-point noise
 
 # Read by eye from the 22 sentences this script prints in step 7 (re-read them yourself
-# before you defend the number): the one lead whose 'mutant' does not say the character is one.
-HAND_READ_NOT_A_MUTANT = {"G._W._Bridge": "a human S.H.I.E.L.D. liaison on 'mutant affairs'"}
+# before you defend the number): the leads whose 'mutant' does not say the character is one.
+# Scarlet Witch was added on review: her lead says "Initially depicted as a mutant", and line 3
+# of her page says a later retcon made her "never truly a mutant".
+HAND_READ_NOT_A_MUTANT = {"G._W._Bridge": "a human S.H.I.E.L.D. liaison on 'mutant affairs'",
+                          "Scarlet_Witch": "'initially depicted as a mutant', later retconned"}
 
 
 def fmt(v, d):
@@ -186,9 +189,13 @@ def main():
         n_other = len(re.findall(pattern_other, text))
         return dict(uses=n_all, other_sense=n_other, share=n_other / n_all)
     checks["doubtful"] = dict(
-        stars=share(r"\bstars (?:in|as|with|alongside|opposite)\b", "stars"),          # verb: to star
-        birth=share(r"\b(?:give|gives|gave|giving|given) birth\b", "birth"),           # childbirth
-        evolution=share(r"\bEvolution\b", "evolution"))           # title case: X-Men: Evolution etc.
+        # verb: to star. "(?<!the )" keeps out "staring at the stars in the desert" (and the
+        # noun "one of the stars in the team comic"), which a first version counted
+        stars=share(r"(?<!the )\bstars (?:in|as|with|alongside|opposite)\b", "stars"),
+        # childbirth; a lower bound, since "the birth of their daughter" is not counted
+        birth=share(r"\b(?:give|gives|gave|giving|given) birth\b", "birth"),
+        # title case: ten are the TV series X-Men: Evolution, one a book title
+        evolution=share(r"\bEvolution\b", "evolution"))
 
     # ---- 9. Wolverine tells two origin stories -----------------------------------------
     wolv = pages["Wolverine_(character)"]

@@ -43,16 +43,17 @@
  },
  "label_by_eye": {
   "pages": 22,
-  "confirmed": 21,
+  "confirmed": 20,
   "not_a_mutant": {
-   "G._W._Bridge": "a human S.H.I.E.L.D. liaison on 'mutant affairs'"
+   "G._W._Bridge": "a human S.H.I.E.L.D. liaison on 'mutant affairs'",
+   "Scarlet_Witch": "'initially depicted as a mutant', later retconned"
   }
  },
  "doubtful": {
   "stars": {
    "uses": 36,
-   "other_sense": 19,
-   "share": 0.5277777777777778
+   "other_sense": 17,
+   "share": 0.4722222222222222
   },
   "birth": {
    "uses": 57,
@@ -73,7 +74,7 @@
  },
  "all_ok": true,
  "page_numbers": {
-  "spans": 78,
+  "spans": 87,
   "mismatches": [],
   "ok": true
  }

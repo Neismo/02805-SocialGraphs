@@ -15,9 +15,11 @@ Pipeline (every step is a week-6 tool, used the way the course page defines it):
   6. position     cosine(character, axis), z-scored over the 303 characters
 
 Then the checks: split-half reliability of each axis against a random-word null band,
-a second instrument (pretrained GloVe), a ground-truth label (the lead paragraph calls
-the character a mutant), drop-one-word robustness, sensitivity to window and K, and
-verbatim quotes from the pages at both ends of every axis we show.
+the same test with every pole word hidden from the fingerprints (so a page cannot score
+just by containing the pole words), a second instrument (pretrained GloVe), a ground-truth
+label (the lead paragraph calls the character a mutant), drop-one-word robustness,
+sensitivity to window and K, and verbatim quotes from the pages at both ends of every
+axis we show.
 
 usage (from the repo root):
   uv run scripts/week6/build_atlas.py [--pages data/marvel_pages.zip]
@@ -309,6 +311,15 @@ def main():
         glove_hidden=float(roc_auc_score(is_mutant, positions(
             char_vectors(E_glove, W_hidden), E_glove, ax["plus_words"], ax["minus_words"]))),
     )
+    # with the pole words hidden, which fingerprint words still carry the labelled pages east?
+    # contribution of a word to a page = its TF-IDF weight x cos(word vector, axis); we rank
+    # words by (mean contribution over the labelled pages) - (mean over the other pages)
+    cos_axis = np.asarray(E_ppmi @ axis_vec(E_ppmi, ax["plus_words"], ax["minus_words"])).ravel()
+    contrib = W_hidden.multiply(cos_axis[None, :]).tocsr()
+    lab_i, rest_i = np.where(is_mutant)[0], np.where(~is_mutant)[0]
+    gap = (np.asarray(contrib[lab_i].mean(axis=0)).ravel()
+           - np.asarray(contrib[rest_i].mean(axis=0)).ravel())
+    auc["hidden_pull"] = [vocab[j] for j in np.argsort(-gap)[:8]]
     print("mutant label:", auc)
 
     # ---- drop-one-word robustness for the two map axes and the mirage ---------------
@@ -343,6 +354,27 @@ def main():
             sensitivity.append(row)
             print("sensitivity", win, k, {k2: round(v["split_half"], 2) for k2, v in row.items()
                                           if isinstance(v, dict)})
+
+    # ---- circularity check: hide each bearing's pole words from every fingerprint ----
+    # A page whose fingerprint contains 'mutant' scores high on any half-bearing that
+    # contains 'mutant', so the split-half test could partly measure "which pages contain the
+    # pole words". Here the pole words are dropped from every fingerprint (each top-K list is
+    # refilled with the next words) before the split-half test, for our eight bearings and
+    # for a fresh set of random-word bearings (each with its own words hidden). Run after the
+    # numbers above so that adding it did not change their random draws.
+    for key, a in axes.items():
+        Wh = weight_matrix(hide=set(a["plus_words"] + a["minus_words"]))
+        a["split_half_hidden"] = float(np.median(split_half(
+            char_vectors(E_ppmi, Wh), E_ppmi, a["plus_words"], a["minus_words"], SPLITS)))
+    null_hidden = []
+    for _ in range(NULL_AXES):
+        a = list(rng.choice(pool, NULL_POLE, replace=False))
+        b = list(rng.choice([w for w in pool if w not in a], NULL_POLE, replace=False))
+        Wh = weight_matrix(hide=set(a + b))
+        null_hidden.append(np.median(split_half(char_vectors(E_ppmi, Wh), E_ppmi, a, b, NULL_SPLITS)))
+    null["split_half_hidden"] = [float(np.percentile(null_hidden, q)) for q in (5, 50, 95)]
+    print("pole words hidden: split-half", {k: round(a["split_half_hidden"], 2) for k, a in axes.items()},
+          " null 5/50/95:", np.round(null["split_half_hidden"], 2))
 
     # ---- pull words, ends, and verbatim quotes --------------------------------------
     def pulls(key, i, n_words=4):

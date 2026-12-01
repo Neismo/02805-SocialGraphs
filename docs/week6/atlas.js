@@ -36,6 +36,25 @@ function fillNumbers(atlas, checks) {
   }
   document.getElementById("nb-ppmi").textContent = atlas.mutant_neighbours.ppmi.slice(0, 5).join(", ");
   document.getElementById("nb-glove").textContent = atlas.mutant_neighbours.glove.slice(0, 5).join(", ");
+  document.getElementById("hidden-pull").textContent = atlas.mutant.hidden_pull.slice(0, 6).join(", ");
+}
+
+/* a floating label for hover (mouse) and tap (touch); `host` must be position: relative */
+function makeTip(host) {
+  const el = document.createElement("div");
+  el.className = "tip"; el.setAttribute("role", "status"); el.hidden = true;
+  host.appendChild(el);
+  return {
+    show(html, px, py) {                       // px, py: the point in host pixels
+      el.innerHTML = html; el.hidden = false;
+      const W = host.clientWidth, w = el.offsetWidth, h = el.offsetHeight;
+      let left = px + 14, top = py - h - 10;
+      if (left + w > W - 4) left = Math.max(4, px - w - 14);
+      if (top < 4) top = py + 16;
+      el.style.left = `${left}px`; el.style.top = `${top}px`;
+    },
+    hide() { el.hidden = true; },
+  };
 }
 
 /* ---------------------------------------------------------------- end cards */
@@ -92,17 +111,26 @@ function makeChart(atlas) {
   let bearBoxes = [];                                  // where the bearing names sit, so labels avoid them
   let x, y, r, W, H, plot;
 
-  svg.on("pointermove", ev => hoverAt(ev, false)).on("click", ev => hoverAt(ev, true))
-    .on("pointerleave", () => showRoute(selected));
+  const tip = makeTip(host);
+  svg.on("pointermove", ev => { if (ev.pointerType === "mouse") hoverAt(ev, false); })
+    .on("click", ev => hoverAt(ev, true))
+    .on("pointerleave", ev => { if (ev.pointerType === "mouse") { showRoute(selected); readout(selected); tip.hide(); } });
 
   function hoverAt(ev, commit) {
     const [mx, my] = d3.pointer(ev);
     const pts = chars.map(c => [x(c.x), y(yv(c))]);
     const i = d3.Delaunay.from(pts).find(mx, my);
-    if (i == null || Math.hypot(pts[i][0] - mx, pts[i][1] - my) > 34) return;
-    if (commit) select(chars[i]); else { showRoute(chars[i]); readout(chars[i]); }
+    if (i == null || Math.hypot(pts[i][0] - mx, pts[i][1] - my) > 34) { tip.hide(); return; }
+    if (commit) select(chars[i]); else { showRoute(chars[i]); readout(chars[i]); showTip(chars[i]); }
   }
-  function select(c) { selected = c; showRoute(c); readout(c); labels(); }
+  function select(c) { selected = c; showRoute(c); readout(c); labels(); showTip(c); }
+  function showTip(c) {
+    const [nY, sY] = mirage ? ["hero", "villain"] : ["space", "street"];
+    tip.show(`<b>${esc(c.name)}</b>${c.mutant ? ' <span class="tag">lead: mutant</span>' : ""}
+      <table><tr><td>made &harr; born</td><td class="num">z = ${fmt(c.x, 2)}</td></tr>
+      <tr><td>${sY} &harr; ${nY}</td><td class="num">z = ${fmt(yv(c), 2)}</td></tr>
+      <tr><td class="muted">Wikipedia in-links</td><td class="num muted">${c.deg}</td></tr></table>`, x(c.x), y(yv(c)));
+  }
 
   function draw() {
     W = host.clientWidth;
@@ -124,7 +152,7 @@ function makeChart(atlas) {
       .attr("stroke", c => (c.mutant ? RUST : INK))
       .attr("stroke-width", c => (c.mutant ? 1.8 : .7))
       .attr("cx", c => x(c.x)).attr("cy", c => y(yv(c)));
-    labels(); showRoute(selected); readout(selected);
+    labels(); showRoute(selected); readout(selected); tip.hide();
   }
 
   function frame(m) {
@@ -284,7 +312,7 @@ function makeChart(atlas) {
     const narrow = W < 560;
     frame(narrow ? 22 : 30); grid(); rose(narrow); bearings(narrow); fog();
     gDots.selectAll("circle").transition().duration(650).attr("cy", c => y(yv(c)));
-    gRoute.selectAll("*").remove(); gLab.selectAll("*").remove();
+    gRoute.selectAll("*").remove(); gLab.selectAll("*").remove(); tip.hide();
     setTimeout(() => { labels(); showRoute(selected); readout(selected); }, 660);
   };
   bReal.addEventListener("click", () => setMirage(false));
@@ -299,9 +327,38 @@ function makeSurvey(atlas) {
   const keys = Object.keys(atlas.axes).sort((a, b) => atlas.axes[b].split_half - atlas.axes[a].split_half);
   const svg = d3.select(host).append("svg");
   const charted = new Set(["born_made", "space_street"]);
+  const tip = makeTip(host);
+  let picked = null;                                  // bearing tapped / clicked (stays highlighted)
+  let rowY = () => 0;                                 // y of a row's centre in host pixels (set in draw)
+
+  function details(k) {
+    const a = atlas.axes[k], n = atlas.null;
+    const dropped = Object.entries(a.dropped).map(([w, why]) => `${esc(w)} (${esc(why)})`).join(", ");
+    return `<b>${esc(a.minus)} &harr; ${esc(a.plus)}</b>${charted.has(k) ? ' <span class="tag">charted</span>' : ""}
+      <span class="words"><i>${esc(a.plus)}:</i> ${a.plus_words.map(esc).join(", ")}</span>
+      <span class="words"><i>${esc(a.minus)}:</i> ${a.minus_words.map(esc).join(", ")}</span>
+      ${dropped ? `<span class="words muted">dropped: ${dropped}</span>` : ""}
+      <table>
+        <tr><td>halves agree (median &rho;)</td><td class="num">${fmt(a.split_half, 3)}</td></tr>
+        <tr><td class="muted">5th&ndash;95th pct of splits</td><td class="num muted">${fmt(a.split_half_lo, 2)} to ${fmt(a.split_half_hi, 2)}</td></tr>
+        <tr><td class="muted">random words, 95th pct</td><td class="num muted">${fmt(n.split_half[2], 3)}</td></tr>
+        <tr><td>&hellip; with pole words hidden</td><td class="num">${fmt(a.split_half_hidden, 3)}</td></tr>
+        <tr><td class="muted">random words, 95th pct</td><td class="num muted">${fmt(n.split_half_hidden[2], 3)}</td></tr>
+        <tr><td>agrees with GloVe (&rho;)</td><td class="num">${fmt(a.glove_agreement, 3)}</td></tr>
+        <tr><td class="muted">random words, 95th pct</td><td class="num muted">${fmt(n.agreement[2], 3)}</td></tr>
+        <tr><td>GloVe's own halves agree</td><td class="num">${fmt(a.glove_split_half, 3)}</td></tr>
+      </table>
+      <span class="muted">${a.verdict === "charted" ? "clears" : "inside"} the split band; ${a.glove_confirms ? "clears" : "inside"} the GloVe band</span>`;
+  }
+  function focus(k, sticky) {
+    if (sticky) picked = picked === k ? null : k;
+    const on = sticky ? picked : (k || picked);     // hover shows a row; leaving falls back to the tapped one
+    svg.selectAll(".row-hl").attr("opacity", d => (d === on || d === picked ? 1 : 0));
+    if (on) tip.show(details(on), Math.min(host.clientWidth * .45, 200), rowY(on)); else tip.hide();
+  }
 
   function draw() {
-    svg.selectAll("*").remove();
+    svg.selectAll("*").remove(); tip.hide();
     const W = host.clientWidth, narrow = W < 640;
     const rowH = 32, top = 46, labW = narrow ? 112 : 150, gap = 34;
     const panelW = narrow ? W - labW - 16 : (W - labW - gap - 16) / 2;
@@ -314,6 +371,13 @@ function makeSurvey(atlas) {
     const blockH = top + keys.length * rowH + 30;
     const H = narrow ? blockH * 2 + 10 : blockH;
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
+    rowY = k => top + keys.indexOf(k) * rowH + rowH / 2;
+    // one highlight band per row (spanning both panels; on a phone, both stacked copies)
+    const bands = narrow ? [0, blockH + 10] : [0];
+    bands.forEach(oy => svg.append("g").selectAll("rect").data(keys).join("rect").attr("class", "row-hl")
+      .attr("x", 2).attr("width", W - 4).attr("y", (k, i) => oy + top + i * rowH + 2).attr("height", rowH - 4)
+      .attr("fill", "rgba(143,45,20,.10)").attr("stroke", RUST).attr("stroke-width", .8)
+      .attr("opacity", k => (k === picked ? 1 : 0)));
     panels.forEach((P, pi) => {
       const ox = narrow ? labW : labW + pi * (panelW + gap), oy = narrow ? pi * (blockH + 10) : 0;
       const g = svg.append("g").attr("transform", `translate(0,${oy})`);
@@ -340,12 +404,20 @@ function makeSurvey(atlas) {
             .attr("text-anchor", "end").attr("font-weight", charted.has(k) ? 600 : 400).style("font-size", narrow ? "14px" : null)
             .text(`${a.minus} ↔ ${a.plus}`);
         if (P.lo) g.append("line").attr("x1", xs(P.lo(a))).attr("x2", xs(P.hi(a))).attr("y1", yy).attr("y2", yy).attr("stroke", INK).attr("stroke-width", 1.4);
-        const dot = g.append("circle").attr("cx", xs(v)).attr("cy", yy).attr("r", 6)
+        g.append("circle").attr("cx", xs(v)).attr("cy", yy).attr("r", 6)
           .attr("fill", P.pass(a) ? (charted.has(k) ? RUST : INK) : PAPER).attr("stroke", charted.has(k) ? RUST : INK).attr("stroke-width", 1.6);
-        dot.append("title").text(`${a.minus} ↔ ${a.plus}: ${fmt(v, 2)}`);
         g.append("text").attr("class", "tick").attr("x", Math.min(xs(P.hi ? P.hi(a) : v) + 9, ox + panelW + 4)).attr("y", yy + 4).text(fmt(v, 2));
       });
     });
+    // hit areas: a whole row (label + both panels) answers hover and tap
+    const hitBands = narrow ? [0, blockH + 10] : [0];
+    hitBands.forEach(oy => svg.append("g").selectAll("rect").data(keys).join("rect")
+      .attr("x", 0).attr("width", W).attr("y", (k, i) => oy + top + i * rowH).attr("height", rowH)
+      .attr("fill", "transparent").style("cursor", "pointer")
+      .on("pointerenter", (ev, k) => { if (ev.pointerType === "mouse") { rowY = kk => oy + top + keys.indexOf(kk) * rowH + rowH / 2; focus(k, false); } })
+      .on("pointerleave", ev => { if (ev.pointerType === "mouse") focus(null, false); })
+      .on("click", (ev, k) => { rowY = kk => oy + top + keys.indexOf(kk) * rowH + rowH / 2; focus(k, true); }));
+    if (picked) focus(picked, false);
   }
   return { draw };
 }
