@@ -328,6 +328,9 @@ code { font: 18px/1 var(--mono); background: #f1f1f1; padding: 0 3px; }
   .list .opt { display: none; }
   .list td:first-child { white-space: normal; }
   .tray { display: none; }
+  .dialog-row { grid-template-columns: 1fr; gap: 6px; }
+  .dialog-row > svg { width: 32px; height: 32px; }
+  .checks li { grid-template-columns: 18px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
