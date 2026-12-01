@@ -41,6 +41,7 @@ checks["derived"] = {
     "n_read": checks["census"]["n"] + checks["random"]["n"],
     "name_mismatch": len(lines["stats"]["name_mismatch"]),
     "spidey_no_line": checks["links"]["into_spiderman"] - checks["census"]["n"],
+    "census_title_share": checks["census_title"] / checks["census"]["n"],
 }
 
 
@@ -69,6 +70,13 @@ def fill(m: re.Match) -> str:
         return html.escape(str(v))
     raise ValueError(f"unknown filter {filt!r}")
 
+
+# prose that is not a number but still rests on the data: the limitation paragraph says
+# only Venom, of the three enemies Spider-Man's page lists, is a node in the network
+# the kappa sentence names FEUD as the lowest and ROMANCE as the highest class
+kappa = {c: v["kappa"] for c, v in checks["reader2"]["per_class"].items()}
+assert min(kappa, key=kappa.get) == "FEUD" and max(kappa, key=kappa.get) == "ROMANCE", kappa
+assert checks["villains_in_network"] == {"Doctor Octopus": False, "Green Goblin": False, "Venom": True}
 
 page = re.sub(r"\{\{\s*([^}]+?)\s*\}\}", fill, template)
 assert "{{" not in page and "}}" not in page, "unfilled placeholder"

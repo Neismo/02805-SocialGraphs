@@ -123,9 +123,10 @@
               <p><q data-edge="Ghost_Rider_(Johnny_Blaze)->Spider-Man">Alongside the Ghost Rider and Spider-Man, Blaze then fought the Hobgoblin.</q></p>
               <cite>Ghost Rider (Johnny Blaze)&rsquo;s page</cite>
             </blockquote>
-            <p>The other {{ census_false_feud.read_as_none }} mention violence that never sets him against
-              the page&rsquo;s hero: battles with third parties (<q data-edge="Doctor_Nemesis->Spider-Man">Ant-Man and Spider-Man battle Tete&#39;s gang</q>),
-              a murder he discovers, a writer musing about a fight he could not picture.
+            <p>The other {{ census_false_feud.read_as_none }} mention violence without putting him against
+              the page&rsquo;s hero: a battle with a third party (<q data-edge="Doctor_Nemesis->Spider-Man">Ant-Man and Spider-Man battle Tete&#39;s gang</q>),
+              a murder he discovers, a writer musing about a fight he could not picture, and two fights
+              where the sentence never says whose side he is on.
               A bag of words sees that a fight happened. It cannot see who stood on which side, because
               that lives in word order, which a bag of words throws away. Off Spider-Man it is no
               better: on the random sample the word list&rsquo;s feud calls held up
@@ -139,7 +140,7 @@
               <q data-edge="Venom_(character)->Spider-Man">The Amazing Spider-Man #252</q>,
               <q data-edge="Blade_(character)->Spider-Man">Spider-Man: The Animated Series</q>,
               <q data-edge="Anne_Weying->Spider-Man">Sony&#39;s Spider-Man Universe</q>. In our random
-              sample of other links that happened {{ random_title }} times in {{ random.n }}. A third of
+              sample of other links that happened {{ random_title }} times in {{ random.n }}. {{ pct derived.census_title_share }} of
               what the network &ldquo;says&rdquo; about its most-linked hero is a credit for the comic
               with his name on the cover &mdash; a concordance shows it in one glance, a word count never would.</p>
           </section>
@@ -163,8 +164,9 @@
               further down is never seen, and {{ census_title }} of Spider-Man&rsquo;s votes were cast by a
               magazine credit.</p>
             <p><strong>A network of heroes only.</strong> The node list is Wikipedia&rsquo;s category of
-              superheroes, so the enemies Spider-Man&rsquo;s own page lists first &mdash; the Green Goblin,
-              Doctor Octopus &mdash; are not in it. Every feud on this page is hero against hero.</p>
+              Marvel superheroes. Spider-Man&rsquo;s own page opens his rogues&rsquo; gallery with
+              &ldquo;enemies Doctor Octopus, the Green Goblin, and Venom&rdquo;; only Venom, filed as a
+              superhero too, is in the network. Every feud on this page is hero against hero.</p>
             <p><strong>Small samples.</strong> {{ derived.n_read }} lines were read. The intervals are
               wide: the word list&rsquo;s Spider-Man feud precision is somewhere between
               {{ ci census.FEUD.precision_ci }}.</p>
@@ -263,9 +265,9 @@
             <li><strong>The reading, read twice.</strong> A second reader labelled all
               {{ reader2.n }} lines blind to our verdicts and agreed exactly on {{ reader2.same }}.
               Per class, Cohen&rsquo;s &kappa; runs from {{ f2 reader2.per_class.FEUD.kappa }} (FEUD)
-              to {{ f2 reader2.per_class.ROMANCE.kappa }} (ROMANCE). Most of the
-              {{ derived.reader2_disagree }} disagreements are lines where a side is only implied: we
-              said FEUD or ALLY, they said NONE. Under their reading the word list&rsquo;s Spider-Man
+              to {{ f2 reader2.per_class.ROMANCE.kappa }} (ROMANCE). In {{ reader2.we_rel_they_none }} of the
+              {{ derived.reader2_disagree }} disagreements we read a feud or an alliance and they read
+              no relationship: a side implied rather than stated. Under their reading the word list&rsquo;s Spider-Man
               feud calls hold up {{ reader2.census_vs_wordlist.FEUD.both }} times in
               {{ census.FEUD.said }}.</li>
             <li><strong>The magazine count, by rule.</strong> A mechanical rule (issue numbers,

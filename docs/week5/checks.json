@@ -290,12 +290,14 @@
     ],
     "recall": 0.7571428571428571
    }
-  }
+  },
+  "we_rel_they_none": 7
  },
  "quote": "In the first issue of The Amazing Spider-Man, J. Jonah Jameson, publisher of the Daily Bugle, launches an editorial campaign against the \"Spider-Man menace\".",
  "villains_in_network": {
+  "Doctor Octopus": false,
   "Green Goblin": false,
-  "Doctor Octopus": false
+  "Venom": true
  },
  "network": {
   "lines": 1551,

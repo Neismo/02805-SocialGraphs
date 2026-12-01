@@ -233,6 +233,9 @@ if r2_path.exists():
         "census": {c: int(c2.truth2.map(lambda s, c=c: c in s).sum()) for c in CLASSES}
         | {"NONE": int(c2.truth2.map(lambda s: not s).sum())},
         "census_vs_wordlist": compare(c2.assign(), truth_col="truth2"),
+        # disagreements where we read a feud or an alliance and reader 2 read no relationship
+        "we_rel_they_none": int(sum(bool(a) and a <= {"FEUD", "ALLY"} and not b
+                                    for a, b in zip(m2.truth, m2.truth2))),
     }
     print(f"F. second reader: same verdict as ours on {same} of {len(m2)} lines")
     for c, v in per_class.items():
@@ -248,8 +251,15 @@ m = re.search(r'In the first issue of The Amazing Spider-Man, J\. Jonah Jameson[
 assert m, "quote not found verbatim"
 checks["quote"] = m.group(0)
 
-# Spider-Man's page names his enemies; are they even in the network?
-checks["villains_in_network"] = {v: v in titles for v in ["Green Goblin", "Doctor Octopus"]}
+# Spider-Man's page names his enemies in its overview ("... and enemies Doctor Octopus,
+# the Green Goblin, and Venom."); are they even in the network? Compare against page
+# titles with any "(...)" disambiguator removed, so "Venom (character)" counts as Venom.
+m = re.search(r"\band enemies ([^.]+)\.", text["Spider-Man"])
+assert m, "enemies sentence not found"
+enemies = [re.sub(r"^(and )?the ", "", e.strip()) for e in re.split(r",\s*(?:and\s+)?", m.group(1))]
+base_titles = {re.sub(r"\s*\(.*\)$", "", t) for t in titles}
+checks["villains_in_network"] = {v: v in base_titles for v in enemies}
+print(f"   Spider-Man's listed enemies in the network: {checks['villains_in_network']}")
 
 # --- whole-network word-list totals (no reading behind these!) ---------------
 net = Counter()
