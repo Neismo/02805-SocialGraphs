@@ -1,0 +1,331 @@
+[
+ {
+  "name": "every node's URL is its node_id's page",
+  "how": "csv module, URL decoded",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "rows whose name column is a different title",
+  "how": "csv module + URL vs journeys.py's regex",
+  "got": "5",
+  "want": "5",
+  "ok": true
+ },
+ {
+  "name": "rings around Spider-Man (two-way)",
+  "how": "own BFS vs networkx",
+  "got": "[1, 106, 152, 18]",
+  "want": "[1, 106, 152, 18]",
+  "ok": true
+ },
+ {
+  "name": "ring 1 / ring 2 sizes",
+  "how": "course week-3 page: 106 and 152",
+  "got": "[106, 152]",
+  "want": "[106, 152]",
+  "ok": true
+ },
+ {
+  "name": "mean journey <d>",
+  "how": "own BFS, all pairs",
+  "got": "2.67",
+  "want": "2.67",
+  "ok": true
+ },
+ {
+  "name": "mean journey <d>",
+  "how": "course week-3 page: 2.67",
+  "got": "2.67",
+  "want": "2.67",
+  "ok": true
+ },
+ {
+  "name": "diameter",
+  "how": "own BFS vs course page: 6",
+  "got": "6",
+  "want": "6",
+  "ok": true
+ },
+ {
+  "name": "characters with a one-way route to Spider-Man",
+  "how": "own BFS on reversed arrows vs nx.ancestors",
+  "got": "273",
+  "want": "273",
+  "ok": true
+ },
+ {
+  "name": "longest one-way journey to Spider-Man",
+  "how": "own BFS",
+  "got": "4",
+  "want": "4",
+  "ok": true
+ },
+ {
+  "name": "reachable from Spider-Man's page",
+  "how": "own BFS vs course page: 230",
+  "got": "230",
+  "want": "230",
+  "ok": true
+ },
+ {
+  "name": "largest strongly connected component",
+  "how": "course page: 229",
+  "got": "229",
+  "want": "229",
+  "ok": true
+ },
+ {
+  "name": "Mahr_Vehl links out to exactly one character",
+  "how": "count its page's links",
+  "got": "1",
+  "want": "1",
+  "ok": true
+ },
+ {
+  "name": "Thena links out to exactly one character",
+  "how": "count its page's links",
+  "got": "1",
+  "want": "1",
+  "ok": true
+ },
+ {
+  "name": "Thin_Man_(character) links out to exactly one character",
+  "how": "count its page's links",
+  "got": "1",
+  "want": "1",
+  "ok": true
+ },
+ {
+  "name": "Spider-Man betweenness",
+  "how": "networkx vs igraph",
+  "got": "0.234947",
+  "want": "0.234947",
+  "ok": true
+ },
+ {
+  "name": "Spider-Man betweenness",
+  "how": "path counting from the definition",
+  "got": "0.234947",
+  "want": "0.234947",
+  "ok": true
+ },
+ {
+  "name": "stranded stations each have Spider-Man as their only neighbour",
+  "how": "by hand, neighbour lists",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "journeys cut",
+  "how": "arithmetic: 5 x 271 + C(5,2)",
+  "got": "1365",
+  "want": "1365",
+  "ok": true
+ },
+ {
+  "name": "journeys that need Spider-Man (longer + cut)",
+  "how": "path counting: all shortest paths via him",
+  "got": "4422",
+  "want": "4422",
+  "ok": true
+ },
+ {
+  "name": "Spider-Man: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.116522",
+  "want": "0.116522",
+  "ok": true
+ },
+ {
+  "name": "Hulk: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.040553",
+  "want": "0.040553",
+  "ok": true
+ },
+ {
+  "name": "Wolverine_(character): share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.0322",
+  "want": "0.0322",
+  "ok": true
+ },
+ {
+  "name": "Doctor_Strange: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.037787",
+  "want": "0.037787",
+  "ok": true
+ },
+ {
+  "name": "Deadpool: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.025692",
+  "want": "0.025692",
+  "ok": true
+ },
+ {
+  "name": "She-Hulk: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.011331",
+  "want": "0.011331",
+  "ok": true
+ },
+ {
+  "name": "Hercules_(Marvel_Comics): share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.014783",
+  "want": "0.014783",
+  "ok": true
+ },
+ {
+  "name": "Black_Widow_(Natasha_Romanova): share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.02448",
+  "want": "0.02448",
+  "ok": true
+ },
+ {
+  "name": "Phoenix_Force: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.006667",
+  "want": "0.006667",
+  "ok": true
+ },
+ {
+  "name": "U.S._Agent: share needing it",
+  "how": "path counting vs closing it",
+  "got": "0.008986",
+  "want": "0.008986",
+  "ok": true
+ },
+ {
+  "name": "degree_fixed curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "betweenness_fixed curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "closeness_fixed curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "pagerank_fixed curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "degree_rerank curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "betweenness_rerank curve: identical at all 278 steps",
+  "how": "union-find vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "re-ranked betweenness: split in half after",
+  "how": "igraph re-run of the whole attack",
+  "got": "63",
+  "want": "63",
+  "ok": true
+ },
+ {
+  "name": "re-ranked betweenness: same closing order up to the split",
+  "how": "igraph vs networkx",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "shuffle keeps every station's degree",
+  "how": "compare degree of each node",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "shuffle actually mixed (triangles drop)",
+  "how": "triangles 1835 real vs 1206 shuffled",
+  "got": "True",
+  "want": "True",
+  "ok": true
+ },
+ {
+  "name": "triangles in the real network",
+  "how": "course page: 1,835",
+  "got": "1835",
+  "want": "1835",
+  "ok": true
+ },
+ {
+  "name": "planner rings around Spider-Man (two_way)",
+  "how": "JavaScript BFS vs Python",
+  "got": "[1, 106, 152, 18]",
+  "want": "[1, 106, 152, 18]",
+  "ok": true
+ },
+ {
+  "name": "planner rings around Spider-Man (to_sm)",
+  "how": "JavaScript BFS vs Python",
+  "got": "[1, 106, 141, 23, 3]",
+  "want": "[1, 106, 141, 23, 3]",
+  "ok": true
+ },
+ {
+  "name": "planner rings around Spider-Man (from_sm)",
+  "how": "JavaScript BFS vs Python",
+  "got": "[1, 9, 39, 90, 76, 14, 2]",
+  "want": "[1, 9, 39, 90, 76, 14, 2]",
+  "ok": true
+ },
+ {
+  "name": "planner mean two-way journey",
+  "how": "JavaScript BFS over all pairs vs Python",
+  "got": "2.67",
+  "want": "2.67",
+  "ok": true
+ },
+ {
+  "name": "planner farthest one-way journeys",
+  "how": "JavaScript BFS vs Python (stops, number of routes)",
+  "got": "[(4, 10), (4, 1), (4, 3)]",
+  "want": "[(4, 10), (4, 1), (4, 3)]",
+  "ok": true
+ },
+ {
+  "name": "planner: closing Spider-Man strands",
+  "how": "JavaScript BFS with a closure vs Python",
+  "got": "5",
+  "want": "5",
+  "ok": true
+ },
+ {
+  "name": "page loads without script errors",
+  "how": "headless Chromium",
+  "got": "[]",
+  "want": "[]",
+  "ok": true
+ }
+]

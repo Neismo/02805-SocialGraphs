@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Close the Central Station | 02805 Social Graphs</title>
+  <meta name="description" content="Week 3 go-nuts post: the Marvel network as a metro map. Close Spider-Man's station, then keep closing stations, and see which centrality breaks the network fastest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="metro.css">
+</head>
+<body>
+
+<header class="topsign">
+  <div class="wrap">
+    <span class="bullet" aria-hidden="true">3</span>
+    <div>
+      <div class="name">Marvel Metro</div>
+      <div class="sub">Week 3<span class="sep">·</span>paths, centrality and closures<span class="sep">·</span>DTU 02805</div>
+    </div>
+    <a class="back" href="../index.html">← All lines (hub)</a>
+  </div>
+</header>
+
+<nav class="strip" aria-label="Sections">
+  <div class="scroller">
+    <ol>
+      <li><a href="#question">The question</a></li>
+      <li><a href="#planner">Journey planner</a></li>
+      <li><a href="#closure">Close Spider-Man</a></li>
+      <li><a href="#closures">Close them all</a></li>
+      <li><a href="#surprised">Surprises</a></li>
+      <li><a href="#checked">How we checked</a></li>
+      <li><a href="#limits">Limitation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="platform-sign">Go nuts with your LLM<span class="sep">·</span>exercise 3.12</span>
+    <h1>Close the Central Station</h1>
+    <p class="dek">Spider-Man is the hub of the Marvel network: <span data-k="n:sm_btw">23.5%</span> of all
+      shortest paths run through him. We closed his station, then kept closing stations, to find
+      out what it actually takes to break the network, and whether the centrality you close by matters.</p>
+    <p class="byline">Noah Ruy (s244207) &amp; Oliver (s194591)</p>
+
+    <figure class="mapbox">
+      <div class="scroll" id="hero-map"></div>
+      <figcaption>A schematic of real routes, not a geographic map. The three coloured lines are
+        the three longest <em>one-way</em> journeys to Spider-Man (<span data-k="n:to_sm_max">4</span> stops each,
+        clicking the links as written on each page). The yellow termini are the
+        <span data-k="n:sm_stranded">5</span> stations whose only track, in either direction, runs to Spider-Man.
+        Scroll sideways on a phone.</figcaption>
+    </figure>
+    <p id="load-error" hidden class="notice"><span class="body">The data files did not load. The page needs to be served over http (not opened as a file).</span></p>
+  </div>
+
+  <!-- ============================================================ 1 -->
+  <section id="question">
+    <h2><span class="bullet" aria-hidden="true">1</span>What we asked</h2>
+    <div class="prose">
+      <p>A metro map is a network drawing everyone already knows how to read, so we read the Marvel
+        network as one. A character is a <strong>station</strong>, a Wikipedia link is a
+        <strong>track</strong>, a journey is a <strong>shortest path</strong>, the busiest
+        <strong>interchange</strong> is the station with the highest betweenness, and a
+        <strong>station closure</strong> is a node removed from the network.</p>
+      <p>Spider-Man is Central Station by every measure in this week's toolbox. So we asked a
+        transit planner's question: <strong>if Central closes, what breaks? And if one closure is
+        not enough, how many does it take to split the network in half, and does it matter which
+        centrality you use to pick them?</strong></p>
+      <p><strong>What we did.</strong> We loaded the course snapshot
+        (<span data-k="n:n_all">303</span> characters, <span data-k="n:m_all">1,784</span> directed links,
+        every node added before the edges so the isolates survive). Closures run on
+        <strong>two-way tracks</strong>: the undirected giant component, <span data-k="n:n_giant">277</span> stations and
+        <span data-k="n:m_giant">1,421</span> tracks. A link either way joins two pages, and "is the universe still in one
+        piece?" should not depend on which page mentions which. We closed Spider-Man alone and compared every journey
+        before and after. Then we closed stations one at a time in six orders (degree, betweenness, closeness and
+        PageRank as fixed lists; degree and betweenness re-ranked after every closure) and in
+        <span data-k="c:random_orders">1,000</span> random orders. Last, compared to what: the same
+        re-ranked attacks on <span data-k="c:shuffles">100</span> degree-preserving shuffles of the network.</p>
+    </div>
+
+    <div class="board" role="group" aria-label="The short answer">
+      <div class="head"><span>The short answer</span><span>Platform 3</span></div>
+      <div class="row">
+        <span class="k">Close Spider-Man</span>
+        <span class="v big"><span data-k="n:sm_stranded">5</span> stations stranded</span>
+        <span class="n"><span data-k="n:sm_same_pct">88%</span> of the other journeys don't get even one stop longer</span>
+      </div>
+      <div class="row">
+        <span class="k">Split the network in half</span>
+        <span class="v big"><span data-k="c:half_btw_rerank">63</span> closures</span>
+        <span class="n">by re-ranked betweenness · re-ranked degree <span data-k="c:half_deg_rerank">74</span> · random <span data-k="c:half_random">128</span></span>
+      </div>
+      <div class="row">
+        <span class="k">Same attack, shuffled networks</span>
+        <span class="v big"><span data-k="c:null_btw_half">72.2</span> ± <span data-k="c:null_btw_sd">2.9</span></span>
+        <span class="n">none of the <span data-k="c:shuffles">100</span> splits as early as Marvel (fewest: <span data-k="c:null_btw_min">65</span>)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section id="planner">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-blue)">2</span>Plan a journey</h2>
+    <div class="prose">
+      <p>Type any two characters. <strong>One-way</strong> follows the links as they are written: from
+        Thena's page you click to Makkari, then Quasar, then Nova, then Spider-Man. <strong>Two-way</strong>
+        lets you ride every link in both directions, which is the network the closures use. The two
+        give different answers, so the planner always says which one it used. Ringed stations are
+        interchanges (the <span data-k="n:interchanges">20</span> highest-betweenness stations). Press <em>Close</em> on any stop and the
+        journey reroutes.</p>
+    </div>
+
+    <div class="planner">
+      <div class="ph"><span class="bullet" aria-hidden="true">J</span>Journey planner</div>
+      <div class="controls">
+        <div>
+          <label for="from">From</label>
+          <input id="from" type="text" list="stations" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="to">To</label>
+          <input id="to" type="text" list="stations" autocomplete="off" spellcheck="false">
+        </div>
+        <datalist id="stations"></datalist>
+        <div class="full picks">
+          <div class="seg" role="group" aria-label="Track type">
+            <button type="button" data-mode="one" aria-pressed="true">One-way (follow the links)</button>
+            <button type="button" data-mode="two" aria-pressed="false">Two-way tracks</button>
+          </div>
+          <button type="button" class="chip" id="swap">⇅ Swap</button>
+        </div>
+        <div class="full picks" aria-label="Suggested journeys">
+          <button type="button" class="chip" data-pick="Thena|Spider-Man|one">Thena → Spider-Man</button>
+          <button type="button" class="chip" data-pick="Mahr Vehl|Spider-Man|one">Mahr Vehl → Spider-Man</button>
+          <button type="button" class="chip" data-pick="Thin Man|Spider-Man|one">Thin Man → Spider-Man</button>
+          <button type="button" class="chip" data-pick="Kid Colt|Spider-Man|two">Kid Colt → Spider-Man, two-way</button>
+          <button type="button" class="chip" data-pick="Spider-Man|Box|one">Spider-Man → Box, his own links</button>
+          <button type="button" class="chip" data-pick="Enigma|Hulk|two">Enigma → Hulk (now close Spider-Man)</button>
+        </div>
+      </div>
+      <div class="out">
+        <div class="route" id="route" aria-live="polite"></div>
+        <div class="rings" id="rings"></div>
+      </div>
+    </div>
+
+    <h3>The farthest stations</h3>
+    <div class="prose">
+      <p>On two-way tracks nobody in the main network is more than <span data-k="n:two_way_max">3</span> stops from
+        Spider-Man (<span data-k="n:two_way_far_n">18</span> stations are exactly <span data-k="n:two_way_max">3</span> away). On one-way tracks
+        <span data-k="n:to_sm_reach">273</span> characters can click their way to his page, and the longest such journey,
+        <span data-k="n:to_sm_max">4</span> stops, starts at <span data-k="n:to_sm_far_n">3</span> characters: Thena,
+        Mahr Vehl and Thin Man. What they share is not obscurity. <strong>Each of their pages links to exactly one other
+        character in the roster.</strong> Thena's article is about the Eternals, but its only link into the roster is
+        Makkari. Thin Man, a Golden Age Liberty Legion hero, links only to Jeffrey Mace, the Patriot (who his article
+        says coached him). Mahr Vehl, the Ultimate-universe Kree captain, links only to Genis-Vell, and no page links to
+        him at all. A one-exit station is exactly as far from Central as its one exit is.</p>
+      <p>The trip the other way is different. Spider-Man's own page links to only <span data-k="n:sm_out">9</span>
+        characters, so following <em>his</em> links reaches <span data-k="n:from_sm_reach">230</span> characters, the
+        farthest <span data-k="n:from_sm_max">6</span> stops away. <span data-k="n:no_route_to">29</span> characters have
+        no one-way route to him at all: <span data-k="n:no_route_to_giant">3</span> in the main network whose pages link
+        to nobody, plus the <span data-k="n:island">9</span>-station island and the <span data-k="n:isolates">17</span> isolated characters. We count those as unreachable; we never
+        give them a distance.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section id="closure">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-yellow);color:var(--ink)">3</span>Close the Central Station</h2>
+
+    <div class="notice">
+      <div class="bar"></div>
+      <div class="body">
+        <div class="title">Planned closure<span class="sep">·</span>Spider-Man<span class="sep">·</span>all <span data-k="n:sm_k">106</span> tracks out of service</div>
+        <p>What happens to the <span data-k="n:sm_pairs">37,950</span> journeys between the other <span data-k="n:others">276</span> stations
+          (two-way tracks):</p>
+      </div>
+    </div>
+
+    <div class="board" role="group" aria-label="Journeys after closing Spider-Man">
+      <div class="head"><span>Journeys between the other stations</span><span class="wideonly">After the closure</span></div>
+      <div class="row"><span class="k">Unchanged</span><span class="v big"><span data-k="n:sm_same">33,528</span></span><span class="n"><span data-k="n:sm_same_pct">88%</span> are exactly as short as before</span></div>
+      <div class="row"><span class="k">Longer</span><span class="v big"><span data-k="n:sm_longer">3,057</span></span><span class="n"><span data-k="n:sm_longer_pct">8.1%</span>; <span data-k="n:sm_longer_by1">2,930</span> of them by a single stop</span></div>
+      <div class="row"><span class="k">Cut</span><span class="v big"><span data-k="n:sm_cut">1,365</span></span><span class="n"><span data-k="n:sm_cut_pct">3.6%</span>; every one starts or ends at a stranded station</span></div>
+    </div>
+
+    <div class="prose">
+      <p>The <span data-k="n:sm_stranded">5</span> stranded stations are Enigma, Ethan Edwards, Helix, NFL SuperPro and
+        Thunderclap: characters whose only link, in either direction, is with Spider-Man. The other
+        <span data-k="n:sm_main">271</span> stations stay in one piece, and the mean journey goes from
+        <span data-k="n:aspl">2.67</span> to <span data-k="n:aspl_after">2.77</span> stops.</p>
+      <p><strong>So where did his <span data-k="n:sm_btw">23.5%</span> go?</strong> Betweenness gives Spider-Man credit
+        for every shortest journey he lies on, including the ones that have an equally short way around him. A closure
+        only hurts journeys with <em>no</em> equally short detour. Split his betweenness that way and
+        <span data-k="n:sm_need">11.7%</span> of journeys need him, while <span data-k="n:sm_detour">11.8%</span> is
+        traffic that had a detour all along. Betweenness measures traffic, not how replaceable a station is. It is an
+        upper bound on the share of journeys a closure can make longer.</p>
+      <p>With the arrows kept, the picture is the same: the largest strongly connected component goes from
+        <span data-k="n:scc_before">229</span> stations to <span data-k="n:scc_after">228</span>, losing only Spider-Man himself.</p>
+    </div>
+
+    <h3>The ten busiest interchanges, closed one at a time</h3>
+    <div class="tablewrap">
+      <table class="tt interchanges">
+        <thead><tr>
+          <th>Station</th><th class="num">Tracks</th><th class="num">Through traffic<br>(betweenness)</th>
+          <th class="num">Journeys that<br>need it</th><th class="num">Need ÷<br>traffic</th><th>Stranded</th>
+        </tr></thead>
+        <tbody id="board-rows"></tbody>
+      </table>
+    </div>
+    <p class="muted prose" style="font-size:16px">Through traffic is the share of shortest journeys between other stations
+      that pass through the station, with shared credit when there are several equally short routes (betweenness, as
+      networkx normalises it). "Need it" counts only journeys whose <em>every</em> shortest route passes through it,
+      out of the same set of journeys, so the two columns compare directly. Black Widow stands out: the highest
+      need-to-traffic ratio in the top ten, and the second-most stations stranded. The course page calls her a broker
+      (twice her shuffled betweenness). This table says the same thing from the other side: her traffic has nowhere else to go.</p>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section id="closures">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-blue)">4</span>Close them all</h2>
+    <div class="prose">
+      <p>One closure does not break the network, so we kept going. Each closing order is a line on the chart. A
+        <strong>fixed list</strong> ranks every station once, on the intact network, and closes from the top. A
+        <strong>re-ranked</strong> order recomputes the measure on what is left after every closure and closes the new
+        top station. Ties go alphabetically, so every run is identical.</p>
+    </div>
+
+    <figure class="fig">
+      <div class="title">Stations still in the largest connected piece</div>
+      <div class="subtitle">Two-way giant component, <span data-k="n:n_giant">277</span> stations. The horizontal line is half the network (<span data-k="c:half_threshold">138.5</span> stations); circles mark where each line first falls below it.</div>
+      <div class="legend">
+        <span><i class="sw" style="background:#257de0"></i>Betweenness, re-ranked: half at&nbsp;<span data-k="c:half_btw_rerank">63</span></span>
+        <span><i class="sw" style="background:#f47230"></i>Degree, re-ranked: half at&nbsp;<span data-k="c:half_deg_rerank">74</span></span>
+        <span><i class="sw dash"></i><i class="sw band" style="background:rgba(37,125,224,.18);margin-left:-34px;width:26px"></i>Betweenness, re-ranked, on <span data-k="c:shuffles">100</span>&nbsp;shuffles (mean, 5–95%): half at&nbsp;<span data-k="c:null_btw_half">72.2</span></span>
+        <span><i class="sw band" style="background:rgba(139,143,152,.35)"></i>Random order (mean, 5–95% of <span data-k="c:random_orders">1,000</span>): half at&nbsp;<span data-k="c:half_random">128</span></span>
+      </div>
+      <div class="chartwrap" id="chart"></div>
+      <div class="slider">
+        <label for="k">Stations closed</label>
+        <input id="k" type="range" min="0" max="180" step="1" value="0">
+        <output id="k-out" for="k"></output>
+      </div>
+      <div class="board readout" aria-live="polite">
+        <div class="head"><span>Largest piece after this many closures</span><span class="wideonly">Stations</span></div>
+        <div id="readout-rows"></div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <p>For the first fifty-odd closures every targeted order closes the same famous stations (Spider-Man, Hulk,
+        Wolverine, Doctor Strange, Deadpool, She-Hulk …), and the curves lie on top of each other: the two re-ranked
+        lines stay within <span data-k="c:diverge_gap">10</span> stations of each other until closure <span data-k="c:diverge_k">53</span>. Then the hubs
+        are gone and the orders part. Re-ranked degree keeps closing whatever is biggest. Re-ranked betweenness starts
+        closing the stations that hold whole corners of the universe to the rest, and the network comes apart in
+        chunks. Below half at closure <span data-k="c:half_btw_rerank">63</span>
+        (<span data-k="c:half_btw_rerank_pct">23%</span> of stations). At closure <span data-k="c:cascade_k">74</span>,
+        Sabra, the largest piece drops from <span data-k="c:cascade_before">120</span> to
+        <span data-k="c:cascade_after">88</span>. Re-ranked degree needs <span data-k="c:half_deg_rerank">74</span>
+        closures to halve it, the best fixed list <span data-k="c:half_fixed_best">81</span>, and a random order
+        <span data-k="c:half_random">128</span> (5–95%: <span data-k="c:half_random_lo">122</span>–<span data-k="c:half_random_hi">134</span>).</p>
+      <p>At the moment it falls below half, the network has broken into these pieces of five or more stations:</p>
+      <ul id="pieces"></ul>
+      <p>The smallest of them names its own corner: the 2099 and New Universe titles.</p>
+    </div>
+
+    <h3>Compared to what</h3>
+    <div class="prose">
+      <p>Is <span data-k="c:half_btw_rerank">63</span> a fact about Marvel, or about any network with Marvel's degrees? The degree-preserving shuffle keeps
+        every station's number of tracks and randomises who connects to whom. On <span data-k="c:shuffles">100</span>
+        shuffles, the same re-ranked betweenness attack needs <span data-k="c:null_btw_half">72.2</span> ±
+        <span data-k="c:null_btw_sd">2.9</span> closures. None of them splits as early as the real network (fewest:
+        <span data-k="c:null_btw_min">65</span>), z = <span data-k="c:z_half">−3.1</span>.</p>
+      <p>The sharper result is the comparison between the two re-ranked attacks. On the shuffles, betweenness is barely
+        better than degree (<span data-k="c:null_deg_half">75.2</span> ± <span data-k="c:null_deg_sd">2.4</span> for degree,
+        a gap of <span data-k="c:gap_null">3.0</span> closures). On the real network it is
+        <span data-k="c:gap_real">11</span> closures better. The shuffle keeps the degrees and destroys the structure: the
+        real network has <span data-k="c:tri_real">1,835</span> triangles, the shuffles about
+        <span data-k="c:tri_null">1,188</span>. Marvel is built in corners (teams, eras, alternate universes), and
+        betweenness finds the seams between them. A network with the same degrees and no corners gives it nothing to find.</p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="tt">
+        <thead><tr><th>Closing order</th><th class="num">Closures to split Marvel in half</th><th class="num">Same, on <span data-k="c:shuffles">100</span> shuffles (mean ± sd)</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><span class="key" style="background:#257de0"></span>Betweenness, re-ranked</td><td class="num" data-k="c:half_btw_rerank">63</td><td class="num"><span data-k="c:null_btw_half">72.2</span> ± <span data-k="c:null_btw_sd">2.9</span></td></tr>
+          <tr><td><span class="key" style="background:#f47230"></span>Degree, re-ranked</td><td class="num" data-k="c:half_deg_rerank">74</td><td class="num"><span data-k="c:null_deg_half">75.2</span> ± <span data-k="c:null_deg_sd">2.4</span></td></tr>
+          <tr><td>Degree, fixed list</td><td class="num" data-k="c:half_deg_fixed">81</td><td class="num muted">not run</td></tr>
+          <tr><td>Betweenness, fixed list</td><td class="num" data-k="c:half_btw_fixed">81</td><td class="num muted">not run</td></tr>
+          <tr><td>PageRank (directed, α = 0.85), fixed list</td><td class="num" data-k="c:half_pr_fixed">82</td><td class="num muted">not run</td></tr>
+          <tr><td>Closeness, fixed list</td><td class="num" data-k="c:half_clo_fixed">91</td><td class="num muted">not run</td></tr>
+          <tr><td><span class="key" style="background:#8b8f98"></span>Random order (mean of <span data-k="c:random_orders">1,000</span>; 5–95%)</td><td class="num"><span data-k="c:half_random">128</span> (<span data-k="c:half_random_lo">122</span>–<span data-k="c:half_random_hi">134</span>)</td><td class="num muted">not run</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted prose" style="font-size:16px">"Split in half" = the first closure after which the largest connected
+      piece holds fewer than <span data-k="c:half_threshold">138.5</span> of the <span data-k="n:n_giant">277</span> stations. The fixed lists land close together; they all open with the same hubs.</p>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section id="surprised">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-violet)">5</span>What surprised us</h2>
+    <div class="prose">
+      <p><strong>Central Station can be replaced.</strong> We expected closing Spider-Man to be a disaster. It adds a tenth of a
+        stop to the average journey and strands only the stations that hang off him by a single track. Half of his
+        betweenness is traffic that had an equally short way around him.</p>
+      <p><strong>Betweenness beats degree only on the real network.</strong> On shuffled networks with identical degrees
+        the two attacks are nearly tied. On Marvel, betweenness wins by <span data-k="c:gap_real">11</span> closures. So
+        that advantage measures the network's corners, not its hubs.</p>
+      <p><strong>The farthest stations are short link lists, not forgotten characters.</strong> All three <span data-k="n:to_sm_max">4</span>-stop journeys
+        start on a page with exactly one link into the roster. On one-way tracks, distance is partly a fact about how a
+        Wikipedia article was written.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section id="checked">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-green)">6</span>How we checked</h2>
+    <div class="prose"><p>Every number on this page is written by a script in
+      <a href="https://github.com/Neismo/02805-SocialGraphs/tree/master/scripts/week3">scripts/week3/</a>.
+      <code>checks.py</code> recomputes the headline numbers a second, independent way, and <code>verify_page.py</code>
+      confirms that the numbers typed into this page match the JSON the analysis wrote.</p></div>
+    <div class="checks">
+      <div class="ph"><span>Inspection log</span><span><span data-k="k:passed">47</span>/<span data-k="k:total">47</span> checks pass</span></div>
+      <ol>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>Journey lengths.</strong> Our own short breadth-first
+          search gives the same rings around Spider-Man as networkx (<span data-k="n:two_way_rings">106 / 152 / 18</span>), the same
+          mean journey <span data-k="n:aspl">2.67</span> and diameter <span data-k="n:diameter">6</span>. All of these also
+          match the numbers printed on the course's week-3 page.
+          <span class="how">The planner on this page runs a third BFS, in JavaScript in your browser; check_planner.py
+          loads the page and confirms it gives the same ring counts as Python, both one-way and two-way.</span></div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>One-way reach.</strong> Our BFS on reversed links agrees with
+          networkx's <code>ancestors</code> (<span data-k="n:to_sm_reach">273</span> characters can reach Spider-Man);
+          following his links reaches <span data-k="n:from_sm_reach">230</span> and the largest strongly connected component
+          is <span data-k="n:scc_before">229</span>, as the course page says. We counted the links on the three farthest pages:
+          one each.</div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>Spider-Man's betweenness, three ways.</strong> networkx,
+          igraph (a separate C library) and a brute-force count straight from the definition (shortest-path counts σ
+          from BFS) all give <span data-k="n:sm_btw">23.5%</span>.</div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>The closure, by hand and by counting.</strong> Each of
+          the <span data-k="n:sm_stranded">5</span> stranded stations has exactly one neighbour: Spider-Man. The
+          <span data-k="n:sm_cut">1,365</span> cut journeys are exactly <span data-k="n:sm_stranded">5</span> × <span data-k="n:sm_main">271</span> plus every pair
+          among the stranded stations themselves: each is cut off from the rest of the network and from the others. And the journeys that get longer or are cut, found by actually closing the station,
+          equal the pairs whose every shortest route runs through him, found by path counting without closing anything. That
+          holds for all ten rows of the interchange table.</div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>Every closure curve, twice.</strong> networkx's connected
+          components at each step and a union-find that re-opens stations in reverse order give identical curves for all
+          six orders. igraph re-ran the whole re-ranked betweenness attack on its own and also splits the network at
+          closure <span data-k="c:half_btw_rerank">63</span>, closing the same stations in the same order up to that point.</div></li>
+        <li><span class="tick" aria-hidden="true">✓</span><div><strong>The threshold isn't doing the work.</strong> "Half" is
+          a convention, and the curve drifts through it (<span data-k="c:drift_sizes">140, 139, 138</span> stations at closures <span data-k="c:drift_k">61–63</span>). Comparing whole curves
+          instead (Schneider's R, the mean share of stations still connected over the entire closing sequence) gives the
+          same answer: real <span data-k="c:R_real">0.209</span> vs shuffles <span data-k="c:R_null">0.223</span> ±
+          <span data-k="c:R_null_sd">0.005</span>, z = <span data-k="c:z_R">−2.9</span>.</div></li>
+        <li><span class="tick warn" aria-hidden="true">!</span><div><strong>Station names.</strong> For
+          <span data-k="n:name_mismatch">5</span> characters the node file's <code>name</code> column is a different title from
+          the page the links point at: <code>Phoenix_Force</code> is named "Phoenix (Guardians of the Galaxy)",
+          <code>NFL_SuperPro</code> "Phil Grayfield". Our first map labelled a stranded station "Phil Grayfield", which is
+          how we noticed. Every node's URL is its <code>node_id</code> page, so every sign here uses the page title.
+          Our two ways of counting these rows first disagreed: one rule treated "Red Raven (Dania)" and the page
+          <code>Red_Raven_(Marvel_Comics)</code> as the same name because both start "Red Raven". They are not the same
+          title, so we count it.</div></li>
+        <li><span class="tick warn" aria-hidden="true">!</span><div><strong>The null, inspected.</strong> Every shuffle keeps
+          every station's degree (asserted in code), and the shuffles really mixed: triangles fall from
+          <span data-k="c:tri_real">1,835</span> to about <span data-k="c:tri_null">1,188</span>. One thing we
+          did not expect: only <span data-k="c:shuffles_connected">94</span> of the <span data-k="c:shuffles">100</span> shuffles
+          stayed in one piece (the smallest starts with <span data-k="c:null_start_min">275</span> of <span data-k="n:n_giant">277</span> stations connected). We kept
+          them. A shuffle that starts a station or two short is slightly <em>easier</em> to halve, so this makes the null harder
+          to beat, not easier.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section id="limits">
+    <h2><span class="bullet" aria-hidden="true" style="background:var(--l-grey)">7</span>One limitation</h2>
+    <div class="notice">
+      <div class="bar"></div>
+      <div class="body">
+        <div class="title">Engineering notice<span class="sep">·</span><span data-k="c:half_btw_rerank">63</span> is an upper bound</div>
+        <p>Re-ranked betweenness is greedy: it always closes the current top station and never plans ahead. Finding the
+          smallest set of stations whose removal splits a network in half is a hard combinatorial problem, and a cleverer
+          attack could probably do it with fewer than <span data-k="c:half_btw_rerank">63</span> closures. The comparison with the shuffles is fair (the same greedy
+          attack runs on both), so the "compared to what" result stands. But read <span data-k="c:half_btw_rerank">63</span> as "at most <span data-k="c:half_btw_rerank">63</span>", not as the network's
+          true breaking point.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Week 3<span class="sep">·</span>DTU 02805 Social Graphs and Interactions<br>Noah Ruy (s244207) &amp; Oliver (s194591)</div>
+    <div><a href="../index.html">← Back to the hub</a><br>
+      <a href="https://github.com/Neismo/02805-SocialGraphs/tree/master/scripts/week3">Analysis code (scripts/week3)</a></div>
+    <div>Data: course snapshot of Wikipedia's<br>Category:Marvel Comics superheroes, 2026-08-26</div>
+  </div>
+</footer>
+
+<script src="metro.js"></script>
+</body>
+</html>
