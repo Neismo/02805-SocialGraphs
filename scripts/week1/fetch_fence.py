@@ -328,6 +328,29 @@ def main():
         OUT / "loner_mentions.tsv", sep="\t", index=False)
     print(f"pages that stay alone: {loners}; plain-text mentions elsewhere: {len(mentions)}")
 
+    # 5c. The parent folder today vs the roster. Today's parent lists pages the roster lacks.
+    #     Did they join after August, or were they already filed there? We cannot list the
+    #     category as it was, but we can read each entry's August text for an explicit
+    #     [[Category:Marvel Comics superheroes]] tag. A redirect entry stands for the page it
+    #     points to (the course's roster resolves redirects the same way).
+    parent_extra = sorted(set(canon[t] for t in direct_now) - roster_today)
+    extra_entries = sorted(t for t in direct_now if canon[t] in parent_extra)
+    entry_text = {}
+    for k in range(0, len(extra_entries), EXPORT_BATCH):
+        entry_text.update(export_as_of(extra_entries[k:k + EXPORT_BATCH], SNAPSHOT_END))
+    tagged_in_august = sorted({canon[t] for t in extra_entries
+                               if t in entry_text and EXPLICIT_CAT.search(entry_text[t]["text"])})
+    via_redirect_only = sorted(set(parent_extra) - set(direct_now))
+    # article pages filed straight in the parent that are in neither network (e.g. Red Hulk):
+    # does any of them link to an isolate or the island page? (by title or today's redirect)
+    outside_both = sorted(p for p in parent_extra if p in direct_now and p not in alias)
+    outside_links = sorted({(p, alias[t]) for p in outside_both if p in entry_text
+                            for t in linked_titles(entry_text[p]["text"])
+                            if alias.get(t) in outsiders})
+    print(f"parent today: {len(parent_extra)} pages not in the roster; {len(tagged_in_august)} were "
+          f"tagged into it in August already; {len(via_redirect_only)} only through redirects; "
+          f"{len(outside_both)} articles in neither network, links from them to outsiders: {outside_links}")
+
     # 6. Since August: roster pages that are no longer articles under their snapshot title.
     pd.DataFrame(since).to_csv(OUT / "since.tsv", sep="\t", index=False)
     print(f"roster pages renamed or merged since the snapshot: {len(since)}")
@@ -335,7 +358,12 @@ def main():
     meta = {"parent": PARENT, "snapshot_end": SNAPSHOT_END,
             "all_subcats": subcats, "opened_subcats": opened,
             "direct_pages_today": len(direct_now),
-            "joined_parent_since_snapshot": len(set(canon[t] for t in direct_now) - roster_today),
+            "parent_pages_not_in_roster": len(parent_extra),
+            "parent_pages_not_in_roster_tagged_in_august": len(tagged_in_august),
+            "parent_pages_not_in_roster_via_redirect_only": len(via_redirect_only),
+            "parent_articles_in_neither_network": outside_both,
+            "links_from_those_to_outsiders": [list(e) for e in outside_links],
+            "parent_pages_not_in_roster_untagged_in_august": sorted(set(parent_extra) - set(tagged_in_august)),
             "subfolder_entries": len(membership),
             "subfolder_redirect_entries": len(redirect_entries),
             "subfolder_articles": len(members),

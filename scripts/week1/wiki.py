@@ -101,7 +101,9 @@ def _get(url, body=None):
 # ----------------------------------------------------------------------- links
 # [[Target]], [[Target|label]], [[Target#Section|label]]. The label may not contain [[ or ]],
 # so [[File:x.jpg|caption with [[Link]]]] yields the inner [[Link]] (a real article link).
-LINK = re.compile(r"\[\[\s*([^\[\]|#]*?)\s*(?:#[^\[\]|]*)?(?:\|[^\[\]]*)?\]\]")
+# It MAY contain a single [bracketed] bit: Lin Lie's page has [[Miles Morales|Miles [Morales]]].
+# Our first regex skipped that one link; check_links_mwparser.py (a real wikitext parser) caught it.
+LINK = re.compile(r"\[\[\s*([^\[\]|#]*?)\s*(?:#[^\[\]|]*)?(?:\|(?:[^\[\]]|\[[^\[\]]*\])*)?\]\]")
 # Namespaces that are not articles. Article titles may contain a colon ("Mark Hazzard: Merc"
 # is a roster page), so we cannot drop every colon; anything else that is not an article
 # simply fails to match a page of the folder later on.

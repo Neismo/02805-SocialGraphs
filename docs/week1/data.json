@@ -19,7 +19,7 @@
  },
  "opened": {
   "n": 790,
-  "m": 11048,
+  "m": 11049,
   "behind": 487,
   "components": 11,
   "giant": 775,
@@ -64,6 +64,12 @@
   "both": 1784,
   "only_snapshot": [],
   "only_ours": []
+ },
+ "check_parser": {
+  "regex_links": 11049,
+  "parser_links": 11049,
+  "only_regex": [],
+  "only_parser": []
  },
  "outsiders": [
   {
@@ -1673,7 +1679,30 @@
    "Category:Marvel Comics superheroes who debuted as supervillains"
   ],
   "direct_pages_today": 348,
-  "joined_parent_since_snapshot": 40,
+  "parent_pages_not_in_roster": 40,
+  "parent_pages_not_in_roster_tagged_in_august": 36,
+  "parent_pages_not_in_roster_via_redirect_only": 26,
+  "parent_articles_in_neither_network": [
+   "Crusaders (Marvel Comics)",
+   "Inhumans",
+   "List of Amalgam Comics characters",
+   "List of Marvel Comics characters: B",
+   "List of Marvel Comics characters: P",
+   "List of Marvel Comics characters: T",
+   "List of Marvel Comics characters: V",
+   "List of incarnations of Spider-Man",
+   "Miss America (Marvel Comics)",
+   "Red Hulk",
+   "Saint Sinner (comics)",
+   "Spitfire (New Universe)"
+  ],
+  "links_from_those_to_outsiders": [],
+  "parent_pages_not_in_roster_untagged_in_august": [
+   "Forbush Man",
+   "List of Marvel Comics characters: T",
+   "List of incarnations of Spider-Man",
+   "Miss America (Marvel Comics)"
+  ],
   "subfolder_entries": 744,
   "subfolder_redirect_entries": 63,
   "subfolder_articles": 681,

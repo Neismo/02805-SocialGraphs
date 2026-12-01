@@ -5,7 +5,8 @@
 """Every number on docs/week1/index.html comes out of this script.
 
 Inputs  docs/data/week1_nodes.tsv, week1_edges.tsv   the course snapshot (303 nodes, 1,784 links)
-        scripts/week1/out/*                           from fetch_fence.py (no network needed here)
+        scripts/week1/out/*                           from fetch_fence.py and check_links_mwparser.py
+                                                      (no network needed here)
 Output  docs/week1/data.json
 
 Run:    uv run scripts/week1/analyze_fence.py
@@ -102,6 +103,15 @@ def main():
         print("   only in snapshot:", e)
     for e in only_ours[:20]:
         print("   only in ours:    ", e)
+    assert not only_snap and not only_ours, "our link reader disagrees with the course file"
+
+    # ------------------------------------------------------- check 1b: a second link reader
+    # check_links_mwparser.py re-reads every August text with a real wikitext parser.
+    second = json.loads((OUT / "check_links.json").read_text())
+    print(f"check 1b regex vs parser: {second['regex_links']} vs {second['parser_links']} links, "
+          f"only regex {second['only_regex']}, only parser {second['only_parser']}")
+    assert second["regex_links"] == F.number_of_edges(), "check_links.json is stale: re-run it"
+    assert not second["only_regex"] and not second["only_parser"]
 
     # ------------------------------------------------------- the snapshot's outsiders
     comps_G = components(G)
@@ -209,6 +219,7 @@ def main():
         "check_extractor": {"snapshot": len(snap), "ours": len(ours), "both": len(both),
                             "only_snapshot": [list(e) for e in only_snap],
                             "only_ours": [list(e) for e in only_ours]},
+        "check_parser": second,
         "outsiders": rows, "gained": gained_info, "links": links,
         "subcat_size": subcat_size,
         "share_kept": round(len(snap) / (len(snap) + links_to_behind), 3),

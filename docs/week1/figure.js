@@ -13,7 +13,7 @@
 
   // What we read on the pages that stay alone (August text). Reading, not computing.
   const READING = {
-    "Charcoal (comics)": "Thunderbolts member, made for a fan contest. His page links to the Thunderbolts (a team) and to Arnim Zola and Graviton (villains). A copyright dispute meant Marvel chose not to bring him back.",
+    "Charcoal (comics)": "Thunderbolts member, made for a fan contest. His page links to no hero: only to the Thunderbolts, the Secret Empire, and the villains Arnim Zola and Graviton. A copyright dispute meant Marvel chose not to bring him back.",
     "Illuminator (Marvel Comics)": "Christian hero from a 1993 collaboration with the publisher Thomas Nelson.",
     "Sean and Chris": "Twins from NEW-GEN (2010), a series with its own world and cast.",
     "Solarman": "Created for Pendulum Press (1979); two Marvel issues in 1989.",
