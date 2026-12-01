@@ -207,6 +207,11 @@ strong { color: #fff; }
 }
 .card.flipped .card-inner { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) { .card-inner { transition: none; } }
+/* "New hand": cards are collected face down and dealt back in a new order */
+.cards.dealing .card-inner { transition: none; }
+.card.dealt { animation: deal .45s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes deal { from { opacity: 0; transform: translateY(-28px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card.dealt { animation: none; } }
 .face {
   grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   position: relative;

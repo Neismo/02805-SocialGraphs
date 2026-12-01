@@ -376,6 +376,32 @@ function placeBet(card, bet) {
   updateTally();
 }
 
+/* "New hand": collect every card face down, shuffle their order on the table and deal them back
+   in, so a visible deal happens even before any bet. Only the display order is random; the
+   numbers on each card come from casino.json and never change. */
+function dealNewHand() {
+  Object.keys(bets).forEach((k) => delete bets[k]);
+  const table = document.getElementById("cards");
+  const cards = [...table.querySelectorAll(".card")];
+  table.classList.add("dealing");                       // flip back instantly, no half-turned cards
+  cards.forEach((c) => {
+    c.classList.remove("flipped", "dealt");
+    const res = c.querySelector(".result");
+    res.className = "result"; res.textContent = "";
+  });
+  for (let i = cards.length - 1; i > 0; i--) {          // Fisher–Yates shuffle of the order
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  cards.forEach((c, i) => { c.style.animationDelay = `${i * 70}ms`; table.append(c); });
+  void table.offsetWidth;                               // restart the deal animation every time
+  cards.forEach((c) => c.classList.add("dealt"));
+  requestAnimationFrame(() => table.classList.remove("dealing"));
+  updateTally();
+  document.getElementById("tally-text").textContent = `New hand dealt: ${cards.length} cards, place your bets`;
+  if (table.getBoundingClientRect().top < 0) table.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function updateTally() {
   const played = Object.entries(bets).filter(([, b]) => b !== "reveal");
   const right = played.filter(([id, b]) => betIsRight(b, P[id].verdict)).length;
@@ -514,11 +540,7 @@ async function boot() {
   document.getElementById("reveal-all").addEventListener("click", () => {
     CARDS.forEach((c) => { if (!bets[c.id]) placeBet(c, "reveal"); });
   });
-  document.getElementById("reset-bets").addEventListener("click", () => {
-    Object.keys(bets).forEach((k) => delete bets[k]);
-    document.querySelectorAll(".card").forEach((c) => c.classList.remove("flipped"));
-    updateTally();
-  });
+  document.getElementById("reset-bets").addEventListener("click", dealNewHand);
   document.getElementById("lever").addEventListener("click", pullLever);
   pullLever();
 }
