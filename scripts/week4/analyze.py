@@ -174,13 +174,26 @@ def medoid(runs):
     return int(np.nanargmax(np.nanmean(M, axis=1))), np.nanmean(M, axis=1)
 
 
+def home_room(ref_labels):
+    """The reference department that holds most of these people, or None when two
+    departments tie for most: then the group has no single home. (Without this rule the
+    tie goes to whichever department Counter happens to see first, i.e. that of the
+    alphabetically first member: an arbitrary choice that moves a handful of
+    philosophers in or out of "kept". main() prints how many groups tie.)"""
+    (top, n_top), *rest = collections.Counter(ref_labels).most_common(2)
+    return None if rest and rest[0][1] == n_top else top
+
+
 def map_to_reference(lab, ref):
     """Rename every group of a run after the reference department most of its members
-    sit in (majority vote). A finer group nested in one department gets its name."""
-    out = np.empty_like(ref)
+    sit in (majority vote). A finer group nested in one department gets its name; a group
+    split evenly between two departments gets no name (-1), so nobody in it is "kept"."""
+    out = np.full(len(ref), -1)
     for c in np.unique(lab):
         members = lab == c
-        out[members] = collections.Counter(ref[members]).most_common(1)[0][0]
+        home = home_room(ref[members])
+        if home is not None:
+            out[members] = home
     return out
 
 
@@ -216,8 +229,11 @@ TEAM_NAMES = [
     ("The_Buddha", "Indian philosophy"),
     ("Avicenna", "Islamic philosophy"),
     ("Maimonides", "Jewish philosophy"),
-    ("John_Stuart_Mill", "Victorian Britain"),
-    ("Galileo_Galilei", "Scientific Revolution"),
+    # 34 of its 76 are on the 18th-century list (Bentham, Dugald Stewart, James Mill),
+    # plus Comte and Emerson, so not "Victorian Britain": named after two of its hubs.
+    ("John_Stuart_Mill", "From Bentham to Darwin"),
+    # Pico, Cusa, Bruno, Ficino and Paracelsus sit here next to Galileo and Kepler.
+    ("Galileo_Galilei", "Renaissance & Scientific Revolution"),
     ("Pietro_Pomponazzi", "Averroes & the Paduan Aristotelians"),
     ("Karl_Marx", "Marx & the socialists"),
     ("Martin_Luther", "Reformation & late scholastics"),
@@ -328,11 +344,15 @@ def main():
     stay_I = np.sum([map_to_reference(lab, ref) == ref for lab in I], axis=0)
     security = stay_L + stay_I  # out of 19 other runs
     n_runs = len(others_L) + len(I)
+    # robustness: the same count with the ten-attempt Infomap runs (I10, computed above)
+    stay_I10 = np.sum([map_to_reference(lab, ref) == ref for lab in I10], axis=0)
+    sec_all_10 = int((stay_L + stay_I10 == n_runs).sum())
+    n_ties = sum(home_room(ref[lab == c]) is None for lab in others_L + I for c in np.unique(lab))
+    print("groups in the 19 other runs split evenly between two reference departments:", n_ties)
     # share of each philosopher's links that stay inside their reference department
     lab_of = dict(zip(order, ref))
     in_share = np.array([sum(lab_of[v] == lab_of[n] for v in H[n]) / H.degree(n) for n in order])
-    team_home = {t: collections.Counter(ref[iref == t]).most_common(1)[0][0]
-                 for t in np.unique(iref)}
+    team_home = {t: home_room(ref[iref == t]) for t in np.unique(iref)}  # None = tied
     nested = np.array([team_home[iref[i]] == ref[i] for i in range(len(order))])
 
     # ---------------------------------------------------------- null model
@@ -348,8 +368,10 @@ def main():
         null_savings.append(float(rres.relative_codelength_savings))
         null_giant.append(collections.Counter(rlab).most_common(1)[0][1])
     z = (np.mean(L_q) - np.mean(null_q)) / np.std(null_q, ddof=1)
-    # The week page's null is a configuration-model draw with self-loops and parallel
-    # links dropped (louvain-steps.js), which loses some links; run that recipe too.
+    # louvain-steps.js only says its 0.228 comes from "configuration-model shuffles".
+    # Our GUESS at that recipe (the course's code is not public): a networkx
+    # configuration-model draw with self-loops and parallel links dropped, which loses
+    # some links. Run it too, to see whether it explains the gap.
     cm_q, cm_lost = [], []
     for k in range(N_SHUFFLES):
         C = nx.Graph(nx.configuration_model(deg.tolist(), seed=k))  # Graph() merges parallels
@@ -408,10 +430,11 @@ def main():
           "0.228 ± 0.002 (week 4 page)",
           abs(np.mean(null_q) - 0.228) <= 0.002,
           f"nx.double_edge_swap, {SWAPS_PER_EDGE} swaps per link; degrees asserted equal.")
-    check("The course's own null recipe: configuration model, self-loops and parallel links dropped",
+    check("Our guess at the course's null: configuration model, self-loops and parallel links dropped",
           f"{fmt(np.mean(cm_q))} ± {fmt(np.std(cm_q, ddof=1))}, losing {min(cm_lost)}–{max(cm_lost)} links per draw",
           "0.228 ± 0.002 (week 4 page)", abs(np.mean(cm_q) - 0.228) <= 0.002,
-          "Explains the difference above: dropping links makes the null network a bit sparser.")
+          "Likely explains the difference above (dropping links makes the null sparser); "
+          "a guess, since the course's code is not public.")
     check("Modularity: networkx vs the per-community formula, by hand",
           f"max difference {q_diff:.1e} over 10 runs", "should be 0", q_diff < 1e-12,
           "Q = Σ_c [l_c/m − (d_c/2m)²] written out in plain Python.")
@@ -476,8 +499,9 @@ def main():
         split = collections.Counter(ref[mask])
         teams.append({
             "id": int(t), "name": team_names.get(t, ""), "size": int(mask.sum()),
-            "top": top(mask, 6), "home": int(team_home[t]),
-            "purity": split[team_home[t]] / mask.sum(),
+            "top": top(mask, 6),
+            "home": -1 if team_home[t] is None else int(team_home[t]),  # -1: tied, no home
+            "purity": max(split.values()) / mask.sum(),
             "split": {int(k): int(v) for k, v in split.most_common()},
         })
 
@@ -554,8 +578,9 @@ def main():
         "LL_range": f"{fmt(min(LL), 2)}–{fmt(max(LL), 2)}", "LL_mean": fmt(np.mean(LL), 2),
         "II_range": f"{fmt(min(II), 2)}–{fmt(max(II), 2)}", "II_mean": fmt(np.mean(II), 2),
         "LI_range": f"{fmt(min(LI), 2)}–{fmt(max(LI), 2)}", "LI_mean": fmt(np.mean(LI), 2),
-        "II10_range": f"{fmt(min(II10), 2)}–{fmt(max(II10), 2)}",
-        "LI10_range": f"{fmt(min(LI10), 2)}–{fmt(max(LI10), 2)}",
+        "II10_range": f"{fmt(min(II10), 2)}–{fmt(max(II10), 2)}", "II10_mean": fmt(np.mean(II10), 2),
+        "LI10_range": f"{fmt(min(LI10), 2)}–{fmt(max(LI10), 2)}", "LI10_mean": fmt(np.mean(LI10), 2),
+        "sec_all_10": f"{sec_all_10:,}",
         "ref_pair_nmi": fmt(nmi(ref, iref), 2), "nmi_ceiling": fmt(nmi_ceiling, 2),
         "null_q": f"{fmt(np.mean(null_q))} ± {fmt(np.std(null_q, ddof=1))}",
         "null_k_range": f"{min(null_k)}–{max(null_k)}",

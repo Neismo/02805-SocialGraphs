@@ -15,7 +15,6 @@
 
 <header class="ceiling">
   <nav class="topbar" aria-label="Site">
-    <a class="back" href="../index.html">← 02805 hub</a>
     <span class="brand">Lyceum Paper Co. <span class="branch">· Athens branch</span></span>
     <span class="week">Week 4 · Communities</span>
   </nav>
@@ -49,11 +48,12 @@
   <div class="tldr">
     <p class="tldr-k">The short version</p>
     <p>{{fmt.sec_all}} philosophers ({{fmt.sec_all_pct}}) sit in the same department in every one of {{fmt.n_runs}}
-      re-runs by both methods. {{fmt.sec_coin}} ({{fmt.sec_coin_pct}}) are moved in more than half of them. Their links split between
+      re-runs by both methods ({{fmt.sec_all_10}} if Infomap gets ten attempts per run). {{fmt.sec_coin}} ({{fmt.sec_coin_pct}}) are moved in more than half of them. Their links split between
       rooms (median {{fmt.in_share_coin}} stay inside, against {{fmt.in_share_secure}} for the always-kept); the
       best-connected are {{movers.top}}. Louvain and Infomap
-      agree with each other (NMI {{fmt.LI_range}}) only a little less than each agrees with itself
-      ({{fmt.LL_range}} and {{fmt.II_range}}).</p>
+      agree with each other at NMI {{fmt.LI_range}}, on average below how well either agrees with itself
+      across seeds (Louvain {{fmt.LL_range}}; Infomap {{fmt.II_range}}, or {{fmt.II10_range}} once it gets
+      ten attempts per run).</p>
   </div>
 </section>
 
@@ -168,27 +168,37 @@
   <p class="scene-card">Scene 4 · The conference room</p>
   <h2>Do the org charts agree?</h2>
   <p>Every dot is one pair of org charts. If the choice of method mattered more than the choice of seed,
-    the bottom row would sit far to the left of the other two.</p>
+    the bottom row would sit to the left of the other two. Hover a dot for its pair, tap or click it to
+    light up every other pair that shares one of its two charts, and switch Infomap between one and ten
+    attempts per run.</p>
   <figure class="projector">
     <div class="screen">
       <p class="slide-title">Agreement between org charts (NMI)</p>
+      <div class="nmi-toggle" role="group" aria-label="Infomap attempts per run">
+        <span>Infomap attempts per run</span>
+        <button type="button" data-trials="1" class="on" aria-pressed="true">1 (our runs)</button>
+        <button type="button" data-trials="10" aria-pressed="false">10 (best of ten)</button>
+      </div>
       <div id="nmi-plot" class="nmi-plot" role="img" aria-label="Strip plot of NMI values for Louvain–Louvain, Infomap–Infomap and Louvain–Infomap pairs"></div>
+      <p id="nmi-readout" class="nmi-readout" aria-live="polite">Tap or click a dot to pin it.</p>
     </div>
     <figcaption>NMI (<code>sklearn.metrics.normalized_mutual_info_score</code>, arithmetic normalisation) for all
-      pairs: 45 Louvain–Louvain, 45 Infomap–Infomap, 100 Louvain–Infomap. The tick is the mean. Hover a dot
-      for its pair.</figcaption>
+      pairs: 45 Louvain–Louvain, 45 Infomap–Infomap, 100 Louvain–Infomap. The black tick is the mean.
+      “Infomap×10” is Infomap with ten attempts per run, keeping the shortest code (<code>num_trials=10</code>);
+      the seating chart below uses the one-attempt runs.</figcaption>
   </figure>
-  <p>Louvain agrees with itself at <strong>{{fmt.LL_range}}</strong> (mean {{fmt.LL_mean}}), Infomap with itself at
-    <strong>{{fmt.II_range}}</strong> (mean {{fmt.II_mean}}), and the two consultants with each other at
-    <strong>{{fmt.LI_range}}</strong> (mean {{fmt.LI_mean}}). Switching method costs only a little more
-    agreement than switching seed.</p>
-  <p>And part of that cost is not disagreement at all. NMI also punishes different granularity:
-    {{fmt.L_k_range}} departments against {{fmt.I_k_range}} teams. If Infomap's teams were exactly Louvain's
-    departments cut into smaller pieces, the NMI between the two reference charts could reach only
-    <strong>{{fmt.nmi_ceiling}}</strong>; it is <strong>{{fmt.ref_pair_nmi}}</strong>. So instead of “how similar
-    overall?” we ask: <em>whose desk is disputed?</em></p>
-  <p class="note">Robustness: with ten attempts per Infomap run (<code>num_trials=10</code>) Infomap agrees with
-    itself far more ({{fmt.II10_range}}) but not more with Louvain ({{fmt.LI10_range}}).</p>
+  <p>With one attempt per Infomap run, Louvain agrees with itself at <strong>{{fmt.LL_range}}</strong> (mean
+    {{fmt.LL_mean}}), Infomap with itself at <strong>{{fmt.II_range}}</strong> (mean {{fmt.II_mean}}), and the two
+    consultants with each other at <strong>{{fmt.LI_range}}</strong> (mean {{fmt.LI_mean}}). That makes switching
+    method look only a little worse than switching seed, but part of Infomap's seed-to-seed scatter is an
+    optimiser that stopped early. Given ten attempts per run, Infomap agrees with itself at
+    <strong>{{fmt.II10_range}}</strong> (mean {{fmt.II10_mean}}), while its agreement with Louvain stays at
+    <strong>{{fmt.LI10_range}}</strong> (mean {{fmt.LI10_mean}}). The two methods really do draw different charts.</p>
+  <p>Part of that gap is not disagreement at all. NMI also punishes different granularity:
+    {{fmt.L_k_range}} departments against {{fmt.I_k_range}} teams. If we cut every Infomap team along the room
+    walls, so that it nested exactly inside Louvain's departments, the NMI between the two reference charts
+    would still be only <strong>{{fmt.nmi_ceiling}}</strong>; it is <strong>{{fmt.ref_pair_nmi}}</strong>. So instead
+    of “how similar overall?” we ask: <em>whose desk is disputed?</em></p>
 </section>
 
 <!-- ================================================================ SCENE 5: SEATING CHART -->
@@ -218,7 +228,7 @@
       <datalist id="who-list"></datalist>
       <div class="filters" role="group" aria-label="Highlight">
         <button type="button" data-filter="all" class="on">Everyone</button>
-        <button type="button" data-filter="moved">Moved in ≥ half the runs</button>
+        <button type="button" data-filter="moved">Moved in more than half the runs</button>
         <button type="button" data-filter="away">In a dashed pod</button>
       </div>
     </div>
@@ -237,9 +247,12 @@
     unweighted giant component (<code>resolution=1</code>). Pods: Infomap seed {{fmt.I_ref_seed}}, two-level.
     Within a pod, the most-linked philosopher sits top-left. Each group of every other run is renamed after the
     reference department that most of its members sit in, and a philosopher is “kept” when that name matches
-    their room. So when a run merges two rooms, everyone from the room that contributes fewer people counts as
+    their room. A group split evenly between two rooms gets no name, so nobody in it is kept (and an Infomap pod
+    split evenly is dashed in both rooms). So when a run merges two rooms, everyone from the room that contributes fewer people counts as
     moved: that is why whole rooms (Christian thought, the turn of the 20th century) are rarely kept every time.
-    Room names are our reading of the members, not output of either method.</p>
+    Room names are our reading of the members, not output of either method. The ten Infomap runs here use one
+    attempt each; with ten attempts, {{fmt.sec_all_10}} philosophers instead of {{fmt.sec_all}} are kept in all
+    {{fmt.n_runs}} runs.</p>
 
   <div class="findings">
     <div class="sticky">
@@ -320,8 +333,8 @@
       </div>
     </figure>
     <div>
-      <p>Louvain puts him with Plato in {{fmt.ari_with_plato}} of 10 runs. His group in each run, with its three
-        most-linked members:</p>
+      <p>Louvain puts him with Plato in {{fmt.ari_with_plato}} of 10 runs. His group in each run (its size counts
+        Aristotle) and its three most-linked other members:</p>
       <ul class="runs">
         {{ARISTOTLE_RUNS}}
       </ul>
@@ -336,7 +349,9 @@
     Russian thought, Marx and the socialists. Louvain's departments read more like eras and regions. But
     Infomap is not simply the finer chart: its biggest team, <em>{{big.name}}</em> ({{big.size}} people), takes
     {{big.n2}} of the {{big.dept2_size}} philosophers in Louvain's <em>{{big.dept2}}</em>. Neither chart is the
-    truth. Where they disagree is where a philosopher really does sit between traditions.</p>
+    truth. In network terms, the desks they fight over belong to philosophers whose links are split between
+    rooms ({{fmt.in_share_coin}} inside, at the median), and whether such a person sits “between traditions”
+    is something we read into the links, not something either method measured.</p>
 </section>
 
 <!-- ================================================================ SCENE 7: HR -->
@@ -369,10 +384,11 @@
     </ul>
     <h3>The two that differ</h3>
     <p><strong>The null.</strong> The week page reports {{null.ref}} for shuffled networks; we get {{fmt.null_q}}.
-      The course explorable's source says its null is a configuration-model shuffle. Running that recipe, which
-      drops self-loops and parallel links and so loses {{fmt.cm_lost}} links per draw, gives {{fmt.cm_q}}, matching the page.
-      Both are right for their recipe. We keep <code>double_edge_swap</code> because it keeps every degree exactly,
-      and the conclusion (real <var>Q</var> far above the null) does not change.</p>
+      The course explorable's source says only that its number comes from “configuration-model shuffles”, and
+      the course's code is not public. Our guess at that recipe (a networkx configuration-model draw with
+      self-loops and parallel links dropped, which loses {{fmt.cm_lost}} links per draw) gives {{fmt.cm_q}}, close
+      to the page. That is a likely explanation, not a confirmed one. We keep <code>double_edge_swap</code>
+      because it keeps every degree exactly, and the conclusion (real <var>Q</var> far above the null) does not change.</p>
     <p><strong>Avicenna and Galileo.</strong> The page says they share a department in {{ag.ref}} runs; we count {{ag.ours}}
       (seeds {{fmt.ag_seeds}}). Our runs reproduce the page's <var>Q</var> range, NMI range and seed-0-vs-1 NMI, so we
       believe we have the same ten partitions. The most-linked member of the shared group, run by run, is
@@ -386,7 +402,7 @@
   <div class="whiteboard small-wb">
     <p class="wb-kicker">One limitation</p>
     <p class="wb-text">Our departments are Louvain-sized. We judged every run against Louvain's reference rooms,
-      so when Infomap draws a team across two rooms (Victorian Britain, the Paduans) its members count as
+      so when Infomap draws a team across two rooms (Bentham to Darwin, the Paduans) its members count as
       “moved”, even where Infomap may be telling the better history. We also threw away link direction and
       weights; Infomap in particular could have used direction.</p>
   </div>
@@ -399,7 +415,7 @@
     with the show. Talking-head quotes are written by us; every number in them is computed.</p>
   <p>Data: the course's frozen philosophers snapshot (2026-09-15). Code: <code>scripts/week4/analyze.py</code> →
     <code>week4.json</code>; <code>scripts/week4/build_page.py</code> fills this page.
-    <a href="../index.html">Back to the hub</a>.</p>
+    DTU 02805 Social Graphs and Interactions, week 4 (communities).</p>
 </footer>
 
 <div id="tip" class="tip" role="tooltip" hidden></div>

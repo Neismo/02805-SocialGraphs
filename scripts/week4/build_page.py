@@ -46,7 +46,7 @@ def aristotle_html(runs):
     rows = []
     for r in runs:
         rows.append(f'<li><span class="seed">seed {r["seed"]}</span> '
-                    f'{r["size"]} colleagues incl. {e(", ".join(r["with"]))}</li>')
+                    f'group of {r["size"]}: {e(", ".join(r["with"]))}</li>')
     return "\n".join(rows)
 
 

@@ -23,57 +23,122 @@
     });
 
   // ------------------------------------------------------------------ NMI strip plot
+  // Hover a dot for its pair; tap/click pins it and lights up every pair that shares one of
+  // its two charts; the toggle swaps Infomap's one-attempt runs for its ten-attempt runs.
   function renderNMI(d) {
     const box = document.getElementById("nmi-plot");
-    const Ls = d.louvain.q.map((_, i) => i);            // Louvain seeds 0..9
-    const Is = d.infomap.k.map((_, i) => i + 1);        // Infomap seeds 1..10
+    const readout = document.getElementById("nmi-readout");
+    const hint = readout.textContent;
+    const Ls = d.louvain.q.map((_, i) => "L" + i);            // Louvain seeds 0..9
+    const Is = d.infomap.k.map((_, i) => "I" + (i + 1));      // Infomap seeds 1..10
     const pairs = (a) => { const out = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) out.push([a[i], a[j]]); return out; };
+    let trials = 1, pinned = null;                             // pinned = {row, k}
     const LLp = pairs(Ls), IIp = pairs(Is), LIp = [];
-    Ls.forEach((a) => Is.forEach((b) => LIp.push([a, b])));
-    const rows = [
-      { vals: d.nmi.LL, label: "Louvain vs Louvain (different seeds)", name: (k) => `Louvain seed ${LLp[k][0]} vs seed ${LLp[k][1]}`, cls: "" },
-      { vals: d.nmi.II, label: "Infomap vs Infomap (different seeds)", name: (k) => `Infomap seed ${IIp[k][0]} vs seed ${IIp[k][1]}`, cls: "" },
-      { vals: d.nmi.LI, label: "Louvain vs Infomap", name: (k) => `Louvain seed ${LIp[k][0]} vs Infomap seed ${LIp[k][1]}`, cls: "li" },
-    ];
+    Ls.forEach((a) => Is.forEach((b) => LIp.push([a, b])));   // same order as analyze.py: Louvain outer
+    const chart = (id) => (id[0] === "L" ? "Louvain seed " : trials === 10 ? "Infomap (10 attempts) seed " : "Infomap seed ") + id.slice(1);
+
+
+    function rows() {
+      // short labels so they fit at phone width; the toggle above says which Infomap runs these are
+      const t10 = trials === 10, im = t10 ? "Infomap×10" : "Infomap";
+      return [
+        { vals: d.nmi.LL, ids: LLp, label: "Louvain vs Louvain (other seed)", cls: "" },
+        { vals: t10 ? d.nmi.II10 : d.nmi.II, ids: IIp, label: `${im} vs ${im} (other seed)`, cls: "" },
+        { vals: t10 ? d.nmi.LI10 : d.nmi.LI, ids: LIp, label: `Louvain vs ${im}`, cls: "li" },
+      ];
+    }
+    const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
 
     function draw() {
-      const W = Math.max(300, box.clientWidth), rowH = 72, top = 6, H = top + rows.length * rowH + 34;
+      const R = rows();
+      const W = Math.max(300, box.clientWidth), rowH = 74, top = 6, H = top + R.length * rowH + 44;
       const x0 = 0.5, x1 = 1.0, padL = 14, padR = 14;
       const x = (v) => padL + ((v - x0) / (x1 - x0)) * (W - padL - padR);
       let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
       s += `<g class="grid">`;
-      for (let t = 0.5; t <= 1.0001; t += 0.1) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + rows.length * rowH}"/>`;
+      for (let t = 0.5; t <= 1.0001; t += 0.1) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + R.length * rowH}"/>`;
       s += `</g>`;
-      rows.forEach((r, ri) => {
-        const y = top + ri * rowH;
-        const mean = r.vals.reduce((a, b) => a + b, 0) / r.vals.length;
-        s += `<text x="${padL}" y="${y + 16}" font-size="13" font-weight="600">${esc(r.label)} · ${r.vals.length} pairs</text>`;
+      R.forEach((r, ri) => {
+        const y = top + ri * rowH, m = mean(r.vals);
+        s += `<text x="${padL}" y="${y + 16}" font-size="13" font-weight="600">${esc(r.label)}</text>`;
+        s += `<text x="${padL}" y="${y + 31}" font-size="12" class="sub">${r.vals.length} pairs · ${Math.min(...r.vals).toFixed(2)}–${Math.max(...r.vals).toFixed(2)} · mean ${m.toFixed(2)}</text>`;
         r.vals.forEach((v, k) => {
-          const jitter = (((k * 37) % 13) - 6) * 1.6;   // fixed jitter so dots don't stack
-          s += `<circle class="dot ${r.cls}" r="5" cx="${x(v).toFixed(1)}" cy="${(y + 44 + jitter).toFixed(1)}" data-row="${ri}" data-k="${k}"/>`;
+          const jitter = (((k * 37) % 13) - 6) * 1.4;   // fixed jitter so dots don't stack
+          s += `<circle class="dot ${r.cls}" r="5" cx="${x(v).toFixed(1)}" cy="${(y + 52 + jitter).toFixed(1)}" data-row="${ri}" data-k="${k}"/>`;
         });
-        s += `<line class="mean" x1="${x(mean)}" x2="${x(mean)}" y1="${y + 26}" y2="${y + 62}"/>`;
+        s += `<line class="mean" x1="${x(m)}" x2="${x(m)}" y1="${y + 38}" y2="${y + 66}"/>`;
       });
-      const ay = top + rows.length * rowH + 4;
+      const ay = top + R.length * rowH + 4;
       s += `<g class="axis">`;
       for (let t = 0.5; t <= 1.0001; t += 0.1) {
         const anchor = t < 0.55 ? "start" : t > 0.95 ? "end" : "middle";
         s += `<text x="${x(t)}" y="${ay + 14}" text-anchor="${anchor}">${t.toFixed(1)}</text>`;
       }
-      s += `<text x="${W / 2}" y="${ay + 30}" text-anchor="middle">NMI (1 = identical org charts)</text></g>`;
+      s += `<text x="${W / 2}" y="${ay + 32}" text-anchor="middle">NMI (1 = identical org charts)</text></g>`;
       s += `</svg>`;
       box.innerHTML = s;
+      highlight();
     }
+
+    function label(ri, k) {
+      const r = rows()[ri], [a, b] = r.ids[k];
+      return `${chart(a)} vs ${chart(b)}: NMI ${r.vals[k].toFixed(3)}`;
+    }
+    function highlight() {
+      const svg = box.querySelector("svg");
+      svg.classList.toggle("dim", pinned !== null);
+      if (pinned === null) {
+        svg.querySelectorAll("circle.dot").forEach((c) => c.classList.remove("sel", "rel"));
+        readout.textContent = hint;
+        return;
+      }
+      const R = rows(), [a, b] = R[pinned.row].ids[pinned.k];
+      let n = 0;
+      svg.querySelectorAll("circle.dot").forEach((c) => {
+        const ids = R[+c.dataset.row].ids[+c.dataset.k];
+        const self = +c.dataset.row === pinned.row && +c.dataset.k === pinned.k;
+        const rel = !self && (ids.includes(a) || ids.includes(b));
+        c.classList.toggle("sel", self);
+        c.classList.toggle("rel", rel);
+        if (rel) n++;
+      });
+      readout.textContent = `${label(pinned.row, pinned.k)}. Lit up: the ${n} other pairs that involve ${chart(a)} or ${chart(b)}. Tap empty space to clear.`;
+    }
+    // nearest dot to the pointer (client px), so a fingertip need not hit a 5-px circle
+    function nearest(ev, maxd) {
+      let best = null, bd = maxd;
+      box.querySelectorAll("circle.dot").forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const dd = Math.hypot(r.left + r.width / 2 - ev.clientX, r.top + r.height / 2 - ev.clientY);
+        if (dd < bd) { bd = dd; best = c; }
+      });
+      return best;
+    }
+
     draw();
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
-    box.addEventListener("mousemove", (ev) => {
-      const c = ev.target.closest("circle.dot");
+    box.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType !== "mouse") return;
+      const c = nearest(ev, 10);
       if (!c) return hideTip();
-      const r = rows[+c.dataset.row], k = +c.dataset.k;
-      showTip(`${r.name(k)}: NMI ${r.vals[k].toFixed(3)}`, ev.clientX, ev.clientY);
+      showTip(label(+c.dataset.row, +c.dataset.k), ev.clientX, ev.clientY);
     });
     box.addEventListener("mouseleave", hideTip);
+    box.addEventListener("click", (ev) => {
+      const c = nearest(ev, 22);
+      pinned = c ? { row: +c.dataset.row, k: +c.dataset.k } : null;
+      hideTip();
+      highlight();
+    });
+    document.querySelectorAll(".nmi-toggle button").forEach((b) => b.addEventListener("click", () => {
+      trials = +b.dataset.trials;
+      document.querySelectorAll(".nmi-toggle button").forEach((x) => {
+        x.classList.toggle("on", x === b);
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      draw();   // same pairs in the same order, so a pinned dot stays pinned
+    }));
   }
 
   // ------------------------------------------------------------------ floor plan
@@ -114,6 +179,7 @@
       // one pod per Infomap team present in this room; home pods first, then by size
       const byTeam = new Map();
       people.forEach((p, i) => { if (p.dept === dept.id) { if (!byTeam.has(p.team)) byTeam.set(p.team, []); byTeam.get(p.team).push(i); } });
+      // home -1: the team is split evenly between two rooms, so it is based in neither
       const pods = [...byTeam.entries()].map(([tid, idx]) => ({ tid, idx, away: teams[tid].home !== dept.id }));
       pods.sort((a, b) => (a.away - b.away) || (b.idx.length - a.idx.length));
       pods.forEach((pod) => {
@@ -149,7 +215,9 @@
         .map(([c, k]) => `${esc(depts[k].short)} ${c}`).join(" · ");
       const teamLine = t.home === p.dept
         ? `${esc(teamName(t))} (${t.size} people, based in this room)`
-        : `${esc(teamName(t))} (${t.size} people, mostly in <strong>${esc(depts[t.home].name)}</strong>)`;
+        : t.home === -1
+          ? `${esc(teamName(t))} (${t.size} people, split evenly between two rooms)`
+          : `${esc(teamName(t))} (${t.size} people, mostly in <strong>${esc(depts[t.home].name)}</strong>)`;
       body.innerHTML =
         `<p class="b-name"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></p>` +
         `<p class="b-role">${esc(dep.name)} · ${p.deg} links</p>` +
