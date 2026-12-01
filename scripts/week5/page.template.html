@@ -17,8 +17,8 @@
 <div class="sheet">
 
   <nav class="utility" aria-label="Site">
-    <a href="../index.html">&larr; Back to the hub</a>
     <span>DTU 02805 Social Graphs &amp; Interactions &middot; Week 5 &middot; Exercise 5.9</span>
+    <a href="https://sunelehmann.com/socialgraphs2026-web/weeks/week5.html#go-nuts">The exercise on the course site &rarr;</a>
   </nav>
 
   <header class="masthead">
@@ -50,7 +50,8 @@
         <p class="deck">
           The Bugle&rsquo;s word counter read the {{ census.n }} sentences in which other heroes&rsquo;
           Wikipedia pages first name the wall-crawler, and called {{ census.FEUD.said }} of them feuds.
-          Our reporters read the same {{ census.n }} lines. They found {{ census.FEUD.real }} feuds
+          Our reading desk &mdash; an AI agent held to five written rules &mdash; went through the same
+          {{ census.n }} lines, one at a time. It found {{ census.FEUD.real }} feuds
           &mdash; and {{ census.ALLY.real }} friends.
         </p>
         <p class="byline">By <strong>Noah Ruy</strong> (s244207) &amp; <strong>Oliver</strong> (s194591), staff word-counters</p>
@@ -78,7 +79,7 @@
               <h2 id="fig-title">The word list vs. the reading</h2>
               <p class="exhibit-sub">Lines naming the character, by relationship. In each pair the
                 upper bar is what the word list said, the lower bar what our reading found.
-                <strong>Click any bar to read the lines behind it.</strong></p>
+                <strong>Hover or tap a bar for its exact count; click it (on a phone, tap it again) to read the lines behind it.</strong></p>
             </div>
             <div class="toggle" role="group" aria-label="Which lines">
               <button type="button" data-set="census" aria-pressed="true">Spider-Man &middot; {{ census.n }} lines</button>
@@ -141,8 +142,8 @@
               <q data-edge="Blade_(character)->Spider-Man">Spider-Man: The Animated Series</q>,
               <q data-edge="Anne_Weying->Spider-Man">Sony&#39;s Spider-Man Universe</q>. In our random
               sample of other links that happened {{ random_title }} times in {{ random.n }}. {{ pct derived.census_title_share }} of
-              what the network &ldquo;says&rdquo; about its most-linked hero is a credit for the comic
-              with his name on the cover &mdash; a concordance shows it in one glance, a word count never would.</p>
+              what the network &ldquo;says&rdquo; about its most-linked hero is a title with his name in it
+              &mdash; mostly comics, but also cartoons, films and novels. A concordance shows it in one glance, a word count never would.</p>
           </section>
 
           <section class="story verdict" aria-labelledby="verdict">
@@ -162,9 +163,9 @@
               Spider-Man again and again; it gets one vote, cast by its first sentence about him (which
               happens to sum up the lot: adversary, later love interest and ally). A richer sentence
               further down is never seen, and {{ census_title }} of Spider-Man&rsquo;s votes were cast by a
-              magazine credit.</p>
+              title.</p>
             <p><strong>A network of heroes only.</strong> The node list is Wikipedia&rsquo;s category of
-              Marvel superheroes. Spider-Man&rsquo;s own page opens his rogues&rsquo; gallery with
+              Marvel superheroes. The lead paragraph of Spider-Man&rsquo;s own page lists his
               &ldquo;enemies Doctor Octopus, the Green Goblin, and Venom&rdquo;; only Venom, filed as a
               superhero too, is in the network. Every feud on this page is hero against hero.</p>
             <p><strong>Small samples.</strong> {{ derived.n_read }} lines were read. The intervals are
@@ -185,7 +186,8 @@
             <ol class="steps">
               <li><strong>One line per link.</strong> For each of the {{ n stats.edges }} links
                 A&nbsp;&rarr;&nbsp;B we pulled the first sentence on A&rsquo;s page that names B
-                (Wikipedia links a name where it first appears): a concordance with one line per
+                (Wikipedia&rsquo;s style is to link a name where it first appears; the plain text keeps no
+                links, so we cannot confirm it is the linked sentence): a concordance with one line per
                 edge. That gave {{ n stats.with_line }} lines. For {{ no_line.edges }} links there is
                 none, mostly ({{ no_line.absent }}) because A&rsquo;s text never spells B&rsquo;s title
                 name &mdash; Darkhawk links to Spider-Man, but his page never writes &ldquo;Spider-Man&rdquo;.</li>
@@ -196,8 +198,9 @@
                 (scikit-learn&rsquo;s <code>CountVectorizer</code> with a fixed vocabulary) times a
                 cue-word&nbsp;&times;&nbsp;class matrix gives each line its labels. Several can fire; no cue word,
                 no label.</li>
-              <li><strong>Then we read them.</strong> All {{ census.n }} Spider-Man lines plus
-                {{ random.n }} random lines from the rest of the network, each judged without seeing the
+              <li><strong>Then an agent read them.</strong> All {{ census.n }} Spider-Man lines plus
+                {{ random.n }} random lines from the rest of the network, each judged by an AI agent
+                session, one line at a time and without seeing the
                 word list&rsquo;s label, against five written rules: FEUD, ALLY, FAMILY, ROMANCE or NONE
                 &mdash; the relationship between A and B <em>as stated in that sentence</em>.</li>
             </ol>
@@ -260,9 +263,13 @@
               {{ links.into_spiderman }} into Spider-Man. The string &ldquo;Spider-Man&rdquo; occurs on
               {{ links.into_spiderman_substring }} of those {{ links.into_spiderman }} pages (not on
               Darkhawk&rsquo;s); we have a line for {{ census.n }}. The other one is Spider-Man (Marvel
-              Mangaverse), whose own name is &ldquo;Spider-Man&rdquo;; a page&rsquo;s own name never
-              counts as a mention of someone else.</li>
-            <li><strong>The reading, read twice.</strong> A second reader labelled all
+              Mangaverse), whose own name is &ldquo;Spider-Man&rdquo;; a page&rsquo;s own title never
+              counts as a mention of someone else. Nicknames slip through: Spider-Man Noir&rsquo;s line is
+              about itself (<q data-edge="Spider-Man_Noir->Spider-Man">often referred to as Spider-Noir, Spider-Man, or simply Noir</q>).
+              The reading flags such wrong-character hits on {{ wrong_referent.census }} of the
+              {{ census.n }} Spider-Man lines and {{ wrong_referent.random }} of the {{ random.n }} random
+              ones, and reads them all as NONE.</li>
+            <li><strong>The reading, read twice.</strong> A second, separate agent session labelled all
               {{ reader2.n }} lines blind to our verdicts and agreed exactly on {{ reader2.same }}.
               Per class, Cohen&rsquo;s &kappa; runs from {{ f2 reader2.per_class.FEUD.kappa }} (FEUD)
               to {{ f2 reader2.per_class.ROMANCE.kappa }} (ROMANCE). In {{ reader2.we_rel_they_none }} of the
@@ -286,10 +293,12 @@
               run if any read line differs from what <code>link_lines.py</code> produces today, and
               <code>build_page.py</code> checks every quote on this page against the data.</li>
           </ol>
-          <p class="who-read"><strong>Who read.</strong> Our reading (<code>hand_labels.tsv</code>)
-            was drafted line by line with our coding agent under the five rules, with a reason for every
-            verdict; the second reader (<code>second_reading.tsv</code>) was a separate agent session
-            that never saw it. Both files are in the repo so any verdict can be overruled &mdash; change
+          <p class="who-read"><strong>Who read.</strong> Both readings are language-model readings.
+            Ours (<code>hand_labels.tsv</code>, despite the name) was made line by line by our coding
+            agent under the five rules, with a reason for every verdict; the second reader
+            (<code>second_reading.tsv</code>) was a separate agent session that never saw it. Their
+            agreement shows the rules can be applied consistently; it does not show that a person would
+            read every line the same way. Both files are in the repo so any verdict can be overruled &mdash; change
             one, rerun <code>validate.py</code> and <code>build_page.py</code>, and every number here
             follows.</p>
         </section>
@@ -311,7 +320,6 @@
   </main>
 
   <footer class="colophon">
-    <p><a href="../index.html">&larr; Back to the hub</a></p>
     <p>The Daily Bugle is a newspaper in Marvel&rsquo;s fiction; this page is a student homage for
       DTU 02805 and is not affiliated with Marvel. Text: Wikipedia (CC BY-SA), the course&rsquo;s
       frozen snapshot of 26 August 2026. Pipeline: <code>scripts/week5/</code> &mdash;

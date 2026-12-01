@@ -105,8 +105,12 @@ LONGER = {a: [b for b in all_aliases if a != b and a in b] for a in all_aliases}
 # 3. Sentences. Paragraphs are lines of the plain-text page; inside a paragraph
 #    we split after . ! ? followed by space and a capital/digit/quote, unless the
 #    piece ends in a known abbreviation (Dr. / Ms. / vol. / U.S. / single initial).
+#    A closing quote or bracket right after the stop stays WITH its sentence
+#    (lookbehinds, not part of the separator), so every line is verbatim page text.
 # ---------------------------------------------------------------------------
-CANDIDATE_BREAK = re.compile(r"(?<=[.!?])[\"”’)]*\s+(?=[\"“(A-Z0-9])")
+CANDIDATE_BREAK = re.compile(
+    r"(?:(?<=[.!?])|(?<=[.!?][\"”’)])|(?<=[.!?][\"”’)][\"”’)]))\s+(?=[\"“(A-Z0-9])"
+)
 ABBREVIATION_END = re.compile(
     r"\b(?:Dr|Mr|Mrs|Ms|St|Lt|Gen|Capt|Col|Sgt|Prof|Jr|Sr|Inc|Bros|vs|vol|Vol|No|Nos"
     r"|U\.S|U\.K|S\.H\.I\.E\.L\.D|[A-Z])\.$"

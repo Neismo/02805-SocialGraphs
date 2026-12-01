@@ -293,6 +293,16 @@
   },
   "we_rel_they_none": 7
  },
+ "wrong_referent": {
+  "census": 1,
+  "random": 3,
+  "edges": [
+   "Spider-Man_Noir->Spider-Man",
+   "Venom_(character)->Spider-Woman_(Gwen_Stacy)",
+   "Devil_Hulk->Hulk",
+   "Iron_Fist_(character)->Power_Man_(Victor_Alvarez)"
+  ]
+ },
  "quote": "In the first issue of The Amazing Spider-Man, J. Jonah Jameson, publisher of the Daily Bugle, launches an editorial campaign against the \"Spider-Man menace\".",
  "villains_in_network": {
   "Doctor Octopus": false,

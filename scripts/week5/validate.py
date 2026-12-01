@@ -17,8 +17,10 @@ Checks (each prints, and all numbers go to docs/week5/checks.json for the page):
      and every "no line found" edge confirmed by a plain substring search
   E. the "Spider-Man is a magazine" count: our reading's title notes against a
      mechanical rule written for it (issue numbers, subtitles, series names)
-  F. a second reader (reader2_verdicts.tsv, made blind to our verdicts):
+  F. a second reader (second_reading.tsv, made blind to our verdicts):
      agreement with us, and the census counts under their reading
+  G. how often the name match hit the wrong character (reading notes that start
+     'wrong referent'), census and random sample apart
 """
 
 import csv
@@ -244,6 +246,17 @@ if r2_path.exists():
     print(f"     census under reader 2: {checks['reader2']['census']}")
 else:
     print("F. no second_reading.tsv yet - skipped")
+
+# --- G. the concordance's own error: lines whose name hit is another character --
+# e.g. Spider-Man Noir's page calling itself "Spider-Man", or "Power Man" meaning
+# Luke Cage. The reading marks these NONE with a note starting "wrong referent".
+wrong = merged[merged.note.str.startswith("wrong referent")]
+checks["wrong_referent"] = {
+    "census": int((wrong.set == "census").sum()),
+    "random": int((wrong.set == "random").sum()),
+    "edges": [f"{r.source}->{r.target}" for r in wrong.itertuples()],
+}
+print(f"G. wrong-character name hits: {checks['wrong_referent']}")
 
 # --- the Bugle quote, verbatim from the Spider-Man page ----------------------
 m = re.search(r'In the first issue of The Amazing Spider-Man, J\. Jonah Jameson[^"]*"Spider-Man menace"\.',

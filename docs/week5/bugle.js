@@ -16,6 +16,9 @@
 
   let checks, lines, reading, edgeByKey, names;
   let currentSet = "census";
+  // Touch has no hover: the first tap on a bar opens its tooltip, a second tap on the
+  // same bar sends its lines to the wire. Mouse and keyboard go straight to the wire.
+  let tapArmed = null;
   let wireFilter = { type: "all" };
 
   const el = (tag, cls, text) => {
@@ -112,11 +115,17 @@
           const hit = svg("rect", { class: "hit", x: x0, y: r.y - 4, width: Math.max(8, x1 - x0), height: barH + 8 });
           g.appendChild(hit);
           const tip = { c, kind, v, d };
-          g.addEventListener("pointermove", (ev) => showTip(ev, tip, g));
-          g.addEventListener("pointerleave", () => hideTip(g));
+          g.addEventListener("pointerdown", (ev) => { g.dataset.touch = ev.pointerType === "mouse" ? "" : "1"; });
+          g.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") showTip(ev, tip, g); });
+          g.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hideTip(g); });
           g.addEventListener("focus", (ev) => showTip(ev, tip, g));
-          g.addEventListener("blur", () => hideTip(g));
-          g.addEventListener("click", () => pickFromChart(c, kind));
+          g.addEventListener("blur", () => { hideTip(g); if (tapArmed === g) tapArmed = null; });
+          g.addEventListener("click", (ev) => {
+            if (g.dataset.touch && tapArmed !== g) { tapArmed = g; showTip(ev, tip, g, true); return; }
+            tapArmed = null;
+            hideTip(g);
+            pickFromChart(c, kind);
+          });
           g.addEventListener("keydown", (ev) => {
             if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickFromChart(c, kind); }
           });
@@ -138,14 +147,14 @@
     return svg("path", { class: "seg", d, fill });
   }
 
-  function showTip(ev, t, g) {
+  function showTip(ev, t, g, touch) {
     g.classList.add("hover");
     const tip = document.getElementById("tooltip");
     tip.textContent = "";
     tip.appendChild(el("strong", null, t.v + " lines"));
     tip.appendChild(el("span", null, SHOW[t.c] + " · " + KIND_TEXT[t.kind]));
     const prec = t.d.precision == null ? "–" : pct(t.d.precision);
-    tip.appendChild(el("span", null, ` · word list right on ${t.d.both} of ${t.d.said} (${prec}). Click to read them.`));
+    tip.appendChild(el("span", null, ` · word list right on ${t.d.both} of ${t.d.said} (${prec}). ${touch ? "Tap again" : "Click"} to read them.`));
     tip.hidden = false;
     const host = document.getElementById("figure").getBoundingClientRect();
     let px, py;
@@ -278,7 +287,7 @@
 
     if (r) {
       const note = el("div", "note");
-      note.appendChild(el("span", null, "Our reason: " + (r.note || "–") + ". "));
+      note.appendChild(el("span", null, "Reader’s reason: " + (r.note || "–") + ". "));
       if (r.read2) note.appendChild(el("span", null, "Second reader: " + fmtLabels(r.read2) + ". "));
       note.appendChild(el("span", null, "Cue words found: " + (e.cues.length ? e.cues.join(", ") : "none") + "."));
       btn.appendChild(note);
