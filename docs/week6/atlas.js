@@ -303,7 +303,7 @@ function makeSurvey(atlas) {
   function draw() {
     svg.selectAll("*").remove();
     const W = host.clientWidth, narrow = W < 640;
-    const rowH = 32, top = 46, labW = narrow ? 118 : 150, gap = 34;
+    const rowH = 32, top = 46, labW = narrow ? 112 : 150, gap = 34;
     const panelW = narrow ? W - labW - 16 : (W - labW - gap - 16) / 2;
     const panels = [
       { title: "halves of the word list agree", dom: [-0.4, 1], band: atlas.null.split_half, v: a => a.split_half,
@@ -319,7 +319,7 @@ function makeSurvey(atlas) {
       const g = svg.append("g").attr("transform", `translate(0,${oy})`);
       const xs = d3.scaleLinear().domain(P.dom).range([ox + 6, ox + panelW - 6]);
       const y = i => top + i * rowH + rowH / 2;
-      g.append("text").attr("class", "panel-title").attr("x", ox + panelW / 2).attr("y", 16).attr("text-anchor", "middle").text(P.title + " (ρ)");
+      g.append("text").attr("class", "panel-title").attr("x", narrow ? W / 2 : ox + panelW / 2).attr("y", 16).attr("text-anchor", "middle").text(P.title + " (ρ)");
       // the null band
       g.append("rect").attr("x", xs(P.band[0])).attr("width", xs(P.band[2]) - xs(P.band[0]))
         .attr("y", top - 6).attr("height", keys.length * rowH + 12).attr("fill", "rgba(47,95,99,.14)")
@@ -337,7 +337,8 @@ function makeSurvey(atlas) {
         const a = atlas.axes[k], v = P.v(a), yy = y(i);
         if (pi === 0 || narrow)
           g.append("text").attr("class", "row-label" + (a.verdict === "mirage" ? " mirage" : "")).attr("x", labW - 10).attr("y", yy + 5)
-            .attr("text-anchor", "end").attr("font-weight", charted.has(k) ? 600 : 400).text(`${a.minus} ↔ ${a.plus}`);
+            .attr("text-anchor", "end").attr("font-weight", charted.has(k) ? 600 : 400).style("font-size", narrow ? "14px" : null)
+            .text(`${a.minus} ↔ ${a.plus}`);
         if (P.lo) g.append("line").attr("x1", xs(P.lo(a))).attr("x2", xs(P.hi(a))).attr("y1", yy).attr("y2", yy).attr("stroke", INK).attr("stroke-width", 1.4);
         const dot = g.append("circle").attr("cx", xs(v)).attr("cy", yy).attr("r", 6)
           .attr("fill", P.pass(a) ? (charted.has(k) ? RUST : INK) : PAPER).attr("stroke", charted.has(k) ? RUST : INK).attr("stroke-width", 1.6);
