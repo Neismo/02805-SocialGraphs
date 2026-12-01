@@ -12,14 +12,20 @@ The "house" is the null model. It keeps every character's degree (their stack of
 and reshuffles who is linked to whom. We deal N shuffled decks, measure eight properties
 on every one of them, and ask where the real network's value sits in that pile.
 
-Two decks, because two of the properties need different networks:
+Three decks, because the properties live on different networks, and each property is
+compared against shuffles of exactly the network it is measured on:
   * DIRECTED deck (reciprocity only). 303 nodes, 1,784 links A -> B. The shuffle keeps
     every node's in-degree AND out-degree. Reciprocity only exists for directed links.
-  * UNDIRECTED deck (the other seven). A -- B if either article links the other:
-    303 nodes, 1,434 links. The shuffle keeps every node's degree. Clustering, distances,
-    components etc. are the week-2 page's undirected quantities.
-Both use the whole network, all 303 characters (isolates included), so that "islands"
-can be measured. Distances are measured inside the largest connected component.
+  * UNDIRECTED deck (six properties). A -- B if either article links the other:
+    303 nodes, 1,434 links, all characters (isolates included), so that "islands" can be
+    measured. The shuffle keeps every node's degree.
+  * GIANT deck (mean distance only). Distance only exists inside one connected piece, and
+    Marvel's is measured on its 277-character giant component (1,421 links). So the house
+    shuffles that giant on its own, as the course's shuffle explorable does. Shuffling the
+    whole network instead lets the house's giant swallow the nine-character island
+    (~286 characters), and those extra edge-of-network characters stretch the house's
+    paths: a comparison of two different node sets. We keep that mismatched version as a
+    side result ("distance_whole_network") because it is what our first version reported.
 
 Usage:  uv run scripts/week2/null_casino.py
 Writes: docs/week2/data/casino.json   (everything the page shows about the shuffle test)
@@ -45,6 +51,7 @@ SWAPS_PER_LINK = 10    # successful swaps per shuffle = 10 x number of links (th
 SEED = 2026            # shuffle i of the undirected deck uses seed SEED + i,
 DIRECTED_SEED_OFFSET = 100_000  # shuffle i of the directed deck uses SEED + 100000 + i
 ER_SEED_OFFSET = 200_000        # random network i of the ER table uses SEED + 200000 + i
+GIANT_SEED_OFFSET = 300_000     # shuffle i of the giant-component deck uses SEED + 300000 + i
 ALPHA_ONE_SIDED = 0.025  # "beats the house" if fewer than 2.5% of the deals reach the real
                          # value in its direction, i.e. it lies outside the middle 95%.
 
@@ -157,7 +164,7 @@ PROPERTIES = [
     ("reciprocity", "Reciprocity", "directed", reciprocity),
     ("clustering", "Average clustering C", "undirected", clustering),
     ("stranded", "Stranded characters (islands)", "undirected", stranded),
-    ("distance", "Mean distance (giant component)", "undirected", mean_distance),
+    ("distance", "Mean distance (giant component)", "giant", mean_distance),
     ("assortativity", "Degree assortativity r", "undirected", assortativity),
     ("friend_degree", "Mean degree of a random friend", "undirected", friend_degree),
     ("hub_share", "Biggest hub's share of links", "undirected", hub_share),
@@ -204,40 +211,51 @@ def main():
     links_u = {frozenset(e) for e in U.edges()}
     links_d = set(D.edges())
 
-    real = {pid: f(D if deck == "directed" else U) for pid, _, deck, f in PROPERTIES}
+    G = U.subgraph(largest_component(U)).copy()  # the giant component, 277 characters
+    deg_g = dict(G.degree())
+    real = {pid: f({"directed": D, "undirected": U, "giant": G}[deck]) for pid, _, deck, f in PROPERTIES}
     null = {pid: [] for pid, *_ in PROPERTIES}
+    whole_dist, whole_giant = [], []  # distance on the whole-network deck (mismatched; side result)
 
     # what every shuffle is checked for (counted, and asserted: a broken deck stops the run)
-    ok = {"undirected_degrees": 0, "directed_in_out_degrees": 0, "no_selfloops": 0,
-          "link_count": 0}
+    ok = {"undirected_degrees": 0, "directed_in_out_degrees": 0, "giant_degrees": 0,
+          "no_selfloops": 0, "link_count": 0}
     kept_u, kept_d = [], []  # fraction of the real links still in place after a shuffle
 
     for i in range(N_SHUFFLES):
         Hu = shuffle_undirected(U, seed=SEED + i)
         Hd = shuffle_directed(D, seed=SEED + DIRECTED_SEED_OFFSET + i)
+        Hg = shuffle_undirected(G, seed=SEED + GIANT_SEED_OFFSET + i)
 
         # --- the deck check: every node, not just the sorted sequence
         assert dict(Hu.degree()) == deg_u, f"undirected shuffle {i} changed a degree"
         assert dict(Hd.in_degree()) == deg_in and dict(Hd.out_degree()) == deg_out, \
             f"directed shuffle {i} changed an in- or out-degree"
-        assert nx.number_of_selfloops(Hu) == 0 and nx.number_of_selfloops(Hd) == 0
+        assert dict(Hg.degree()) == deg_g, f"giant shuffle {i} changed a degree"
+        assert sum(nx.number_of_selfloops(H) for H in (Hu, Hd, Hg)) == 0
         assert Hu.number_of_edges() == U.number_of_edges()
         assert Hd.number_of_edges() == D.number_of_edges()
+        assert Hg.number_of_edges() == G.number_of_edges()
         ok["undirected_degrees"] += 1
         ok["directed_in_out_degrees"] += 1
+        ok["giant_degrees"] += 1
         ok["no_selfloops"] += 1
         ok["link_count"] += 1
         kept_u.append(len(links_u & {frozenset(e) for e in Hu.edges()}) / len(links_u))
         kept_d.append(len(links_d & set(Hd.edges())) / len(links_d))
 
         for pid, _, deck, f in PROPERTIES:
-            null[pid].append(f(Hd if deck == "directed" else Hu))
+            null[pid].append(f({"directed": Hd, "undirected": Hu, "giant": Hg}[deck]))
+        whole_dist.append(mean_distance(Hu))
+        whole_giant.append(len(largest_component(Hu)))
         if (i + 1) % 100 == 0:
             print(f"  {i + 1}/{N_SHUFFLES} shuffles  ({time.time() - t0:.0f}s)", flush=True)
 
     # ---- the table down the street: Erdos-Renyi G(n, m). It keeps n and m but NOT the
     # degrees, so the hubs are gone too. It is not the test; it is the comparison that tells
     # us what a survivor of the degree-preserving shuffle owes to the degree sequence.
+    # Every undirected property, distance included, is read off the whole G(n, m) network
+    # (distance inside its giant, which is nearly all of it): the course page's random network.
     er = {pid: [] for pid, *_ in PROPERTIES}
     n = D.number_of_nodes()
     for i in range(N_SHUFFLES):
@@ -270,14 +288,15 @@ def main():
             "swaps_undirected": SWAPS_PER_LINK * U.number_of_edges(),
             "swaps_directed": SWAPS_PER_LINK * D.number_of_edges(),
             "seed": SEED, "directed_seed_offset": DIRECTED_SEED_OFFSET,
-            "er_seed_offset": ER_SEED_OFFSET,
+            "er_seed_offset": ER_SEED_OFFSET, "giant_seed_offset": GIANT_SEED_OFFSET,
+            "swaps_giant": SWAPS_PER_LINK * G.number_of_edges(),
             "alpha_one_sided": ALPHA_ONE_SIDED,
             "networkx": nx.__version__, "numpy": np.__version__,
             "runtime_s": round(time.time() - t0, 1),
         },
         "network": {
             "n": D.number_of_nodes(), "m_directed": D.number_of_edges(),
-            "m_undirected": U.number_of_edges(),
+            "m_undirected": U.number_of_edges(), "m_giant": G.number_of_edges(),
             "n_components": len(comps), "giant_size": len(comps[0]),
             "island": [names[v] for v in island], "island_ids": island,
             "island_internal_links": U.subgraph(island).number_of_edges(),
@@ -291,10 +310,19 @@ def main():
             "kept_directed_mean": float(np.mean(kept_d)), "kept_directed_max": float(np.max(kept_d)),
         },
         "properties": props,
+        # the mismatched comparison our first version made: distance on the whole-network deck
+        "distance_whole_network": {
+            "real": real["distance"], **shuffle_test(real["distance"], whole_dist),
+            "null_giant_mean": float(np.mean(whole_giant)), "real_giant": G.number_of_nodes(),
+        },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1))
-    print(f"\ndeck checks passed on {ok['undirected_degrees']}/{N_SHUFFLES} undirected and "
+    wd = out["distance_whole_network"]
+    print(f"distance on the whole-network deck (mismatched): house {wd['null_mean']:.4f} ± "
+          f"{wd['null_sd']:.4f}, z {wd['z']:.1f}, p {wd['p']:.4f}, house giant {wd['null_giant_mean']:.1f}")
+    print(f"\ndeck checks passed on {ok['undirected_degrees']}/{N_SHUFFLES} undirected, "
+          f"{ok['giant_degrees']}/{N_SHUFFLES} giant and "
           f"{ok['directed_in_out_degrees']}/{N_SHUFFLES} directed shuffles")
     print(f"real links still in place after a shuffle: undirected {np.mean(kept_u):.1%}, "
           f"directed {np.mean(kept_d):.1%}")

@@ -60,13 +60,12 @@ a:hover { color: #ffe39a; }
   border-bottom: 2px solid var(--gold-deep);
   font-size: 16px;
 }
-.topbar .hub { font-weight: 700; text-decoration: none; white-space: nowrap; }
 .topbar .brand { font-family: var(--display); color: var(--neon-soft); letter-spacing: .04em;
   text-shadow: 0 0 6px var(--neon); white-space: nowrap; }
 .topbar nav { margin-left: auto; display: flex; gap: 16px; flex-wrap: wrap; }
 .topbar nav a { color: var(--muted); text-decoration: none; }
 .topbar nav a:hover { color: var(--gold); }
-@media (max-width: 720px) { .topbar nav, .topbar .brand { display: none; } }
+@media (max-width: 720px) { .topbar nav { display: none; } }
 
 /* ------------------------------------------------------------ marquee */
 .marquee {
@@ -266,6 +265,27 @@ strong { color: #fff; }
 .hist text { font-family: var(--mono); font-size: 12px; fill: var(--ink-muted); }
 .hist .lbl-real { fill: var(--real); font-weight: 600; }
 .hist .lbl-house { fill: var(--bar); font-weight: 600; }
+/* interactive histogram: guide line, lit tail, tooltip */
+.histbox { position: relative; }
+.hist { touch-action: pan-y; }
+.hist:focus-visible { outline-offset: 2px; }
+.hist .hit { fill: transparent; cursor: crosshair; }
+.hist .guide { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; pointer-events: none; }
+.hist rect { transition: fill .12s; }
+.hist rect.lit { fill: #e59ab9; }
+.hist rect.on { stroke: var(--ink); stroke-width: 1.2; }
+.tip {
+  position: absolute; bottom: calc(100% - 6px); left: 0; z-index: 6; pointer-events: none;
+  width: max-content; max-width: 100%;
+  background: var(--ink); color: var(--ivory); font: 14px/1.45 var(--mono);
+  padding: 6px 10px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+}
+.tip b { font-weight: 500; color: var(--gold); }
+.tip b.r { color: #ff9cc8; }
+.hint { font-size: 14px; color: var(--ink-muted); text-align: center; margin: 0 0 8px; }
+.swap-fig { position: relative; }
+.swap-fig [data-tip] { cursor: help; }
+.swap-fig .tip { bottom: auto; top: 0; }
 .stats {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px;
   text-align: center;

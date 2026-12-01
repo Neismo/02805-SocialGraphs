@@ -12,11 +12,12 @@ independent way, and the null itself is audited:
      scipy matrix algebra (A^3 for triangles, csgraph BFS for distances, ...).
   2. Hand-countable facts straight from the TSV text: Spider-Man's degree, the 17
      isolates, the nine-character island and the fact that no link leaves it.
-  3. Reproducibility: shuffles 0-19 of both decks are regenerated from their seeds and
-     re-measured with the numpy versions; they must equal the stored null values.
+  3. Reproducibility: shuffles 0-19 of all three decks are regenerated from their seeds
+     and re-measured with the numpy versions; they must equal the stored null values.
   4. A second road to the same null: the configuration model (stubs paired at random)
      for the undirected deck, and networkx's own 3-edge directed swap, the directed
-     configuration model and a pen-and-paper expectation for reciprocity.
+     configuration model and a pen-and-paper expectation for reciprocity. networkx's swap
+     deals more reciprocity than ours; three side runs test why (the island stays sealed).
   5. Did we shuffle enough? 200 decks at 20 x m swaps instead of 10 x m.
   6. The course page's own numbers (week 2, Parts 4, 7 and 8) against ours, including a
      giant-component-only ensemble, which is what the course's explorable runs on.
@@ -164,11 +165,14 @@ def main():
 
     # ---- 3. reproduce stored null values from the seeds, measured the numpy way
     worst = {pid: 0.0 for pid in P}
+    giant = U.subgraph(max(nx.connected_components(U), key=len)).copy()
     for i in range(N_REPRO):
         Hu = nc.shuffle_undirected(U, seed=nc.SEED + i)
         Hd = nc.shuffle_directed(D, seed=nc.SEED + nc.DIRECTED_SEED_OFFSET + i)
+        Hg = nc.shuffle_undirected(giant, seed=nc.SEED + nc.GIANT_SEED_OFFSET + i)
         m2 = np_measures(adjacency(nodes, list(Hu.edges())))
         m2["reciprocity"] = py_reciprocity(list(Hd.edges()))
+        m2["distance"] = np_measures(adjacency(nodes, list(Hg.edges())))["distance"]  # giant deck
         for pid in P:  # casino.json stores null values rounded to 6 decimals
             worst[pid] = max(worst[pid], abs(round(m2[pid], 6) - P[pid]["null"][i]))
     checks["reproduce_from_seeds"] = {"shuffles": N_REPRO, "stored_decimals": 6, "max_abs_diff": worst}
@@ -188,8 +192,10 @@ def main():
         cm_lost_hub.append(sum(deficit[v] for v in hub_set) / max(1, sum(deficit.values())))
         cm_C.append(nx.average_clustering(H))
     dcm_r, dcm_lost, d3_r = [], [], []
+    d3_leaving, sep_r, d3_from_ours_r = [], [], []
     kin = [D.in_degree(v) for v in D]
     kout = [D.out_degree(v) for v in D]
+    rest = [v for v in D if v not in island]
     for i in range(N_SIDE):
         M = nx.directed_configuration_model(kin, kout, seed=SIDE_SEED + i)
         H = simple_from_multigraph(M)
@@ -201,6 +207,20 @@ def main():
         assert dict(H3.in_degree()) == dict(D.in_degree())
         assert dict(H3.out_degree()) == dict(D.out_degree())
         d3_r.append(nx.overall_reciprocity(H3))
+        # Why networkx deals more reciprocity: its move rewires a path u->v->x->y into
+        # u->x->v->y, so all four characters sit in one connected piece and no link can
+        # ever move between the nine-character island and the rest. Three tests:
+        # (a) count links between island and rest in networkx's decks (expect 0);
+        d3_leaving.append(sum((a in island) != (b in island) for a, b in H3.edges()))
+        # (b) our swap run on the island and on the rest SEPARATELY (expect networkx's value);
+        Hi = nc.shuffle_directed(D.subgraph(island), seed=SIDE_SEED + 20_000 + i)
+        Hr = nc.shuffle_directed(D.subgraph(rest), seed=SIDE_SEED + 30_000 + i)
+        sep_r.append(nx.overall_reciprocity(nx.compose(Hi, Hr)))
+        # (c) networkx's swap started from one of our decks, island already opened (expect ours).
+        H4 = nc.shuffle_directed(D, seed=SIDE_SEED + 40_000 + i)
+        nx.directed_edge_swap(H4, nswap=nc.SWAPS_PER_LINK * D.number_of_edges(),
+                              max_tries=1000 * D.number_of_edges(), seed=SIDE_SEED + i)
+        d3_from_ours_r.append(nx.overall_reciprocity(H4))
     # pen-and-paper expectation: in a random directed network with these degrees, a link
     # i->j exists with probability ~ p_ij = out_i * in_j / m (capped at 1). A pair is
     # reciprocated with probability ~ p_ij * p_ji, so reciprocity ~ sum_{i != j} p_ij p_ji / m.
@@ -215,6 +235,9 @@ def main():
         "swap_clustering": {"mean": P["clustering"]["null_mean"], "sd": P["clustering"]["null_sd"]},
         "directed_config_reciprocity": summary(dcm_r), "directed_config_links_lost": summary(dcm_lost),
         "nx_3edge_swap_reciprocity": summary(d3_r),
+        "nx_3edge_swap_links_island_to_rest_max": max(d3_leaving),
+        "swap_island_and_rest_separately_reciprocity": summary(sep_r),
+        "nx_3edge_swap_from_our_deck_reciprocity": summary(d3_from_ours_r),
         "swap_reciprocity": {"mean": P["reciprocity"]["null_mean"], "sd": P["reciprocity"]["null_sd"]},
     }
 

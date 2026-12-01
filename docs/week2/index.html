@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Null Model Casino · Week 2 · 02805</title>
-  <meta name="description" content="Week 2 go-nuts post: which properties of the Marvel superhero network survive a degree-preserving shuffle? Noah Ruy & Oliver, DTU 02805.">
+  <meta name="description" content="Week 2 go-nuts post: which properties of the Marvel superhero network survive a degree-preserving shuffle? Noah & Oliver, DTU 02805.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Limelight&family=Monoton&display=swap" rel="stylesheet">
@@ -14,7 +14,6 @@
 <body>
 
 <header class="topbar">
-  <a class="hub" href="../index.html">&larr; Back to the hub</a>
   <span class="brand">Null Model Casino</span>
   <nav aria-label="Sections">
     <a href="#rules">House rules</a>
@@ -30,7 +29,7 @@
     <h1>Null M<span class="flicker">o</span>del Casino</h1>
     <span class="tag">Every hero keeps their chips. The house reshuffles who sits with whom.</span>
   </div>
-  <p class="byline">A go-nuts post for DTU 02805 Social Graphs &amp; Interactions · Noah Ruy (s244207) &amp; Oliver (s194591)</p>
+  <p class="byline">A go-nuts post for DTU 02805 Social Graphs &amp; Interactions · Noah (s224207) &amp; Oliver (s194591)</p>
 </div>
 
 <main>
@@ -66,15 +65,17 @@
           <li><strong>The deck.</strong> The frozen week-1 snapshot: <span class="num" data-v="n.n" data-f="int"></span> characters and
             <span class="num" data-v="n.m_directed" data-f="int"></span> directed links (A’s article links to B’s), every node added
             before the edges so the loners are not lost. <span data-v="x.n_undirected" data-f="Word"></span> properties are played <strong>undirected</strong> (A–B if either
-            article links the other: <span class="num" data-v="n.m_undirected" data-f="int"></span> links). Reciprocity only exists
-            with directions, so it gets its own <strong>directed</strong> deck.</li>
+            article links the other: <span class="num" data-v="n.m_undirected" data-f="int"></span> links). Mean distance only exists inside
+            one connected piece, and Marvel’s is measured on its <span class="num" data-v="n.giant_size" data-f="int"></span>-character giant component, so it gets
+            a <strong>giant</strong> deck: those characters and their <span class="num" data-v="n.m_giant" data-f="int"></span> links, shuffled on their own,
+            as in the course’s explorable. Reciprocity only exists with directions, so it gets its own <strong>directed</strong> deck.</li>
           <li><strong>The shuffle.</strong> Pick two links A–B and C–D at random and rewire them to A–D and C–B. Refuse any swap
             that would create a self-link or a double link. Repeat until <span class="num" data-v="m.swaps_undirected" data-f="int"></span>
-            swaps have succeeded (<span data-v="m.swaps_per_link" data-f="int"></span> × the links, the course’s rule). In the directed deck a→b, c→d becomes a→d, c→b, which keeps
+            swaps have succeeded (<span data-v="m.swaps_per_link" data-f="int"></span> × the links, the course’s rule; <span class="num" data-v="m.swaps_giant" data-f="int"></span> in the giant deck). In the directed deck a→b, c→d becomes a→d, c→b, which keeps
             in-degree <em>and</em> out-degree; <span class="num" data-v="m.swaps_directed" data-f="int"></span> swaps.</li>
           <li><strong>The house.</strong> <span class="num" data-v="m.n_shuffles" data-f="int"></span> shuffled decks of each kind,
             each starting from the real network. Shuffle <em>i</em> uses seed <span class="num"><span data-v="m.seed" data-f="raw"></span> + i</span>
-            (directed: <span class="num"><span data-v="x.directed_seed0" data-f="raw"></span> + i</span>). The pile of values is the null distribution.</li>
+            (directed: <span class="num"><span data-v="x.directed_seed0" data-f="raw"></span> + i</span>; giant: <span class="num"><span data-v="x.giant_seed0" data-f="raw"></span> + i</span>). The pile of values is the null distribution.</li>
           <li><strong>The payout.</strong> Marvel <em>beats the house</em> (the property dies) if fewer than <span data-v="x.alpha_decks" data-f="int"></span> of the <span data-v="m.n_shuffles" data-f="int"></span> decks
             reach its value, i.e. it sits outside the middle <span data-v="x.middle" data-f="pct0"></span> of the deals. We fixed that rule before the first run.
             We report <code>z = (real − house mean) / house sd</code> and the one-sided empirical
@@ -98,21 +99,28 @@
             <g stroke="#ff4fae" stroke-width="5" stroke-linecap="round">
               <line x1="352" y1="80" x2="492" y2="180"/><line x1="352" y1="180" x2="492" y2="80"/>
             </g>
+            <g stroke="transparent" stroke-width="22" pointer-events="stroke">
+              <line data-tip="Link A–B, before the swap" x1="86" y1="80" x2="178" y2="80"/>
+              <line data-tip="Link C–D, before the swap" x1="86" y1="180" x2="178" y2="180"/>
+              <line data-tip="Link A–D, after the swap (was A–B)" x1="376" y1="97" x2="468" y2="163"/>
+              <line data-tip="Link C–B, after the swap (was C–D)" x1="376" y1="163" x2="468" y2="97"/>
+            </g>
             <g id="swap-cards" font-family="Limelight, serif" font-size="26" text-anchor="middle">
-              <g><rect x="38" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="62" y="90" fill="#1b1a17">A</text></g>
-              <g><rect x="178" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="202" y="90" fill="#c0182f">B</text></g>
-              <g><rect x="38" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="62" y="190" fill="#c0182f">C</text></g>
-              <g><rect x="178" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="202" y="190" fill="#1b1a17">D</text></g>
-              <g><rect x="328" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="352" y="90" fill="#1b1a17">A</text></g>
-              <g><rect x="468" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="492" y="90" fill="#c0182f">B</text></g>
-              <g><rect x="328" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="352" y="190" fill="#c0182f">C</text></g>
-              <g><rect x="468" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="492" y="190" fill="#1b1a17">D</text></g>
+              <g data-tip="A before the swap: one link, to B. Degree 1."><rect x="38" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="62" y="90" fill="#1b1a17">A</text></g>
+              <g data-tip="B before the swap: one link, to A. Degree 1."><rect x="178" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="202" y="90" fill="#c0182f">B</text></g>
+              <g data-tip="C before the swap: one link, to D. Degree 1."><rect x="38" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="62" y="190" fill="#c0182f">C</text></g>
+              <g data-tip="D before the swap: one link, to C. Degree 1."><rect x="178" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="202" y="190" fill="#1b1a17">D</text></g>
+              <g data-tip="A after the swap: one link, now to D. Degree still 1."><rect x="328" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="352" y="90" fill="#1b1a17">A</text></g>
+              <g data-tip="B after the swap: one link, now to C. Degree still 1."><rect x="468" y="48" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="492" y="90" fill="#c0182f">B</text></g>
+              <g data-tip="C after the swap: one link, now to B. Degree still 1."><rect x="328" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="352" y="190" fill="#c0182f">C</text></g>
+              <g data-tip="D after the swap: one link, now to A. Degree still 1."><rect x="468" y="148" width="48" height="64" rx="7" fill="#fbf7ec" stroke="#1b1a17"/><text x="492" y="190" fill="#1b1a17">D</text></g>
             </g>
             <g fill="#6ff3ff" font-family="DM Mono, monospace" font-size="18" text-anchor="middle">
               <text x="277" y="122">swap</text>
               <path d="M250 134 h48 l-10 -7 m10 7 l-10 7" fill="none" stroke="#6ff3ff" stroke-width="3" stroke-linecap="round"/>
             </g>
           </svg>
+          <div class="tip" id="swap-tip" hidden></div>
           <figcaption>One swap. A, B, C and D each still hold exactly one of these two links, so nobody’s degree changes.
           Only the pairing does. <span data-v="m.swaps_per_link" data-f="Word"></span> swaps per link later, the network has forgotten its wiring and kept its degrees.</figcaption>
         </figure>
@@ -120,7 +128,7 @@
           <span class="tick" aria-hidden="true">✓</span>
           <div><strong>Deck check, every shuffle.</strong> All <span class="num" data-v="n.n" data-f="int"></span> characters kept exactly
             their degree in <span class="num" data-v="dc.undirected_degrees" data-f="int"></span>/<span class="num" data-v="dc.of" data-f="int"></span>
-            undirected shuffles, and exactly their in- <em>and</em> out-degree in
+            undirected shuffles (the giant’s <span class="num" data-v="n.giant_size" data-f="int"></span> in <span class="num" data-v="dc.giant_degrees" data-f="int"></span>/<span class="num" data-v="dc.of" data-f="int"></span> giant ones), and exactly their in- <em>and</em> out-degree in
             <span class="num" data-v="dc.directed_in_out_degrees" data-f="int"></span>/<span class="num" data-v="dc.of" data-f="int"></span>
             directed ones. Same link count, no self-links, no double links: the script stops if a single deck fails.
             After a shuffle only <span class="num" data-v="dc.kept_undirected_mean" data-f="pct0"></span> of the real links are still in place.</div>
@@ -146,6 +154,7 @@
       </div>
     </div>
     <div class="cards needs-data" id="cards"></div>
+    <p class="board-note">On a turned card, hover over the histogram (or tap it, or focus it and use the arrow keys): a guide line gives the exact deck count of each bar and how many of the <span data-v="m.n_shuffles" data-f="int"></span> decks lie at or beyond it. Park it on the red line and that count is the card’s p.</p>
   </section>
 
   <!-- ============================================================ slot machine -->
@@ -199,22 +208,29 @@
       with <span data-v="m.n_shuffles" data-f="int"></span> decks the smallest possible p is 1/<span data-v="x.n_plus_1" data-f="raw"></span>. z is “n/a” where the house never varies.</p>
     <div class="prose" style="margin-left:0">
       <h3>The short answer</h3>
-      <p><strong><span data-v="x.n_dies_clear" data-f="Word"></span> things die outright:</strong> reciprocity, clustering and the stranded crew. Not one of the <span data-v="m.n_shuffles" data-f="int"></span> decks
+      <p><strong><span data-v="x.n_dies_clear" data-f="Word"></span> things die outright:</strong> reciprocity, clustering, the stranded crew and mean distance. Not one of the <span data-v="m.n_shuffles" data-f="int"></span> decks
       reached them. <strong><span data-v="x.n_survive" data-f="Word"></span> thing survives:</strong> the friendship paradox, to the first decimal.
-      <strong><span data-v="x.n_fixed" data-f="Word"></span> are locked</strong> into the deck: the loners and Spider-Man’s share of the links. And <strong><span data-v="x.n_close" data-f="word"></span> are
-      close calls</strong>, mean distance and assortativity: Marvel is outside the house’s <span data-v="x.middle" data-f="pct0"></span> range, but only just, and in
+      <strong><span data-v="x.n_fixed" data-f="Word"></span> are locked</strong> into the deck: the loners and Spider-Man’s share of the links. And
+      <strong>assortativity is a close call</strong>: Marvel is outside the house’s <span data-v="x.middle" data-f="pct0"></span> range, but only just, and in
       the unexpected direction.</p>
       <p><strong>What the survivors mean:</strong> anything the shuffle deals back is a consequence of the degree sequence,
       which here mostly means a handful of hubs. Such a property tells you nothing about who chooses to link to whom. The
-      friendship paradox among superheroes is real, but it is Spider-Man’s <span class="num" data-v="n.hub_degree" data-f="int"></span>
-      links talking, not anything about how heroes befriend each other.</p>
-      <h3><span data-v="x.n_close" data-f="Word"></span> close calls</h3>
+      friendship paradox among superheroes is real, but it is the hubs’ links talking (Spider-Man’s
+      <span class="num" data-v="n.hub_degree" data-f="int"></span> most of all), not anything about how heroes befriend each other.</p>
+      <h3>A close call, and one we caught</h3>
       <p>We fixed the <span data-v="m.alpha_one_sided" data-f="pct1"></span> rule before the first run, but <span data-v="x.n_live" data-f="word"></span> properties were live (the <span data-v="x.n_fixed" data-f="word"></span> locked ones cannot lose).
-      A strict pit boss would split the <span data-v="m.alpha_one_sided" data-f="pct1"></span> <span data-v="x.n_live" data-f="word"></span> ways (Bonferroni: <span data-v="m.alpha_one_sided" data-f="raw"></span> / <span data-v="x.n_live" data-f="int"></span> ≈ <span data-v="x.bonferroni" data-f="f3"></span>). Reciprocity, clustering and the stranded
-      crew clear that easily. Distance (p = <span class="num" data-v="p.distance.p" data-f="f3"></span>) and assortativity
-      (p = <span class="num" data-v="p.assortativity.p" data-f="f3"></span>) would not, so the cards call them “just”. Distance has a
-      second asterisk: the house measures it in a giant component that has swallowed the stranded crew, so the house’s giant
-      is larger than Marvel’s <span class="num" data-v="n.giant_size" data-f="int"></span> characters.</p>
+      A strict pit boss would split the <span data-v="m.alpha_one_sided" data-f="pct1"></span> <span data-v="x.n_live" data-f="word"></span> ways (Bonferroni: <span data-v="m.alpha_one_sided" data-f="raw"></span> / <span data-v="x.n_live" data-f="int"></span> ≈ <span data-v="x.bonferroni" data-f="f3"></span>). Reciprocity, clustering, the stranded
+      crew and distance clear that easily. Assortativity (p = <span class="num" data-v="p.assortativity.p" data-f="f3"></span>) would not,
+      so its card says “just”.</p>
+      <p>Our first version called distance a close call too (p = <span class="num" data-v="dw.p" data-f="f3"></span>). That compared two
+      different sets of characters. Marvel’s distance is measured on its <span class="num" data-v="n.giant_size" data-f="int"></span>-character giant
+      component, but the house shuffled the whole network, and a shuffled network’s giant swallows the stranded crew
+      (<span class="num" data-v="dw.null_giant_mean" data-f="f1"></span> characters on average). The extra characters sit at the edge and stretch the house’s
+      paths to <span class="num" data-v="dw.null_mean" data-f="f3"></span> hops. Shuffling Marvel’s giant on its own, as the course’s explorable does,
+      deals <span class="num" data-v="p.distance.null_mean" data-f="f3"></span> ± <span class="num" data-v="p.distance.null_sd" data-f="f3"></span>
+      against Marvel’s <span class="num" data-v="p.distance.real" data-f="f3"></span> (z = <span class="num" data-v="p.distance.z" data-f="z"></span>,
+      <span class="num" data-v="p.distance.extreme" data-f="int"></span> decks of <span data-v="m.n_shuffles" data-f="int"></span> as long). Same rule, a matching house,
+      a different verdict.</p>
     </div>
   </section>
 
@@ -255,7 +271,7 @@
         loners, the same <span data-v="p.isolates.real" data-f="int"></span> would look miraculous. The house you choose decides the verdict.</p>
       </div>
       <div class="finding">
-        <h3>Half the triangles come with the deck</h3>
+        <h3>Half the clustering comes with the deck</h3>
         <p>Shuffling keeps clustering at <span class="num" data-v="p.clustering.null_mean" data-f="f3"></span>, about
         <span class="num" data-v="r.clustering" data-f="pct0"></span> of Marvel’s <span class="num" data-v="p.clustering.real" data-f="f3"></span>
         and far above the ER table’s <span class="num" data-v="p.clustering.er_mean" data-f="f3"></span>. A hub with <span class="num" data-v="n.hub_degree" data-f="int"></span> links has
@@ -276,7 +292,7 @@
       </div>
       <ul class="checks" id="check-list">
         <li><span class="mark ok">✓</span><div><span class="what">The shuffle keeps the degrees.</span> Checked per node, not just
-          the sorted sequence, on every one of the 2 × <span data-v="m.n_shuffles" data-f="int"></span> decks (box above). The <span data-v="x.n_fixed" data-f="word"></span> locked cards are the same check from the
+          the sorted sequence, on every one of the 3 × <span data-v="m.n_shuffles" data-f="int"></span> decks (box above). The <span data-v="x.n_fixed" data-f="word"></span> locked cards are the same check from the
           outside: if Spider-Man’s share had moved by one link in one deck, the shuffle would be broken.</div></li>
         <li><span class="mark ok">✓</span><div><span class="what">The shuffle really shuffles.</span> After <span data-v="m.swaps_per_link" data-f="int"></span> × m swaps,
           <span class="num" data-v="dc.kept_undirected_mean" data-f="pct1"></span> of the real links are still in place; after twice as many
@@ -296,21 +312,28 @@
           distinct characters; <span class="num" data-v="c.hand_counts.isolates_in_no_edge_row" data-f="int"></span> node ids appear in no edge row;
           <span class="num" data-v="c.hand_counts.island_rows_touching" data-f="int"></span> rows touch the <span data-v="n.island.length" data-f="word"></span>-character island and
           <span class="num" data-v="c.hand_counts.island_rows_leaving" data-f="int"></span> of them leave it.</div></li>
-        <li><span class="mark ok">✓</span><div><span class="what">Seeds reproduce the house.</span> The first <span data-v="c.n_repro" data-f="int"></span> decks of both kinds, rebuilt from their
+        <li><span class="mark ok">✓</span><div><span class="what">Seeds reproduce the house.</span> The first <span data-v="c.n_repro" data-f="int"></span> decks of all three kinds, rebuilt from their
           seeds and re-measured with the numpy versions, match the stored values (kept to 6 decimals) with a largest difference of
           <span class="num" id="max-repro-diff"></span>.</div></li>
-        <li><span class="mark flag">!</span><div><span class="what">Three more dealers for the directed deck. One disagrees, and we can’t fully explain it.</span>
+        <li><span class="mark flag">!</span><div><span class="what">Three more dealers for the directed deck. One disagrees, and we found out why.</span>
           Pen and paper (a link i→j appears with probability out<sub>i</sub>·in<sub>j</sub>/m, a pair is mutual with probability
           p<sub>ij</sub>·p<sub>ji</sub>) expects reciprocity <span class="num" data-v="c.second_road.analytic_reciprocity" data-f="pct1"></span>;
           our swap deals <span class="num" data-v="p.reciprocity.null_mean" data-f="pct1"></span>. networkx’s own
           <code>directed_edge_swap</code>, a three-link swap that picks its starting node in proportion to degree, deals
           <span class="num" data-v="c.second_road.nx_3edge_swap_reciprocity.mean" data-f="pct1"></span>: about
-          <span class="num" data-v="x.nx3_gap_se" data-f="int"></span> standard errors above ours, so not sampling noise. We have not
-          pinned down why; our best guess is its non-uniform choice of swaps. The directed configuration model deals
+          <span class="num" data-v="x.nx3_gap_se" data-f="int"></span> standard errors above ours, so not sampling noise. Its move rewires a path
+          u→v→x→y into u→x→v→y, so all four characters sit in one connected piece, and a link can never move between the
+          <span data-v="n.island.length" data-f="word"></span>-character island and the rest (most links between them in any of its
+          <span data-v="c.n_side" data-f="int"></span> decks: <span class="num" data-v="c.second_road.nx_3edge_swap_links_island_to_rest_max" data-f="int"></span>).
+          The Morituri crew stays sealed, and characters whose links can only land on each other link back more often. Two tests:
+          our swap run on the island and the rest separately deals <span class="num" data-v="c.second_road.swap_island_and_rest_separately_reciprocity.mean" data-f="pct1"></span>, like networkx;
+          networkx’s swap started from one of our decks, island already opened, deals
+          <span class="num" data-v="c.second_road.nx_3edge_swap_from_our_deck_reciprocity.mean" data-f="pct1"></span>, like ours. So networkx answers a
+          different question (“keep the island sealed”), and ours is the house this page needs. The directed configuration model deals
           <span class="num" data-v="c.second_road.directed_config_reciprocity.mean" data-f="pct1"></span> after dropping
           <span class="num" data-v="c.second_road.directed_config_links_lost.mean" data-f="f1"></span> self- or double links per network
           (the hub-trimming of the next item). No verdict depends on it: Marvel’s
-          <span class="num" data-v="p.reciprocity.real" data-f="pct1"></span> is far above all four.</div></li>
+          <span class="num" data-v="p.reciprocity.real" data-f="pct1"></span> is far above all of them.</div></li>
         <li><span class="mark flag">!</span><div><span class="what">The other road disagrees, and that is a catch.</span> The configuration model
           (pair the stubs at random, then drop self-links and double links) deals clustering
           <span class="num" data-v="c.second_road.config_clustering.mean" data-f="f3"></span>, not
@@ -348,7 +371,7 @@
   <p>Analysis: <code>scripts/week2/null_casino.py</code> (the shuffle test) and <code>scripts/week2/check_casino.py</code> (every check above),
   run with <code>uv run</code>. Data: the course’s frozen week-1 Marvel snapshot.
   networkx <span data-v="m.networkx" data-f="raw"></span>.</p>
-  <p><a href="../index.html">&larr; Back to the hub</a> <a href="https://github.com/Neismo/02805-SocialGraphs">Repository</a></p>
+  <p><a href="https://github.com/Neismo/02805-SocialGraphs">Repository</a> · <a href="https://sunelehmann.com/socialgraphs2026-web/weeks/week2.html">Course week 2</a></p>
   <p>No casino was harmed: all chips imaginary, all odds computed.</p>
 </footer>
 

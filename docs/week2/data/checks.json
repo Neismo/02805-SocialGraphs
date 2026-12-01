@@ -116,6 +116,17 @@
    "sd": 0.007500107828214108,
    "n": 200
   },
+  "nx_3edge_swap_links_island_to_rest_max": 0,
+  "swap_island_and_rest_separately_reciprocity": {
+   "mean": 0.06380044843049328,
+   "sd": 0.006683306846722328,
+   "n": 200
+  },
+  "nx_3edge_swap_from_our_deck_reciprocity": {
+   "mean": 0.05729260089686099,
+   "sd": 0.006912055062772391,
+   "n": 200
+  },
   "swap_reciprocity": {
    "mean": 0.057431614349775784,
    "sd": 0.006899168303896977

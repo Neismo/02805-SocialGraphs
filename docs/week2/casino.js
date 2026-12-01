@@ -52,7 +52,7 @@ const CARDS = [
     deck: "undirected deck · degrees kept", short: "Assortativity r" },
   { id: "distance", rank: "7", suit: "♣", red: false, fmt: "f2", sd: "f3",
     title: "Small world", ask: "Average number of hops between two characters in the giant component.",
-    deck: "undirected deck · degrees kept", short: "Mean distance" },
+    deck: "giant-component deck · degrees kept", short: "Mean distance" },
 ];
 
 let DATA = null, CHECKS = null, P = {};
@@ -61,12 +61,12 @@ let DATA = null, CHECKS = null, P = {};
 const WHY = {
   reciprocity: "The house returns {p.reciprocity.null_mean|pct1} of links, and its best deck in {m.n_shuffles|int} managed {p.reciprocity.null_max|pct1}. The hubs buy a little reciprocity on their own (the hub-free ER table deals {p.reciprocity.er_mean|pct1}); the rest is pairs of articles that really do point at each other.",
   isolates: "Locked by the rules. A character with no links has nothing to swap, so every deck deals exactly {p.isolates.real|int} loners. It survives for free and says nothing about wiring. The ER table, which keeps only n and m, deals {p.isolates.er_mean|f2}.",
-  clustering: "Hubs alone deal C = {p.clustering.null_mean|f3}, about {r.clustering|pct0} of Marvel’s value, far above the ER table’s {p.clustering.er_mean|f3}. The rest of the triangles come from who links to whom.",
+  clustering: "Hubs alone deal C = {p.clustering.null_mean|f3}, about {r.clustering|pct0} of Marvel’s value, far above the ER table’s {p.clustering.er_mean|f3}. The rest of the clustering comes from who links to whom.",
   friend_degree: "Survives, almost to the decimal: the house deals {p.friend_degree.null_mean|f1} ± {p.friend_degree.null_sd|f1}. A random friend is a degree-biased sample, and the degree sequence is exactly what the shuffle keeps. Without hubs (ER table) the friend has {p.friend_degree.er_mean|f1}.",
   stranded: "One team that links only to itself. The house strands {p.stranded.null_mean|f2} characters on average, at most {p.stranded.null_max|int}: shuffling deals the crew’s links into the main network (ER table: {p.stranded.er_mean|f2}). Read the p, not the z: a pile this lopsided is not a bell curve.",
   hub_share: "Locked by the rules: {n.hub} keeps all {n.hub_degree|int} links in every deck, so the share cannot move. This card is our deck check seen from outside. The ER table’s biggest hub holds {p.hub_share.er_mean|pct1}.",
   assortativity: "Close call, backwards. Marvel looks hub-avoiding, but the house is more so ({p.assortativity.null_mean|f3} ± {p.assortativity.null_sd|f3}): without double links, a hub can link to each other hub only once, so much of its stack lands on small characters. Marvel’s hubs link to each other slightly more than chance. The hub-free ER table: {p.assortativity.er_mean|f3}.",
-  distance: "Close call, backwards. Short paths survive: the house is a small world too, {p.distance.null_mean|f2} ± {p.distance.null_sd|f3} hops. Marvel’s paths are slightly longer, perhaps because links spent closing triangles are not shortcuts. Without hubs (ER table) paths are longer still: {p.distance.er_mean|f2}.",
+  distance: "Beats the house, backwards. The house is a small world too, {p.distance.null_mean|f2} ± {p.distance.null_sd|f3} hops, but Marvel’s paths are longer than its degrees alone make them, perhaps because links spent closing triangles are not shortcuts. This deck shuffles the {n.giant_size|int}-character giant on its own, so both sides measure the same characters; our first version did not (see “one we caught” below). Without hubs (ER table) paths are longer still: {p.distance.er_mean|f2}.",
 };
 
 /* A "dies" verdict that would not survive a Bonferroni split of the 2.5% rule over the
@@ -84,6 +84,7 @@ const DERIVED = {
     return (a.mean - b.null_mean) / Math.sqrt(a.sd ** 2 / a.n + b.null_sd ** 2 / b.null.length);
   },
   directed_seed0: () => DATA.meta.seed + DATA.meta.directed_seed_offset,       // seed of directed deck 0
+  giant_seed0: () => DATA.meta.seed + DATA.meta.giant_seed_offset,             // seed of giant deck 0
   alpha_decks: () => DATA.meta.alpha_one_sided * DATA.meta.n_shuffles,         // 25 decks
   middle: () => 1 - 2 * DATA.meta.alpha_one_sided,                             // the middle 95%
   n_plus_1: () => DATA.meta.n_shuffles + 1,
@@ -97,13 +98,15 @@ const DERIVED = {
   bonferroni: () => DATA.meta.alpha_one_sided / DERIVED.n_live(),
 };
 
-/* resolve "p.clustering.real", "n.hub", "m.seed", "dc.of", "c.second_road.config_clustering.mean".
+/* resolve "p.clustering.real", "n.hub", "m.seed", "dc.of", "c.second_road.config_clustering.mean",
+   "dw.p" (distance on the whole-network deck, our first version's mismatched comparison).
    Two derived roots: "r.<id>" = house mean / real value, "x.<name>" = DERIVED[name](). */
 function lookup(path) {
   const [root, ...rest] = path.split(".");
   if (root === "r") return P[rest[0]].null_mean / P[rest[0]].real;
   if (root === "x") return DERIVED[rest[0]]?.();
-  let o = { p: P, n: DATA.network, m: DATA.meta, dc: DATA.deck_checks, c: CHECKS }[root];
+  let o = { p: P, n: DATA.network, m: DATA.meta, dc: DATA.deck_checks, c: CHECKS,
+            dw: DATA.distance_whole_network }[root];
   for (const k of rest) {
     if (o === undefined || o === null) return undefined;
     o = Array.isArray(o) && /^\d+$/.test(k) ? o[+k] : o[k];
@@ -201,17 +204,101 @@ function histogram(prop, card) {
   if (prop.verdict === "fixed") {   // one bar, under the real line: say so on its left
     svg.append(el("text", { x: X(bins[0].x0) - 6, y: m.t + ih * 0.55, "text-anchor": "end", class: "lbl-house" },
       `all ${xs.length.toLocaleString("en-US")} decks`));
-    return svg;
+  } else {
+    const peak = bins.reduce((a, b2) => (b2.c > a.c ? b2 : a));
+    const xp = X((peak.x0 + peak.x1) / 2);
+    const houseRight = xp < m.l + iw * 0.5;
+    const nearReal = Math.abs(xp - xr) < 70;
+    svg.append(el("text", {
+      x: houseRight ? Math.max(xp, X(prop.null_max)) + 6 : Math.min(xp, X(prop.null_min)) - 6,
+      y: nearReal ? m.t + ih * 0.55 : m.t + 12,
+      "text-anchor": houseRight ? "start" : "end", class: "lbl-house" }, "house"));
   }
-  const peak = bins.reduce((a, b2) => (b2.c > a.c ? b2 : a));
-  const xp = X((peak.x0 + peak.x1) / 2);
-  const houseRight = xp < m.l + iw * 0.5;
-  const nearReal = Math.abs(xp - xr) < 70;
-  svg.append(el("text", {
-    x: houseRight ? Math.max(xp, X(prop.null_max)) + 6 : Math.min(xp, X(prop.null_min)) - 6,
-    y: nearReal ? m.t + ih * 0.55 : m.t + 12,
-    "text-anchor": houseRight ? "start" : "end", class: "lbl-house" }, "house"));
-  return svg;
+  return { svg, X, lo, hi, m, iw, ih, W, bins, xr };
+}
+
+/* Hover / tap / arrow keys on a histogram: a guide line scrubs along the x-axis. The tooltip
+   gives the bar under it (exact bin and deck count) and how many of the house's decks lie at or
+   beyond the guide, in the direction Marvel lies; those bars light up. Parked on the red line,
+   that count is exactly the empirical p of the card. All counts come from the stored decks. */
+const FINER = { pct1: "pct2", f1: "f2", f2: "f3", f3: "f4", int: "int" };
+function attachHistTip(prop, card, box, H) {
+  const { svg, X, lo, hi, m, iw, ih, W, bins, xr } = H;
+  const xs = prop.null, n = xs.length, nStr = n.toLocaleString("en-US");
+  const up = prop.direction === "above";
+  const f = FMT[card.fmt], fb = FMT[FINER[card.fmt] || card.fmt];
+  const rects = [...svg.querySelectorAll("rect")];
+  const guide = el("line", { y1: m.t - 6, y2: m.t + ih, class: "guide", visibility: "hidden" });
+  const hit = el("rect", { x: m.l - 4, y: 0, width: iw + 8, height: m.t + ih + 4, class: "hit" });
+  svg.append(guide, hit);
+  svg.setAttribute("tabindex", "0");
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.hidden = true;
+  box.append(tip);
+
+  const tail = (v) => xs.filter((x) => (up ? x >= v : x <= v)).length;
+  let cur = null;   // current guide position, in data units
+  function show(v) {
+    v = Math.min(hi, Math.max(lo, v));
+    if (card.fmt === "int") v = Math.round(v);   // counts: snap to whole characters
+    cur = v;
+    const px = X(v), onReal = Math.abs(px - xr) <= 7;
+    if (onReal) v = prop.real;
+    const gx = onReal ? xr : px;
+    guide.setAttribute("x1", gx); guide.setAttribute("x2", gx); guide.setAttribute("visibility", "visible");
+    const k = tail(v);
+    bins.forEach((b2, i) => rects[i].classList.toggle("lit", up ? b2.x1 > v : b2.x0 < v));
+    const under = bins.findIndex((b2) => X(b2.x0) - 2 <= gx && gx <= X(b2.x1) + 2);
+    rects.forEach((r, i) => r.classList.toggle("on", i === under));
+    const lines = [];
+    if (onReal) {
+      lines.push(`<b class="r">Marvel: ${f(prop.real)}</b>`);
+      lines.push(`${k.toLocaleString("en-US")} of ${nStr} decks ${up ? "at or above" : "at or below"} it`);
+      lines.push(`p = (1 + ${k.toLocaleString("en-US")}) / (1 + ${nStr}) = ${FMT.p((1 + k) / (1 + n))}`);
+    } else {
+      if (under >= 0) {
+        const b2 = bins[under];
+        lines.push(card.fmt === "int"
+          ? `<b>${f(b2.x0 + 0.4)}</b>: ${b2.c.toLocaleString("en-US")} decks`
+          : `<b>${fb(b2.x0)} to ${fb(b2.x1)}</b>: ${b2.c.toLocaleString("en-US")} decks`);
+      } else {
+        lines.push(`<b>${fb(v)}</b>: no decks here`);
+      }
+      lines.push(`${k.toLocaleString("en-US")} of ${nStr} decks ${up ? "at or above" : "at or below"} ${fb(v)}`);
+    }
+    tip.innerHTML = lines.join("<br>");
+    tip.hidden = false;
+    // place the tooltip above the plot, centred on the guide, kept inside the box
+    const bw = box.clientWidth, sx = bw / W;
+    const tw = tip.offsetWidth;
+    tip.style.left = `${Math.max(0, Math.min(bw - tw, gx * sx - tw / 2))}px`;
+  }
+  function hide() {
+    cur = null; tip.hidden = true; guide.setAttribute("visibility", "hidden");
+    rects.forEach((r) => r.classList.remove("lit", "on"));
+  }
+  const toData = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const sx = ((ev.clientX - r.left) / r.width) * W;
+    return lo + ((sx - m.l) / iw) * (hi - lo);
+  };
+  hit.addEventListener("pointermove", (ev) => show(toData(ev)));
+  hit.addEventListener("pointerdown", (ev) => show(toData(ev)));
+  hit.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hide(); });
+  document.addEventListener("pointerdown", (ev) => { if (!svg.contains(ev.target)) hide(); });
+  // keyboard: focus parks the guide on Marvel; arrows step one bar; Escape hides.
+  // A tap or click also focuses the plot, but its pointerdown has already set the guide
+  // where the finger landed, so focus only parks on Marvel when nothing is shown yet.
+  const step = (hi - lo) / 40;
+  svg.addEventListener("focus", () => { if (cur === null) show(prop.real); });
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", (ev) => {
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      ev.preventDefault();
+      const d = card.fmt === "int" ? 1 : step;
+      show((cur ?? prop.real) + (ev.key === "ArrowRight" ? d : -d));
+    } else if (ev.key === "Escape") hide();
+  });
 }
 
 /* ------------------------------------------------------------------ cards */
@@ -266,7 +353,9 @@ function buildCard(card) {
       <div class="result"></div>
     </div>
   </div>`;
-  div.querySelector(".histbox").append(histogram(prop, card));
+  const box = div.querySelector(".histbox"), H = histogram(prop, card);
+  box.append(H.svg);
+  attachHistTip(prop, card, box, H);
   div.querySelectorAll("[data-bet]").forEach((b) => b.addEventListener("click", () => placeBet(card, b.dataset.bet)));
   return div;
 }
@@ -356,8 +445,9 @@ function pullLever() {
     tick();
   });
   const directedSeed = DATA.meta.seed + DATA.meta.directed_seed_offset + deal;
+  const giantSeed = DATA.meta.seed + DATA.meta.giant_seed_offset + deal;
   document.getElementById("deal-no").textContent =
-    `Deal #${(deal + 1).toLocaleString("en-US")} of ${n.toLocaleString("en-US")} · seeds ${DATA.meta.seed + deal} (undirected) and ${directedSeed} (directed)`;
+    `Deal #${(deal + 1).toLocaleString("en-US")} of ${n.toLocaleString("en-US")} · seeds ${DATA.meta.seed + deal} (undirected), ${giantSeed} (giant), ${directedSeed} (directed)`;
 }
 
 /* ------------------------------------------------------------------ checks list */
@@ -379,6 +469,26 @@ function buildChecks() {
   document.getElementById("max-repro-diff").textContent = maxRepro === 0 ? "0" : maxRepro.toExponential(0);
 }
 
+/* ------------------------------------------------------------------ swap figure labels */
+/* Hover or tap a card or a link in the swap diagram: a label names it and its degree. */
+function wireSwapFigure() {
+  const fig = document.querySelector(".swap-fig"), tip = document.getElementById("swap-tip");
+  if (!fig || !tip) return;
+  const show = (target, ev) => {
+    tip.textContent = target.dataset.tip;
+    tip.hidden = false;
+    const r = fig.getBoundingClientRect();
+    const x = ev.clientX - r.left, tw = tip.offsetWidth;
+    tip.style.left = `${Math.max(0, Math.min(r.width - tw, x - tw / 2))}px`;
+  };
+  fig.querySelectorAll("[data-tip]").forEach((t) => {
+    t.addEventListener("pointerenter", (ev) => show(t, ev));
+    t.addEventListener("pointerdown", (ev) => show(t, ev));
+    t.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") tip.hidden = true; });
+  });
+  document.addEventListener("pointerdown", (ev) => { if (!ev.target.closest?.(".swap-fig [data-tip]")) tip.hidden = true; });
+}
+
 /* ------------------------------------------------------------------ boot */
 async function boot() {
   try {
@@ -393,6 +503,7 @@ async function boot() {
     return;
   }
   DATA.properties.forEach((p) => { P[p.id] = p; });
+  wireSwapFigure();
   bindAll();
   const cards = document.getElementById("cards");
   CARDS.forEach((c) => cards.append(buildCard(c)));
