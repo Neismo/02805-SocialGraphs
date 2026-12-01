@@ -204,6 +204,26 @@
    "what": "friend at least as connected",
    "course": "three out of four",
    "ours": 0.7528865210007157
+  },
+  {
+   "what": "ER table: clustering",
+   "course": "0.03",
+   "ours": 0.031425020481326775
+  },
+  {
+   "what": "ER table: mean distance",
+   "course": "2.8",
+   "ours": 2.777817718686348
+  },
+  {
+   "what": "ER table: biggest hub's degree",
+   "course": "about 19",
+   "ours": 19.231000000000005
+  },
+  {
+   "what": "ER table: isolated characters",
+   "course": "0.02",
+   "ours": 0.02
   }
  ],
  "island_text": {

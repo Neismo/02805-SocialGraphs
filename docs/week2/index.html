@@ -51,8 +51,8 @@
     networks <strong>survives</strong>: the degrees alone produce it. A property the shuffled networks almost never
     reach <strong>dies</strong>: it comes from who links to whom in the real network.</p>
     <p>The course opener asked exactly that (“which properties survive a degree-preserving shuffle, and which die?
-    Tell us what the survivors mean”), so we took eight numbers to the table: reciprocity, triangles, islands, the
-    biggest hub’s share, and four more. <strong>Bet before you look.</strong></p>
+    Tell us what the survivors mean”), so we took <span data-v="x.n_props" data-f="word"></span> numbers to the table, from reciprocity and triangles to
+    islands and the biggest hub’s share. <strong>Bet before you look.</strong></p>
   </section>
 
   <!-- ============================================================ house rules -->
@@ -65,21 +65,21 @@
         <ol>
           <li><strong>The deck.</strong> The frozen week-1 snapshot: <span class="num" data-v="n.n" data-f="int"></span> characters and
             <span class="num" data-v="n.m_directed" data-f="int"></span> directed links (A’s article links to B’s), every node added
-            before the edges so the loners are not lost. Seven properties are played <strong>undirected</strong> (A–B if either
+            before the edges so the loners are not lost. <span data-v="x.n_undirected" data-f="Word"></span> properties are played <strong>undirected</strong> (A–B if either
             article links the other: <span class="num" data-v="n.m_undirected" data-f="int"></span> links). Reciprocity only exists
             with directions, so it gets its own <strong>directed</strong> deck.</li>
           <li><strong>The shuffle.</strong> Pick two links A–B and C–D at random and rewire them to A–D and C–B. Refuse any swap
             that would create a self-link or a double link. Repeat until <span class="num" data-v="m.swaps_undirected" data-f="int"></span>
-            swaps have succeeded (10 × the links, the course’s rule). In the directed deck a→b, c→d becomes a→d, c→b, which keeps
+            swaps have succeeded (<span data-v="m.swaps_per_link" data-f="int"></span> × the links, the course’s rule). In the directed deck a→b, c→d becomes a→d, c→b, which keeps
             in-degree <em>and</em> out-degree; <span class="num" data-v="m.swaps_directed" data-f="int"></span> swaps.</li>
           <li><strong>The house.</strong> <span class="num" data-v="m.n_shuffles" data-f="int"></span> shuffled decks of each kind,
-            each starting from the real network. Shuffle <em>i</em> uses seed <span class="num">2026 + i</span>
-            (directed: <span class="num">102026 + i</span>). The pile of values is the null distribution.</li>
-          <li><strong>The payout.</strong> Marvel <em>beats the house</em> (the property dies) if fewer than 25 of the 1,000 decks
-            reach its value, i.e. it sits outside the middle 95% of the deals. We fixed that rule before the first run.
+            each starting from the real network. Shuffle <em>i</em> uses seed <span class="num"><span data-v="m.seed" data-f="raw"></span> + i</span>
+            (directed: <span class="num"><span data-v="x.directed_seed0" data-f="raw"></span> + i</span>). The pile of values is the null distribution.</li>
+          <li><strong>The payout.</strong> Marvel <em>beats the house</em> (the property dies) if fewer than <span data-v="x.alpha_decks" data-f="int"></span> of the <span data-v="m.n_shuffles" data-f="int"></span> decks
+            reach its value, i.e. it sits outside the middle <span data-v="x.middle" data-f="pct0"></span> of the deals. We fixed that rule before the first run.
             We report <code>z = (real − house mean) / house sd</code> and the one-sided empirical
-            <code>p = (1 + decks at least as extreme) / (1 + 1000)</code>, so p is never 0.</li>
-          <li><strong>The table across the street.</strong> For comparison only: 1,000 Erdős–Rényi G(n, m) networks with the same
+            <code>p = (1 + decks at least as extreme) / (1 + <span data-v="m.n_shuffles" data-f="raw"></span>)</code>, so p is never 0.</li>
+          <li><strong>The table across the street.</strong> For comparison only: <span data-v="m.n_shuffles" data-f="int"></span> Erdős–Rényi G(n, m) networks with the same
             number of nodes and links but no degrees kept, so no hubs.</li>
         </ol>
       </div>
@@ -114,7 +114,7 @@
             </g>
           </svg>
           <figcaption>One swap. A, B, C and D each still hold exactly one of these two links, so nobody’s degree changes.
-          Only the pairing does. Ten swaps per link later, the network has forgotten its wiring and kept its degrees.</figcaption>
+          Only the pairing does. <span data-v="m.swaps_per_link" data-f="Word"></span> swaps per link later, the network has forgotten its wiring and kept its degrees.</figcaption>
         </figure>
         <div class="deckcheck">
           <span class="tick" aria-hidden="true">✓</span>
@@ -131,12 +131,12 @@
 
   <!-- ============================================================ bets -->
   <section id="bets">
-    <p class="kicker">The figure · eight shuffle tests</p>
+    <p class="kicker">The figure · <span data-v="x.n_props" data-f="word"></span> shuffle tests</p>
     <h2><span class="suit">♦</span>Place your bets</h2>
     <div class="prose" style="margin-left:0">
       <p>Each card shows one property of the real Marvel network. Bet whether the shuffle keeps it. The card then turns over:
-      the green histogram is the house’s 1,000 shuffled decks (bar height = number of decks), the red line is Marvel. That is the course’s shuffle-test
-      figure, eight times. Two of the cards are ones the house cannot lose. Each back also quotes the Erdős–Rényi table (same number of nodes and links, no degrees kept) for comparison.</p>
+      the green histogram is the house’s <span data-v="m.n_shuffles" data-f="int"></span> shuffled decks (bar height = number of decks), the red line is Marvel. That is the course’s shuffle-test
+      figure, <span data-v="x.n_props" data-f="word"></span> times. <span data-v="x.n_fixed" data-f="Word"></span> of the cards are ones the house cannot lose. Each back also quotes the Erdős–Rényi table (same number of nodes and links, no degrees kept) for comparison.</p>
     </div>
     <div class="table-head">
       <div class="tally" role="status"><span class="stack" id="stack"></span><span id="tally-text">Dealing…</span></div>
@@ -153,7 +153,7 @@
     <p class="kicker">One pull = one shuffled deck</p>
     <h2><span class="suit">♣</span>Pull the lever</h2>
     <div class="prose" style="margin-left:0">
-      <p>Every histogram above is 1,000 pulls of this lever. One pull deals one of our stored shuffles and reads all eight
+      <p>Every histogram above is <span data-v="m.n_shuffles" data-f="int"></span> pulls of this lever. One pull deals one of our stored shuffles and reads all <span data-v="x.n_props" data-f="word"></span>
       properties off it. Pull a few times and watch which reels move. The locked ones never do: they are written into the
       degree sequence, so the shuffle cannot touch them.</p>
     </div>
@@ -196,21 +196,21 @@
     </div>
     <p class="board-note">House = <span data-v="m.n_shuffles" data-f="int"></span> degree-preserving shuffles; ER table =
       <span data-v="m.n_shuffles" data-f="int"></span> random G(n, m) networks. p is one-sided, in the direction Marvel lies;
-      with 1,000 decks the smallest possible p is 1/1001. z is “n/a” where the house never varies.</p>
+      with <span data-v="m.n_shuffles" data-f="int"></span> decks the smallest possible p is 1/<span data-v="x.n_plus_1" data-f="raw"></span>. z is “n/a” where the house never varies.</p>
     <div class="prose" style="margin-left:0">
       <h3>The short answer</h3>
-      <p><strong>Three things die outright:</strong> reciprocity, clustering and the stranded crew. Not one of the 1,000 decks
-      reached them. <strong>One thing survives:</strong> the friendship paradox, to the first decimal.
-      <strong>Two are locked</strong> into the deck: the loners and Spider-Man’s share of the links. And <strong>two are
-      close calls</strong>, mean distance and assortativity: Marvel is outside the house’s 95% range, but only just, and in
+      <p><strong><span data-v="x.n_dies_clear" data-f="Word"></span> things die outright:</strong> reciprocity, clustering and the stranded crew. Not one of the <span data-v="m.n_shuffles" data-f="int"></span> decks
+      reached them. <strong><span data-v="x.n_survive" data-f="Word"></span> thing survives:</strong> the friendship paradox, to the first decimal.
+      <strong><span data-v="x.n_fixed" data-f="Word"></span> are locked</strong> into the deck: the loners and Spider-Man’s share of the links. And <strong><span data-v="x.n_close" data-f="word"></span> are
+      close calls</strong>, mean distance and assortativity: Marvel is outside the house’s <span data-v="x.middle" data-f="pct0"></span> range, but only just, and in
       the unexpected direction.</p>
       <p><strong>What the survivors mean:</strong> anything the shuffle deals back is a consequence of the degree sequence,
       which here mostly means a handful of hubs. Such a property tells you nothing about who chooses to link to whom. The
       friendship paradox among superheroes is real, but it is Spider-Man’s <span class="num" data-v="n.hub_degree" data-f="int"></span>
       links talking, not anything about how heroes befriend each other.</p>
-      <h3>Two close calls</h3>
-      <p>We fixed the 2.5% rule before the first run, but six properties were live (the two locked ones cannot lose).
-      A strict pit boss would split the 2.5% six ways (Bonferroni: 0.025 / 6 ≈ 0.004). Reciprocity, clustering and the stranded
+      <h3><span data-v="x.n_close" data-f="Word"></span> close calls</h3>
+      <p>We fixed the <span data-v="m.alpha_one_sided" data-f="pct1"></span> rule before the first run, but <span data-v="x.n_live" data-f="word"></span> properties were live (the <span data-v="x.n_fixed" data-f="word"></span> locked ones cannot lose).
+      A strict pit boss would split the <span data-v="m.alpha_one_sided" data-f="pct1"></span> <span data-v="x.n_live" data-f="word"></span> ways (Bonferroni: <span data-v="m.alpha_one_sided" data-f="raw"></span> / <span data-v="x.n_live" data-f="int"></span> ≈ <span data-v="x.bonferroni" data-f="f3"></span>). Reciprocity, clustering and the stranded
       crew clear that easily. Distance (p = <span class="num" data-v="p.distance.p" data-f="f3"></span>) and assortativity
       (p = <span class="num" data-v="p.assortativity.p" data-f="f3"></span>) would not, so the cards call them “just”. Distance has a
       second asterisk: the house measures it in a giant component that has swallowed the stranded crew, so the house’s giant
@@ -237,9 +237,9 @@
         <h3>“Hubs avoid hubs” is the house talking</h3>
         <p>Marvel’s degree assortativity is negative, <span class="num" data-v="p.assortativity.real" data-f="f3"></span>, which
         reads like “big characters link to small ones”. But the shuffled decks are <em>more</em> negative,
-        <span class="num" data-v="p.assortativity.null_mean" data-f="f3"></span>. In a network without double links,
-        <span data-v="n.hub" data-f="raw"></span>’s <span class="num" data-v="n.hub_degree" data-f="int"></span> links cannot all land on other
-        hubs: there are not enough of them. So the negative sign comes with the deck, and the real hubs, if anything, link to
+        <span class="num" data-v="p.assortativity.null_mean" data-f="f3"></span>. Without double links a hub can link to each other hub only once, so a shuffle has to send much of
+        <span data-v="n.hub" data-f="raw"></span>’s <span class="num" data-v="n.hub_degree" data-f="int"></span> links to small characters,
+        and that alone makes r negative. So the negative sign comes with the deck, and the real hubs, if anything, link to
         each other slightly <em>more</em> than chance (z = <span class="num" data-v="p.assortativity.z" data-f="z"></span>).</p>
       </div>
       <div class="finding">
@@ -250,7 +250,7 @@
         <span class="num" data-v="p.stranded.null_max" data-f="int"></span>. In the text, <span class="num" data-v="c.island_text.island_pages_mentioning_morituri" data-f="int"></span>
         of the <span class="num" data-v="c.island_text.island_pages" data-f="int"></span> pages mention <em>Morituri</em>: one comic’s
         team, written up as its own island. One more page, <span data-v="c.island_text.other_pages_mentioning_morituri.0" data-f="raw"></span>,
-        mentions Morituri too, yet no link runs between it and the nine. The loners next to them “survive” only because a character with no links has
+        mentions Morituri too, yet no link runs between it and the <span data-v="n.island.length" data-f="word"></span>. The loners next to them “survive” only because a character with no links has
         nothing to swap. Against the ER table, which deals <span class="num" data-v="p.isolates.er_mean" data-f="f2"></span>
         loners, the same <span data-v="p.isolates.real" data-f="int"></span> would look miraculous. The house you choose decides the verdict.</p>
       </div>
@@ -276,16 +276,16 @@
       </div>
       <ul class="checks" id="check-list">
         <li><span class="mark ok">✓</span><div><span class="what">The shuffle keeps the degrees.</span> Checked per node, not just
-          the sorted sequence, on every one of the 2 × 1,000 decks (box above). The two locked cards are the same check from the
+          the sorted sequence, on every one of the 2 × <span data-v="m.n_shuffles" data-f="int"></span> decks (box above). The <span data-v="x.n_fixed" data-f="word"></span> locked cards are the same check from the
           outside: if Spider-Man’s share had moved by one link in one deck, the shuffle would be broken.</div></li>
-        <li><span class="mark ok">✓</span><div><span class="what">The shuffle really shuffles.</span> After 10 × m swaps,
+        <li><span class="mark ok">✓</span><div><span class="what">The shuffle really shuffles.</span> After <span data-v="m.swaps_per_link" data-f="int"></span> × m swaps,
           <span class="num" data-v="dc.kept_undirected_mean" data-f="pct1"></span> of the real links are still in place; after twice as many
           swaps (<span data-v="c.n_side" data-f="int"></span> extra decks), <span class="num" data-v="c.twenty_x_m.kept_undirected.mean" data-f="pct1"></span>. The house’s clustering
           (<span class="num" data-v="c.twenty_x_m.clustering.mean" data-f="f3"></span> vs <span class="num" data-v="p.clustering.null_mean" data-f="f3"></span>),
           reciprocity (<span class="num" data-v="c.twenty_x_m.reciprocity.mean" data-f="pct1"></span> vs <span class="num" data-v="p.reciprocity.null_mean" data-f="pct1"></span>)
           and assortativity (<span class="num" data-v="c.twenty_x_m.assortativity.mean" data-f="f3"></span> vs <span class="num" data-v="p.assortativity.null_mean" data-f="f3"></span>)
-          do not move: 10 × m was enough.</div></li>
-        <li><span class="mark ok">✓</span><div><span class="what">Marvel’s eight values, recomputed without networkx.</span>
+          do not move: <span data-v="m.swaps_per_link" data-f="int"></span> × m was enough.</div></li>
+        <li><span class="mark ok">✓</span><div><span class="what">Marvel’s <span data-v="x.n_props" data-f="word"></span> values, recomputed without networkx.</span>
           Reciprocity from the raw TSV lines in plain Python; clustering from the diagonal of A³; distances by scipy’s BFS;
           assortativity as a Pearson correlation over link ends; friend degree as A·k / k. Largest disagreement with networkx:
           <span class="num" id="max-real-diff"></span>. Triangles by trace(A³)/6:
@@ -294,7 +294,7 @@
           <span class="num" data-v="c.hand_counts.edge_rows" data-f="int"></span> rows and <span class="num" data-v="c.hand_counts.distinct_undirected_links" data-f="int"></span>
           distinct pairs; <span data-v="c.hand_counts.hub" data-f="raw"></span> appears with <span class="num" data-v="c.hand_counts.hub_distinct_neighbours" data-f="int"></span>
           distinct characters; <span class="num" data-v="c.hand_counts.isolates_in_no_edge_row" data-f="int"></span> node ids appear in no edge row;
-          <span class="num" data-v="c.hand_counts.island_rows_touching" data-f="int"></span> rows touch the nine-character island and
+          <span class="num" data-v="c.hand_counts.island_rows_touching" data-f="int"></span> rows touch the <span data-v="n.island.length" data-f="word"></span>-character island and
           <span class="num" data-v="c.hand_counts.island_rows_leaving" data-f="int"></span> of them leave it.</div></li>
         <li><span class="mark ok">✓</span><div><span class="what">Seeds reproduce the house.</span> The first <span data-v="c.n_repro" data-f="int"></span> decks of both kinds, rebuilt from their
           seeds and re-measured with the numpy versions, match the stored values (kept to 6 decimals) with a largest difference of

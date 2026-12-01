@@ -7,6 +7,7 @@
 
 /* ------------------------------------------------------------------ formatting */
 const minus = (s) => s.replace(/^-/, "−");
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const FMT = {
   pct0: (v) => `${(100 * v).toFixed(0)}%`,
   pct1: (v) => `${(100 * v).toFixed(1)}%`,
@@ -22,6 +23,8 @@ const FMT = {
   p: (v) => v.toFixed(3),
   sci: (v) => (v === 0 ? "0" : v.toExponential(0)),
   raw: (v) => String(v),
+  word: (v) => WORDS[v] ?? Math.round(v).toLocaleString("en-US"),   // 3 -> "three"
+  Word: (v) => { const w = FMT.word(v); return w[0].toUpperCase() + w.slice(1); },
 };
 
 /* How each property is shown. `fmt` formats real/house values; `sd` the spread. */
@@ -56,13 +59,13 @@ let DATA = null, CHECKS = null, P = {};
 
 /* What each card says once it is turned over (templates filled from the JSON). */
 const WHY = {
-  reciprocity: "The house returns {p.reciprocity.null_mean|pct1} of links, and its best deck in 1,000 managed {p.reciprocity.null_max|pct1}. The hubs buy a little reciprocity on their own (the hub-free ER table deals {p.reciprocity.er_mean|pct1}); the rest is pairs of articles that really do point at each other.",
+  reciprocity: "The house returns {p.reciprocity.null_mean|pct1} of links, and its best deck in {m.n_shuffles|int} managed {p.reciprocity.null_max|pct1}. The hubs buy a little reciprocity on their own (the hub-free ER table deals {p.reciprocity.er_mean|pct1}); the rest is pairs of articles that really do point at each other.",
   isolates: "Locked by the rules. A character with no links has nothing to swap, so every deck deals exactly {p.isolates.real|int} loners. It survives for free and says nothing about wiring. The ER table, which keeps only n and m, deals {p.isolates.er_mean|f2}.",
   clustering: "Hubs alone deal C = {p.clustering.null_mean|f3}, about {r.clustering|pct0} of Marvel’s value, far above the ER table’s {p.clustering.er_mean|f3}. The rest of the triangles come from who links to whom.",
   friend_degree: "Survives, almost to the decimal: the house deals {p.friend_degree.null_mean|f1} ± {p.friend_degree.null_sd|f1}. A random friend is a degree-biased sample, and the degree sequence is exactly what the shuffle keeps. Without hubs (ER table) the friend has {p.friend_degree.er_mean|f1}.",
   stranded: "One team that links only to itself. The house strands {p.stranded.null_mean|f2} characters on average, at most {p.stranded.null_max|int}: shuffling deals the crew’s links into the main network (ER table: {p.stranded.er_mean|f2}). Read the p, not the z: a pile this lopsided is not a bell curve.",
   hub_share: "Locked by the rules: {n.hub} keeps all {n.hub_degree|int} links in every deck, so the share cannot move. This card is our deck check seen from outside. The ER table’s biggest hub holds {p.hub_share.er_mean|pct1}.",
-  assortativity: "Close call, backwards. Marvel looks hub-avoiding, but the house is more so ({p.assortativity.null_mean|f3} ± {p.assortativity.null_sd|f3}): without double links, a hub cannot put all its links on other hubs. Marvel’s hubs link to each other slightly more than chance. The hub-free ER table: {p.assortativity.er_mean|f3}.",
+  assortativity: "Close call, backwards. Marvel looks hub-avoiding, but the house is more so ({p.assortativity.null_mean|f3} ± {p.assortativity.null_sd|f3}): without double links, a hub can link to each other hub only once, so much of its stack lands on small characters. Marvel’s hubs link to each other slightly more than chance. The hub-free ER table: {p.assortativity.er_mean|f3}.",
   distance: "Close call, backwards. Short paths survive: the house is a small world too, {p.distance.null_mean|f2} ± {p.distance.null_sd|f3} hops. Marvel’s paths are slightly longer, perhaps because links spent closing triangles are not shortcuts. Without hubs (ER table) paths are longer still: {p.distance.er_mean|f2}.",
 };
 
@@ -73,17 +76,33 @@ function isCloseCall(prop) {
   return prop.verdict === "dies" && prop.p > DATA.meta.alpha_one_sided / live;
 }
 
+/* Plain arithmetic and counts on script outputs, so the prose never types a number itself. */
+const DERIVED = {
+  hub_pairs: () => DATA.network.hub_degree * (DATA.network.hub_degree - 1) / 2,   // k(k-1)/2
+  nx3_gap_se: () => {  // (networkx 3-swap mean - our mean) / standard error of the difference
+    const a = CHECKS.second_road.nx_3edge_swap_reciprocity, b = P.reciprocity;
+    return (a.mean - b.null_mean) / Math.sqrt(a.sd ** 2 / a.n + b.null_sd ** 2 / b.null.length);
+  },
+  directed_seed0: () => DATA.meta.seed + DATA.meta.directed_seed_offset,       // seed of directed deck 0
+  alpha_decks: () => DATA.meta.alpha_one_sided * DATA.meta.n_shuffles,         // 25 decks
+  middle: () => 1 - 2 * DATA.meta.alpha_one_sided,                             // the middle 95%
+  n_plus_1: () => DATA.meta.n_shuffles + 1,
+  n_props: () => DATA.properties.length,
+  n_undirected: () => DATA.properties.filter((q) => q.deck === "undirected").length,
+  n_fixed: () => DATA.properties.filter((q) => q.verdict === "fixed").length,
+  n_live: () => DATA.properties.filter((q) => q.verdict !== "fixed").length,
+  n_survive: () => DATA.properties.filter((q) => q.verdict === "survives").length,
+  n_close: () => DATA.properties.filter(isCloseCall).length,
+  n_dies_clear: () => DATA.properties.filter((q) => q.verdict === "dies" && !isCloseCall(q)).length,
+  bonferroni: () => DATA.meta.alpha_one_sided / DERIVED.n_live(),
+};
+
 /* resolve "p.clustering.real", "n.hub", "m.seed", "dc.of", "c.second_road.config_clustering.mean".
-   Two derived roots, plain arithmetic on script outputs: "r.<id>" = house mean / real value,
-   "x.hub_pairs" = k(k-1)/2 for the biggest hub, "x.nx3_gap_se" = a two-sample z. */
+   Two derived roots: "r.<id>" = house mean / real value, "x.<name>" = DERIVED[name](). */
 function lookup(path) {
   const [root, ...rest] = path.split(".");
   if (root === "r") return P[rest[0]].null_mean / P[rest[0]].real;
-  if (root === "x" && rest[0] === "hub_pairs") return DATA.network.hub_degree * (DATA.network.hub_degree - 1) / 2;
-  if (root === "x" && rest[0] === "nx3_gap_se") {  // (networkx 3-swap mean - our mean) / standard error of the difference
-    const a = CHECKS.second_road.nx_3edge_swap_reciprocity, b = P.reciprocity;
-    return (a.mean - b.null_mean) / Math.sqrt(a.sd ** 2 / a.n + b.null_sd ** 2 / b.null.length);
-  }
+  if (root === "x") return DERIVED[rest[0]]?.();
   let o = { p: P, n: DATA.network, m: DATA.meta, dc: DATA.deck_checks, c: CHECKS }[root];
   for (const k of rest) {
     if (o === undefined || o === null) return undefined;
