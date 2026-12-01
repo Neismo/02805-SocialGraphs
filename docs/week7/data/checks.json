@@ -1,0 +1,252 @@
+{
+ "checks": [
+  {
+   "name": "Corpus joins the network",
+   "how": "set of page names vs. node_id column of week1_nodes.tsv",
+   "expected": "303 = 303, identical sets",
+   "got": "303 pages, 303 nodes, identical=True",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Reception sections",
+   "how": "regex search for a reception heading in the raw text vs. the section parser",
+   "expected": "same pages",
+   "got": "search 143 pages, parser 141 pages, only-search ['Ms._Marvel', 'Yelena_Belova'], only-parser []",
+   "ok": false,
+   "note": "sentences under the reception heading on those pages: Ms. Marvel 41, Yelena Belova 0. The parser files them under a subheading it reads as the end of reception, or there is no text to file."
+  },
+  {
+   "name": "Attack matrix",
+   "how": "recounted every cell from the 68 item rows with a separate loop",
+   "expected": "same 32 cells",
+   "got": "all cells match",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "LabMT, sentence M1 by hand",
+   "how": "re-parsed the word list, kept [('hated', 2.14), ('first', 6.82), ('loved', 7.96)]",
+   "expected": 5.64,
+   "got": 5.64,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "LabMT cannot see word order",
+   "how": "the four MIX pairs use the same words in a different order",
+   "expected": "identical scores within every pair, so at most 4/8",
+   "got": "identical=True, passed 4/8",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "LabMT on Storm's first sentence",
+   "how": "by hand: [('american', 6.74), ('comic', 7.08), ('books', 7.28), ('published', 6.32), ('comics', 6.88)]",
+   "expected": "positive (h > 5)",
+   "got": 6.86,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "VADER on Storm's first sentence",
+   "how": "only lexicon hit is 'marvel' (+1.8); compound = 1.8/sqrt(1.8^2+15) by hand",
+   "expected": 0.4215,
+   "got": 0.4215,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "VADER, second implementation",
+   "how": "NLTK's VADER port on the 68 suite + 300 random corpus sentences",
+   "expected": "368/368 same label",
+   "got": "365/368 same label; max |diff| 0.685",
+   "ok": false,
+   "note": "labels differ on 0 suite and 3 corpus sentences; both lexicons give the same value to every word in them, so the two implementations differ in their rules. Largest gap: 'Black Widow made another return to Daredevil beginning in issue #187 ('... vaderSentiment -0.5574 vs NLTK 0.128"
+  },
+  {
+   "name": "distilbert: suite scores without the pipeline",
+   "how": "tokenizer + model logits + our own softmax",
+   "expected": "68/68 same label, max |score diff| < 0.01",
+   "got": "68/68 same label, max |score diff| = 0.0005",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "roberta: suite scores without the pipeline",
+   "how": "tokenizer + model logits + our own softmax",
+   "expected": "68/68 same label, max |score diff| < 0.01",
+   "got": "68/68 same label, max |score diff| = 0.0005",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Corpus labels re-derived",
+   "how": "300 random corpus sentences through the no-pipeline route",
+   "expected": "300/300 for both models",
+   "got": "DistilBERT 300/300, RoBERTa 300/300",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Course example sentences",
+   "how": "the four DistilBERT outputs printed on the week-7 page",
+   "expected": [
+    [
+     "POSITIVE",
+     1.0
+    ],
+    [
+     "NEGATIVE",
+     1.0
+    ],
+    [
+     "POSITIVE",
+     0.998
+    ],
+    [
+     "POSITIVE",
+     0.999
+    ]
+   ],
+   "got": [
+    [
+     "POSITIVE",
+     1.0
+    ],
+    [
+     "NEGATIVE",
+     1.0
+    ],
+    [
+     "POSITIVE",
+     0.998
+    ],
+    [
+     "POSITIVE",
+     0.999
+    ]
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Course page-level claim",
+   "how": "DistilBERT on all 303 whole pages, truncated to 512 word pieces",
+   "expected": "179 of 303 NEGATIVE; Jubilee NEG 0.987, Doctor Strange NEG 0.931, Storm POS 1.000",
+   "got": "179 of 303 NEGATIVE; Jubilee ('NEGATIVE', 0.987), Doctor Strange ('NEGATIVE', 0.931), Storm ('POSITIVE', 1.0)",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "comic_probe": [
+  {
+   "text": "This is a terrible comic.",
+   "distilbert": 0.025,
+   "roberta": -0.932
+  },
+  {
+   "text": "This is a terrible comic book.",
+   "distilbert": -0.997,
+   "roberta": -0.935
+  },
+  {
+   "text": "This is a terrible movie.",
+   "distilbert": -0.999,
+   "roberta": -0.924
+  },
+  {
+   "text": "This is a terrible film.",
+   "distilbert": -0.999,
+   "roberta": -0.924
+  },
+  {
+   "text": "This is a terrible book.",
+   "distilbert": -0.998,
+   "roberta": -0.928
+  },
+  {
+   "text": "This is a terrible story.",
+   "distilbert": -0.997,
+   "roberta": -0.922
+  },
+  {
+   "text": "This is a terrible series.",
+   "distilbert": -0.999,
+   "roberta": -0.929
+  },
+  {
+   "text": "This is a terrible novel.",
+   "distilbert": -0.996,
+   "roberta": -0.931
+  },
+  {
+   "text": "This is a great comic.",
+   "distilbert": 1.0,
+   "roberta": 0.978
+  },
+  {
+   "text": "This is a great comic book.",
+   "distilbert": 1.0,
+   "roberta": 0.976
+  },
+  {
+   "text": "This is a great movie.",
+   "distilbert": 1.0,
+   "roberta": 0.976
+  },
+  {
+   "text": "This is a great film.",
+   "distilbert": 1.0,
+   "roberta": 0.974
+  },
+  {
+   "text": "This is a great book.",
+   "distilbert": 1.0,
+   "roberta": 0.974
+  },
+  {
+   "text": "This is a great story.",
+   "distilbert": 1.0,
+   "roberta": 0.97
+  },
+  {
+   "text": "This is a great series.",
+   "distilbert": 1.0,
+   "roberta": 0.978
+  },
+  {
+   "text": "This is a great novel.",
+   "distilbert": 1.0,
+   "roberta": 0.974
+  }
+ ],
+ "lead": {
+  "text": "Storm is a superhero appearing in American comic books published by Marvel Comics.",
+  "labmt_words": [
+   [
+    "american",
+    6.74
+   ],
+   [
+    "comic",
+    7.08
+   ],
+   [
+    "books",
+    7.28
+   ],
+   [
+    "published",
+    6.32
+   ],
+   [
+    "comics",
+    6.88
+   ]
+  ],
+  "labmt_h": 6.86,
+  "vader_compound": 0.4215,
+  "n_pages_opening_published_by_marvel": 282
+ }
+}

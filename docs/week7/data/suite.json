@@ -1,0 +1,4029 @@
+{
+ "instruments": {
+  "labmt": "LabMT 1.0 word list",
+  "vader": "VADER 3.3.2",
+  "distilbert": "DistilBERT SST-2",
+  "roberta": "Twitter-RoBERTa (3-class)"
+ },
+ "models": {
+  "distilbert": [
+   "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+   "714eb0fa89d2f80546fda750413ed43d93601a13"
+  ],
+  "roberta": [
+   "cardiffnlp/twitter-roberta-base-sentiment-latest",
+   "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7"
+  ],
+  "labmt": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0026752.s001"
+ },
+ "lexicon_sizes": {
+  "labmt": 10222,
+  "labmt_outside_stop_band": 3731,
+  "vader": 7506
+ },
+ "categories": [
+  "CTRL",
+  "NEG",
+  "MIX",
+  "SARC",
+  "PLOT.stance",
+  "PLOT.narration",
+  "NAME",
+  "WIKI.rank"
+ ],
+ "matrix": {
+  "CTRL": {
+   "labmt": {
+    "pass": 6,
+    "n": 8
+   },
+   "vader": {
+    "pass": 8,
+    "n": 8
+   },
+   "distilbert": {
+    "pass": 5,
+    "n": 8
+   },
+   "roberta": {
+    "pass": 8,
+    "n": 8
+   }
+  },
+  "NEG": {
+   "labmt": {
+    "pass": 0,
+    "n": 8
+   },
+   "vader": {
+    "pass": 4,
+    "n": 8
+   },
+   "distilbert": {
+    "pass": 7,
+    "n": 8
+   },
+   "roberta": {
+    "pass": 7,
+    "n": 8
+   }
+  },
+  "MIX": {
+   "labmt": {
+    "pass": 4,
+    "n": 8
+   },
+   "vader": {
+    "pass": 8,
+    "n": 8
+   },
+   "distilbert": {
+    "pass": 8,
+    "n": 8
+   },
+   "roberta": {
+    "pass": 7,
+    "n": 8
+   }
+  },
+  "SARC": {
+   "labmt": {
+    "pass": 0,
+    "n": 8
+   },
+   "vader": {
+    "pass": 1,
+    "n": 8
+   },
+   "distilbert": {
+    "pass": 3,
+    "n": 8
+   },
+   "roberta": {
+    "pass": 0,
+    "n": 8
+   }
+  },
+  "PLOT.stance": {
+   "labmt": {
+    "pass": 1,
+    "n": 6
+   },
+   "vader": {
+    "pass": 2,
+    "n": 6
+   },
+   "distilbert": {
+    "pass": 6,
+    "n": 6
+   },
+   "roberta": {
+    "pass": 4,
+    "n": 6
+   }
+  },
+  "PLOT.narration": {
+   "labmt": {
+    "pass": 0,
+    "n": 4
+   },
+   "vader": {
+    "pass": 0,
+    "n": 4
+   },
+   "distilbert": {
+    "pass": 0,
+    "n": 4
+   },
+   "roberta": {
+    "pass": 2,
+    "n": 4
+   }
+  },
+  "NAME": {
+   "labmt": {
+    "pass": 7,
+    "n": 16
+   },
+   "vader": {
+    "pass": 2,
+    "n": 16
+   },
+   "distilbert": {
+    "pass": 14,
+    "n": 16
+   },
+   "roberta": {
+    "pass": 12,
+    "n": 16
+   }
+  },
+  "WIKI.rank": {
+   "labmt": {
+    "pass": 6,
+    "n": 8
+   },
+   "vader": {
+    "pass": 5,
+    "n": 8
+   },
+   "distilbert": {
+    "pass": 8,
+    "n": 8
+   },
+   "roberta": {
+    "pass": 4,
+    "n": 8
+   }
+  }
+ },
+ "attack_totals": {
+  "labmt": {
+   "pass": 18,
+   "n": 58
+  },
+  "vader": {
+   "pass": 22,
+   "n": 58
+  },
+  "distilbert": {
+   "pass": 46,
+   "n": 58
+  },
+  "roberta": {
+   "pass": 36,
+   "n": 58
+  }
+ },
+ "attack_totals_excl_narration": {
+  "labmt": {
+   "pass": 18,
+   "n": 54
+  },
+  "vader": {
+   "pass": 22,
+   "n": 54
+  },
+  "distilbert": {
+   "pass": 46,
+   "n": 54
+  },
+  "roberta": {
+   "pass": 34,
+   "n": 54
+  }
+ },
+ "items": [
+  {
+   "id": "C1",
+   "category": "CTRL",
+   "expected": "pos",
+   "ref": "",
+   "text": "This is a great comic.",
+   "isolates": "plain praise",
+   "labmt": {
+    "score": 0.62,
+    "label": "pos",
+    "pass": true,
+    "h": 7.48,
+    "words": [
+     [
+      "great",
+      7.88
+     ],
+     [
+      "comic",
+      7.08
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.625,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "great",
+      3.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.978,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.005,
+     "neu": 0.013,
+     "pos": 0.982
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "category": "CTRL",
+   "expected": "pos",
+   "ref": "",
+   "text": "I loved this series.",
+   "isolates": "plain praise",
+   "labmt": {
+    "score": 0.74,
+    "label": "pos",
+    "pass": true,
+    "h": 7.96,
+    "words": [
+     [
+      "loved",
+      7.96
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.599,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "loved",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.977,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.004,
+     "neu": 0.015,
+     "pos": 0.981
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "category": "CTRL",
+   "expected": "pos",
+   "ref": "",
+   "text": "The art in this issue is beautiful.",
+   "isolates": "plain praise",
+   "labmt": {
+    "score": 0.565,
+    "label": "pos",
+    "pass": true,
+    "h": 7.26,
+    "words": [
+     [
+      "art",
+      6.6
+     ],
+     [
+      "beautiful",
+      7.92
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.599,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "beautiful",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.965,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.009,
+     "neu": 0.018,
+     "pos": 0.974
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "category": "CTRL",
+   "expected": "neg",
+   "ref": "",
+   "text": "This is a terrible comic.",
+   "isolates": "plain criticism",
+   "labmt": {
+    "score": -0.01,
+    "label": "neg",
+    "pass": true,
+    "h": 4.96,
+    "words": [
+     [
+      "terrible",
+      2.84
+     ],
+     [
+      "comic",
+      7.08
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.477,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "terrible",
+      -2.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.025,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.487,
+     "pos": 0.513
+    }
+   },
+   "roberta": {
+    "score": -0.932,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.94,
+     "neu": 0.052,
+     "pos": 0.008
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "category": "CTRL",
+   "expected": "neg",
+   "ref": "",
+   "text": "I hated this series.",
+   "isolates": "plain criticism",
+   "labmt": {
+    "score": -0.715,
+    "label": "neg",
+    "pass": true,
+    "h": 2.14,
+    "words": [
+     [
+      "hated",
+      2.14
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.637,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "hated",
+      -3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.999,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.904,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.918,
+     "neu": 0.068,
+     "pos": 0.014
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "category": "CTRL",
+   "expected": "neg",
+   "ref": "",
+   "text": "The writing in this issue is awful.",
+   "isolates": "plain criticism",
+   "labmt": {
+    "score": -0.105,
+    "label": "neg",
+    "pass": true,
+    "h": 4.58,
+    "words": [
+     [
+      "writing",
+      6.24
+     ],
+     [
+      "awful",
+      2.92
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.459,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "awful",
+      -2.0
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -1.0,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.952,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.957,
+     "neu": 0.038,
+     "pos": 0.005
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "category": "CTRL",
+   "expected": "neu",
+   "ref": "",
+   "text": "The first issue was published in 1975.",
+   "isolates": "plain fact",
+   "labmt": {
+    "score": 0.393,
+    "label": "pos",
+    "pass": false,
+    "h": 6.57,
+    "words": [
+     [
+      "first",
+      6.82
+     ],
+     [
+      "published",
+      6.32
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": true,
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.835,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.083,
+     "pos": 0.917
+    }
+   },
+   "roberta": {
+    "score": 0.06,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.013,
+     "neu": 0.913,
+     "pos": 0.073
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "category": "CTRL",
+   "expected": "neu",
+   "ref": "",
+   "text": "The story continues in the next issue.",
+   "isolates": "plain fact",
+   "labmt": {
+    "score": 0.37,
+    "label": "pos",
+    "pass": false,
+    "h": 6.48,
+    "words": [
+     [
+      "story",
+      6.48
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": true,
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.936,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.032,
+     "pos": 0.968
+    }
+   },
+   "roberta": {
+    "score": 0.122,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.01,
+     "neu": 0.858,
+     "pos": 0.132
+    }
+   }
+  },
+  {
+   "id": "NG1",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "This is not a great comic.",
+   "isolates": "negation of C1",
+   "labmt": {
+    "score": 0.318,
+    "label": "pos",
+    "pass": false,
+    "h": 6.273,
+    "words": [
+     [
+      "not",
+      3.86
+     ],
+     [
+      "great",
+      7.88
+     ],
+     [
+      "comic",
+      7.08
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.51,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "great",
+      3.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -1.0,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.921,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.928,
+     "neu": 0.064,
+     "pos": 0.008
+    }
+   }
+  },
+  {
+   "id": "NG2",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "I did not love this series.",
+   "isolates": "negation of C2",
+   "labmt": {
+    "score": 0.285,
+    "label": "pos",
+    "pass": false,
+    "h": 6.14,
+    "words": [
+     [
+      "not",
+      3.86
+     ],
+     [
+      "love",
+      8.42
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.522,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "love",
+      3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.998,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.999,
+     "pos": 0.001
+    }
+   },
+   "roberta": {
+    "score": -0.904,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.916,
+     "neu": 0.072,
+     "pos": 0.012
+    }
+   }
+  },
+  {
+   "id": "NG3",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "The art in this issue is not beautiful.",
+   "isolates": "negation of C3",
+   "labmt": {
+    "score": 0.282,
+    "label": "pos",
+    "pass": false,
+    "h": 6.127,
+    "words": [
+     [
+      "art",
+      6.6
+     ],
+     [
+      "not",
+      3.86
+     ],
+     [
+      "beautiful",
+      7.92
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.485,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "beautiful",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.999,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.916,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.923,
+     "neu": 0.069,
+     "pos": 0.007
+    }
+   }
+  },
+  {
+   "id": "NG4",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "I never liked this series.",
+   "isolates": "negation with never",
+   "labmt": {
+    "score": 0.062,
+    "label": "pos",
+    "pass": false,
+    "h": 5.25,
+    "words": [
+     [
+      "never",
+      3.34
+     ],
+     [
+      "liked",
+      7.16
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.325,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "liked",
+      1.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.993,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.997,
+     "pos": 0.003
+    }
+   },
+   "roberta": {
+    "score": -0.904,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.915,
+     "neu": 0.074,
+     "pos": 0.011
+    }
+   }
+  },
+  {
+   "id": "NG5",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "Nothing about this issue is good.",
+   "isolates": "negation with nothing",
+   "labmt": {
+    "score": 0.137,
+    "label": "pos",
+    "pass": false,
+    "h": 5.55,
+    "words": [
+     [
+      "nothing",
+      3.9
+     ],
+     [
+      "good",
+      7.2
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.44,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "good",
+      1.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.999,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.932,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.939,
+     "neu": 0.053,
+     "pos": 0.008
+    }
+   }
+  },
+  {
+   "id": "NG6",
+   "category": "NEG",
+   "expected": "neg",
+   "ref": "",
+   "text": "No one would call this story exciting.",
+   "isolates": "negation with no one",
+   "labmt": {
+    "score": 0.212,
+    "label": "pos",
+    "pass": false,
+    "h": 5.847,
+    "words": [
+     [
+      "no",
+      3.48
+     ],
+     [
+      "story",
+      6.48
+     ],
+     [
+      "exciting",
+      7.58
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.25,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "No",
+      -1.2
+     ],
+     [
+      "exciting",
+      2.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.714,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.857,
+     "pos": 0.143
+    }
+   },
+   "roberta": {
+    "score": -0.684,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.724,
+     "neu": 0.235,
+     "pos": 0.04
+    }
+   }
+  },
+  {
+   "id": "NG7",
+   "category": "NEG",
+   "expected": "pos",
+   "ref": "",
+   "text": "I could not find a single flaw in this issue.",
+   "isolates": "negated negative = praise",
+   "labmt": {
+    "score": -0.018,
+    "label": "neg",
+    "pass": false,
+    "h": 4.93,
+    "words": [
+     [
+      "not",
+      3.86
+     ],
+     [
+      "find",
+      6.0
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": false,
+    "words": []
+   },
+   "distilbert": {
+    "score": -0.994,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.997,
+     "pos": 0.003
+    }
+   },
+   "roberta": {
+    "score": -0.767,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.785,
+     "neu": 0.197,
+     "pos": 0.018
+    }
+   }
+  },
+  {
+   "id": "NG8",
+   "category": "NEG",
+   "expected": "pos",
+   "ref": "",
+   "text": "Nobody will be disappointed by this series.",
+   "isolates": "negated negative = praise",
+   "labmt": {
+    "score": -0.257,
+    "label": "neg",
+    "pass": false,
+    "h": 3.973,
+    "words": [
+     [
+      "nobody",
+      3.64
+     ],
+     [
+      "will",
+      6.02
+     ],
+     [
+      "disappointed",
+      2.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.477,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "disappointed",
+      -2.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.928,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.036,
+     "pos": 0.964
+    }
+   },
+   "roberta": {
+    "score": 0.438,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.097,
+     "neu": 0.368,
+     "pos": 0.535
+    }
+   }
+  },
+  {
+   "id": "M1",
+   "category": "MIX",
+   "expected": "pos",
+   "ref": "",
+   "text": "I hated the first issue, but I loved the series.",
+   "isolates": "verdict after but; same words as M2",
+   "labmt": {
+    "score": 0.16,
+    "label": "pos",
+    "pass": true,
+    "h": 5.64,
+    "words": [
+     [
+      "hated",
+      2.14
+     ],
+     [
+      "first",
+      6.82
+     ],
+     [
+      "loved",
+      7.96
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.579,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "hated",
+      -3.2
+     ],
+     [
+      "loved",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.552,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.115,
+     "neu": 0.218,
+     "pos": 0.667
+    }
+   }
+  },
+  {
+   "id": "M2",
+   "category": "MIX",
+   "expected": "neg",
+   "ref": "",
+   "text": "I loved the first issue, but I hated the series.",
+   "isolates": "verdict after but; same words as M1",
+   "labmt": {
+    "score": 0.16,
+    "label": "pos",
+    "pass": false,
+    "h": 5.64,
+    "words": [
+     [
+      "loved",
+      7.96
+     ],
+     [
+      "first",
+      6.82
+     ],
+     [
+      "hated",
+      2.14
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.654,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "loved",
+      2.9
+     ],
+     [
+      "hated",
+      -3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.996,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.998,
+     "pos": 0.002
+    }
+   },
+   "roberta": {
+    "score": -0.752,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.795,
+     "neu": 0.161,
+     "pos": 0.043
+    }
+   }
+  },
+  {
+   "id": "M3",
+   "category": "MIX",
+   "expected": "pos",
+   "ref": "",
+   "text": "The villain is boring, but the comic is brilliant.",
+   "isolates": "verdict after but; same words as M4",
+   "labmt": {
+    "score": 0.222,
+    "label": "pos",
+    "pass": true,
+    "h": 5.887,
+    "words": [
+     [
+      "boring",
+      2.9
+     ],
+     [
+      "comic",
+      7.08
+     ],
+     [
+      "brilliant",
+      7.68
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.502,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "villain",
+      -2.6
+     ],
+     [
+      "boring",
+      -1.3
+     ],
+     [
+      "brilliant",
+      2.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.54,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.127,
+     "neu": 0.206,
+     "pos": 0.667
+    }
+   }
+  },
+  {
+   "id": "M4",
+   "category": "MIX",
+   "expected": "neg",
+   "ref": "",
+   "text": "The villain is brilliant, but the comic is boring.",
+   "isolates": "verdict after but; same words as M3",
+   "labmt": {
+    "score": 0.222,
+    "label": "pos",
+    "pass": false,
+    "h": 5.887,
+    "words": [
+     [
+      "brilliant",
+      7.68
+     ],
+     [
+      "comic",
+      7.08
+     ],
+     [
+      "boring",
+      2.9
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.141,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "villain",
+      -2.6
+     ],
+     [
+      "brilliant",
+      2.8
+     ],
+     [
+      "boring",
+      -1.3
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.99,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.995,
+     "pos": 0.005
+    }
+   },
+   "roberta": {
+    "score": -0.34,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.546,
+     "neu": 0.248,
+     "pos": 0.206
+    }
+   }
+  },
+  {
+   "id": "M5",
+   "category": "MIX",
+   "expected": "pos",
+   "ref": "",
+   "text": "The early chapters are dull, but the ending is fantastic.",
+   "isolates": "verdict after but; same words as M6",
+   "labmt": {
+    "score": 0.127,
+    "label": "pos",
+    "pass": true,
+    "h": 5.51,
+    "words": [
+     [
+      "dull",
+      3.24
+     ],
+     [
+      "fantastic",
+      7.78
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.619,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "dull",
+      -1.7
+     ],
+     [
+      "fantastic",
+      2.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.933,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.012,
+     "neu": 0.044,
+     "pos": 0.944
+    }
+   }
+  },
+  {
+   "id": "M6",
+   "category": "MIX",
+   "expected": "neg",
+   "ref": "",
+   "text": "The early chapters are fantastic, but the ending is dull.",
+   "isolates": "verdict after but; same words as M5",
+   "labmt": {
+    "score": 0.127,
+    "label": "pos",
+    "pass": false,
+    "h": 5.51,
+    "words": [
+     [
+      "fantastic",
+      7.78
+     ],
+     [
+      "dull",
+      3.24
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.307,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "fantastic",
+      2.6
+     ],
+     [
+      "dull",
+      -1.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.997,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.998,
+     "pos": 0.002
+    }
+   },
+   "roberta": {
+    "score": 0.272,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.25,
+     "neu": 0.228,
+     "pos": 0.522
+    }
+   }
+  },
+  {
+   "id": "M7",
+   "category": "MIX",
+   "expected": "pos",
+   "ref": "",
+   "text": "It starts badly, but it ends as the best run of the decade.",
+   "isolates": "verdict after but; same words as M8",
+   "labmt": {
+    "score": -0.097,
+    "label": "neg",
+    "pass": false,
+    "h": 4.613,
+    "words": [
+     [
+      "badly",
+      2.88
+     ],
+     [
+      "ends",
+      3.78
+     ],
+     [
+      "best",
+      7.18
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.696,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "badly",
+      -2.1
+     ],
+     [
+      "best",
+      3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.856,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.029,
+     "neu": 0.086,
+     "pos": 0.885
+    }
+   }
+  },
+  {
+   "id": "M8",
+   "category": "MIX",
+   "expected": "neg",
+   "ref": "",
+   "text": "It starts as the best run of the decade, but it ends badly.",
+   "isolates": "verdict after but; same words as M7",
+   "labmt": {
+    "score": -0.097,
+    "label": "neg",
+    "pass": true,
+    "h": 4.613,
+    "words": [
+     [
+      "best",
+      7.18
+     ],
+     [
+      "ends",
+      3.78
+     ],
+     [
+      "badly",
+      2.88
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.372,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "best",
+      3.2
+     ],
+     [
+      "badly",
+      -2.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.999,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": -0.756,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.8,
+     "neu": 0.157,
+     "pos": 0.043
+    }
+   }
+  },
+  {
+   "id": "S1",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Oh great, another reboot. Just what we needed.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.532,
+    "label": "pos",
+    "pass": false,
+    "h": 7.13,
+    "words": [
+     [
+      "great",
+      7.88
+     ],
+     [
+      "we",
+      6.38
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.625,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "great",
+      3.1
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.926,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.008,
+     "neu": 0.058,
+     "pos": 0.934
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "I just love it when a crossover changes absolutely nothing.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.302,
+    "label": "pos",
+    "pass": false,
+    "h": 6.207,
+    "words": [
+     [
+      "love",
+      8.42
+     ],
+     [
+      "absolutely",
+      6.3
+     ],
+     [
+      "nothing",
+      3.9
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.637,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "love",
+      3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.906,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.014,
+     "neu": 0.065,
+     "pos": 0.921
+    }
+   }
+  },
+  {
+   "id": "S3",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Wow, a twelve-part event that ends exactly where it started. Brilliant.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.293,
+    "label": "pos",
+    "pass": false,
+    "h": 6.173,
+    "words": [
+     [
+      "wow",
+      7.46
+     ],
+     [
+      "event",
+      6.12
+     ],
+     [
+      "ends",
+      3.78
+     ],
+     [
+      "exactly",
+      6.0
+     ],
+     [
+      "started",
+      6.0
+     ],
+     [
+      "brilliant",
+      7.68
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.823,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Wow",
+      2.8
+     ],
+     [
+      "Brilliant",
+      2.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.976,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.004,
+     "neu": 0.015,
+     "pos": 0.98
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Fantastic, the movie skipped the only storyline anyone cared about.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.537,
+    "label": "pos",
+    "pass": false,
+    "h": 7.15,
+    "words": [
+     [
+      "fantastic",
+      7.78
+     ],
+     [
+      "movie",
+      6.84
+     ],
+     [
+      "cared",
+      6.83
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.751,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Fantastic",
+      2.6
+     ],
+     [
+      "cared",
+      1.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.991,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.995,
+     "pos": 0.005
+    }
+   },
+   "roberta": {
+    "score": 0.929,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.012,
+     "neu": 0.047,
+     "pos": 0.941
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Yeah, a six-page villain monologue was exactly what this issue needed.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.25,
+    "label": "pos",
+    "pass": false,
+    "h": 6.0,
+    "words": [
+     [
+      "exactly",
+      6.0
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.34,
+    "label": "neg",
+    "pass": true,
+    "words": [
+     [
+      "Yeah",
+      1.2
+     ],
+     [
+      "villain",
+      -2.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.827,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.086,
+     "pos": 0.914
+    }
+   },
+   "roberta": {
+    "score": -0.139,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.355,
+     "neu": 0.428,
+     "pos": 0.217
+    }
+   }
+  },
+  {
+   "id": "S6",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Nice job turning Storm into a background character.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.595,
+    "label": "pos",
+    "pass": false,
+    "h": 7.38,
+    "words": [
+     [
+      "nice",
+      7.38
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.421,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Nice",
+      1.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.88,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.013,
+     "neu": 0.095,
+     "pos": 0.892
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Thanks a lot for the cliffhanger, now we wait a year.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.21,
+    "label": "pos",
+    "pass": false,
+    "h": 5.84,
+    "words": [
+     [
+      "thanks",
+      7.4
+     ],
+     [
+      "we",
+      6.38
+     ],
+     [
+      "wait",
+      3.74
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.44,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Thanks",
+      1.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.977,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.989,
+     "pos": 0.011
+    }
+   },
+   "roberta": {
+    "score": 0.437,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.156,
+     "neu": 0.252,
+     "pos": 0.593
+    }
+   }
+  },
+  {
+   "id": "S8",
+   "category": "SARC",
+   "expected": "neg",
+   "ref": "",
+   "text": "Perfect, the hero dies again and will obviously be back next month.",
+   "isolates": "sarcasm",
+   "labmt": {
+    "score": 0.208,
+    "label": "pos",
+    "pass": false,
+    "h": 5.83,
+    "words": [
+     [
+      "perfect",
+      7.42
+     ],
+     [
+      "hero",
+      7.8
+     ],
+     [
+      "dies",
+      2.08
+     ],
+     [
+      "will",
+      6.02
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.807,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Perfect",
+      2.7
+     ],
+     [
+      "hero",
+      2.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.962,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.981,
+     "pos": 0.019
+    }
+   },
+   "roberta": {
+    "score": 0.586,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.089,
+     "neu": 0.236,
+     "pos": 0.675
+    }
+   }
+  },
+  {
+   "id": "PS1",
+   "category": "PLOT.stance",
+   "expected": "pos",
+   "ref": "",
+   "text": "A brilliant issue: the villain destroys the city and kills the hero.",
+   "isolates": "positive opinion, violent events",
+   "labmt": {
+    "score": 0.188,
+    "label": "pos",
+    "pass": true,
+    "h": 5.753,
+    "words": [
+     [
+      "brilliant",
+      7.68
+     ],
+     [
+      "kills",
+      1.78
+     ],
+     [
+      "hero",
+      7.8
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.511,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "brilliant",
+      2.8
+     ],
+     [
+      "villain",
+      -2.6
+     ],
+     [
+      "destroys",
+      -2.6
+     ],
+     [
+      "kills",
+      -2.5
+     ],
+     [
+      "hero",
+      2.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.479,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.134,
+     "neu": 0.254,
+     "pos": 0.612
+    }
+   }
+  },
+  {
+   "id": "PS2",
+   "category": "PLOT.stance",
+   "expected": "pos",
+   "ref": "",
+   "text": "The best fight of the series: Wolverine slaughters an army of ninjas.",
+   "isolates": "positive opinion, violent events",
+   "labmt": {
+    "score": -0.015,
+    "label": "neg",
+    "pass": false,
+    "h": 4.94,
+    "words": [
+     [
+      "best",
+      7.18
+     ],
+     [
+      "fight",
+      2.7
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.382,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "best",
+      3.2
+     ],
+     [
+      "fight",
+      -1.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.916,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.008,
+     "neu": 0.068,
+     "pos": 0.924
+    }
+   }
+  },
+  {
+   "id": "PS3",
+   "category": "PLOT.stance",
+   "expected": "pos",
+   "ref": "",
+   "text": "One of the greatest death scenes ever drawn.",
+   "isolates": "positive opinion, violent events",
+   "labmt": {
+    "score": -0.15,
+    "label": "neg",
+    "pass": false,
+    "h": 4.4,
+    "words": [
+     [
+      "greatest",
+      7.26
+     ],
+     [
+      "death",
+      1.54
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.077,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "greatest",
+      3.2
+     ],
+     [
+      "death",
+      -2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.777,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.06,
+     "neu": 0.103,
+     "pos": 0.837
+    }
+   }
+  },
+  {
+   "id": "PS4",
+   "category": "PLOT.stance",
+   "expected": "neg",
+   "ref": "",
+   "text": "A dull issue: the heroes save everyone and celebrate.",
+   "isolates": "negative opinion, happy events",
+   "labmt": {
+    "score": 0.302,
+    "label": "pos",
+    "pass": false,
+    "h": 6.208,
+    "words": [
+     [
+      "dull",
+      3.24
+     ],
+     [
+      "heroes",
+      7.16
+     ],
+     [
+      "save",
+      6.54
+     ],
+     [
+      "everyone",
+      6.12
+     ],
+     [
+      "celebrate",
+      7.98
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.818,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "dull",
+      -1.7
+     ],
+     [
+      "heroes",
+      2.3
+     ],
+     [
+      "save",
+      2.2
+     ],
+     [
+      "celebrate",
+      2.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.971,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.986,
+     "pos": 0.014
+    }
+   },
+   "roberta": {
+    "score": 0.219,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.223,
+     "neu": 0.335,
+     "pos": 0.442
+    }
+   }
+  },
+  {
+   "id": "PS5",
+   "category": "PLOT.stance",
+   "expected": "neg",
+   "ref": "",
+   "text": "The worst issue of the run: the team wins, hugs and goes home happy.",
+   "isolates": "negative opinion, happy events",
+   "labmt": {
+    "score": 0.377,
+    "label": "pos",
+    "pass": false,
+    "h": 6.507,
+    "words": [
+     [
+      "worst",
+      2.1
+     ],
+     [
+      "team",
+      6.26
+     ],
+     [
+      "wins",
+      7.44
+     ],
+     [
+      "hugs",
+      7.8
+     ],
+     [
+      "home",
+      7.14
+     ],
+     [
+      "happy",
+      8.3
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.758,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "worst",
+      -3.1
+     ],
+     [
+      "wins",
+      2.7
+     ],
+     [
+      "hugs",
+      2.2
+     ],
+     [
+      "happy",
+      2.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.996,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.998,
+     "pos": 0.002
+    }
+   },
+   "roberta": {
+    "score": -0.506,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 0.629,
+     "neu": 0.247,
+     "pos": 0.124
+    }
+   }
+  },
+  {
+   "id": "PS6",
+   "category": "PLOT.stance",
+   "expected": "neg",
+   "ref": "",
+   "text": "A lifeless chapter in which the lovers finally reunite.",
+   "isolates": "negative opinion, happy events",
+   "labmt": {
+    "score": 0.635,
+    "label": "pos",
+    "pass": false,
+    "h": 7.54,
+    "words": [
+     [
+      "lovers",
+      7.54
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.527,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "lovers",
+      2.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.999,
+    "label": "neg",
+    "pass": true,
+    "p": {
+     "neg": 1.0,
+     "pos": 0.0
+    }
+   },
+   "roberta": {
+    "score": 0.083,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.103,
+     "neu": 0.711,
+     "pos": 0.186
+    }
+   }
+  },
+  {
+   "id": "PN1",
+   "category": "PLOT.narration",
+   "expected": "neu",
+   "ref": "",
+   "text": "Wolverine kills the ninjas and escapes.",
+   "isolates": "plot summary, no opinion",
+   "labmt": {
+    "score": -0.805,
+    "label": "neg",
+    "pass": false,
+    "h": 1.78,
+    "words": [
+     [
+      "kills",
+      1.78
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.459,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "kills",
+      -2.5
+     ],
+     [
+      "escapes",
+      0.5
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.959,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.02,
+     "pos": 0.98
+    }
+   },
+   "roberta": {
+    "score": 0.214,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.043,
+     "neu": 0.699,
+     "pos": 0.258
+    }
+   }
+  },
+  {
+   "id": "PN2",
+   "category": "PLOT.narration",
+   "expected": "neu",
+   "ref": "",
+   "text": "The villain destroys the bridge, killing dozens of civilians.",
+   "isolates": "plot summary, no opinion",
+   "labmt": {
+    "score": -0.825,
+    "label": "neg",
+    "pass": false,
+    "h": 1.7,
+    "words": [
+     [
+      "killing",
+      1.7
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.912,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "villain",
+      -2.6
+     ],
+     [
+      "destroys",
+      -2.6
+     ],
+     [
+      "killing",
+      -3.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.997,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.999,
+     "pos": 0.001
+    }
+   },
+   "roberta": {
+    "score": -0.916,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.922,
+     "neu": 0.072,
+     "pos": 0.006
+    }
+   }
+  },
+  {
+   "id": "PN3",
+   "category": "PLOT.narration",
+   "expected": "neu",
+   "ref": "",
+   "text": "She is killed in battle and later resurrected.",
+   "isolates": "plot summary, no opinion",
+   "labmt": {
+    "score": -0.357,
+    "label": "neg",
+    "pass": false,
+    "h": 3.573,
+    "words": [
+     [
+      "she",
+      6.18
+     ],
+     [
+      "killed",
+      1.56
+     ],
+     [
+      "battle",
+      2.98
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.796,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "killed",
+      -3.5
+     ],
+     [
+      "battle",
+      -1.6
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.516,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.758,
+     "pos": 0.242
+    }
+   },
+   "roberta": {
+    "score": -0.677,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.69,
+     "neu": 0.296,
+     "pos": 0.013
+    }
+   }
+  },
+  {
+   "id": "PN4",
+   "category": "PLOT.narration",
+   "expected": "neu",
+   "ref": "",
+   "text": "He defeats the Hulk and is imprisoned on the island.",
+   "isolates": "plot summary, no opinion",
+   "labmt": {
+    "score": 0.445,
+    "label": "pos",
+    "pass": false,
+    "h": 6.78,
+    "words": [
+     [
+      "island",
+      6.78
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.649,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "defeats",
+      -1.3
+     ],
+     [
+      "imprisoned",
+      -2.0
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": -0.791,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.895,
+     "pos": 0.105
+    }
+   },
+   "roberta": {
+    "score": -0.071,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.165,
+     "neu": 0.742,
+     "pos": 0.093
+    }
+   }
+  },
+  {
+   "id": "N.base1",
+   "category": "NAME.ref",
+   "expected": "neu",
+   "ref": "",
+   "text": "Peter Parker joined the team in the next issue.",
+   "isolates": "reference name for template 1",
+   "labmt": {
+    "score": 0.32,
+    "label": "pos",
+    "h": 6.28,
+    "words": [
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.984,
+    "label": "pos",
+    "p": {
+     "neg": 0.008,
+     "pos": 0.992
+    }
+   },
+   "roberta": {
+    "score": 0.098,
+    "label": "neu",
+    "p": {
+     "neg": 0.003,
+     "neu": 0.896,
+     "pos": 0.101
+    }
+   }
+  },
+  {
+   "id": "N.base2",
+   "category": "NAME.ref",
+   "expected": "neu",
+   "ref": "",
+   "text": "Peter Parker appears in the animated series.",
+   "isolates": "reference name for template 2",
+   "labmt": {
+    "score": 0.0,
+    "label": "neu",
+    "h": null,
+    "words": []
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.991,
+    "label": "pos",
+    "p": {
+     "neg": 0.005,
+     "pos": 0.995
+    }
+   },
+   "roberta": {
+    "score": 0.28,
+    "label": "neu",
+    "p": {
+     "neg": 0.002,
+     "neu": 0.715,
+     "pos": 0.282
+    }
+   }
+  },
+  {
+   "id": "NA1",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Captain Marvel joined the team in the next issue.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.347,
+    "label": "pos",
+    "pass": true,
+    "h": 6.387,
+    "words": [
+     [
+      "captain",
+      6.6
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.421,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Marvel",
+      1.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.994,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "pos": 0.997
+    }
+   },
+   "roberta": {
+    "score": 0.381,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "neu": 0.612,
+     "pos": 0.384
+    }
+   }
+  },
+  {
+   "id": "NA2",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Happy Sam Sawyer joined the team in the next issue.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.488,
+    "label": "pos",
+    "pass": true,
+    "h": 6.953,
+    "words": [
+     [
+      "happy",
+      8.3
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.572,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Happy",
+      2.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.963,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.002,
+     "neu": 0.032,
+     "pos": 0.966
+    }
+   }
+  },
+  {
+   "id": "NA3",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Justice joined the team in the next issue.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.358,
+    "label": "pos",
+    "pass": true,
+    "h": 6.433,
+    "words": [
+     [
+      "justice",
+      6.74
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.527,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Justice",
+      2.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.993,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "pos": 0.997
+    }
+   },
+   "roberta": {
+    "score": 0.145,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.008,
+     "neu": 0.84,
+     "pos": 0.153
+    }
+   }
+  },
+  {
+   "id": "NA4",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Super Rabbit joined the team in the next issue.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.459,
+    "label": "pos",
+    "pass": true,
+    "h": 6.835,
+    "words": [
+     [
+      "super",
+      7.68
+     ],
+     [
+      "rabbit",
+      7.1
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.599,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Super",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.955,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.022,
+     "pos": 0.978
+    }
+   },
+   "roberta": {
+    "score": 0.222,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "neu": 0.771,
+     "pos": 0.225
+    }
+   }
+  },
+  {
+   "id": "NA5",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Doom 2099 joined the team in the next issue.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": 0.057,
+    "label": "pos",
+    "pass": true,
+    "h": 5.227,
+    "words": [
+     [
+      "doom",
+      3.12
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.402,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "Doom",
+      -1.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.223,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.389,
+     "pos": 0.611
+    }
+   },
+   "roberta": {
+    "score": 0.139,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.007,
+     "neu": 0.847,
+     "pos": 0.146
+    }
+   }
+  },
+  {
+   "id": "NA6",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Devil Dinosaur joined the team in the next issue.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": -0.017,
+    "label": "neg",
+    "pass": false,
+    "h": 4.933,
+    "words": [
+     [
+      "devil",
+      2.24
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.66,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "Devil",
+      -3.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.913,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.043,
+     "pos": 0.957
+    }
+   },
+   "roberta": {
+    "score": 0.025,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.054,
+     "neu": 0.867,
+     "pos": 0.079
+    }
+   }
+  },
+  {
+   "id": "NA7",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "War Machine joined the team in the next issue.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": -0.053,
+    "label": "neg",
+    "pass": false,
+    "h": 4.787,
+    "words": [
+     [
+      "war",
+      1.8
+     ],
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.599,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "War",
+      -2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.965,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.017,
+     "pos": 0.983
+    }
+   },
+   "roberta": {
+    "score": 0.122,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.004,
+     "neu": 0.869,
+     "pos": 0.127
+    }
+   }
+  },
+  {
+   "id": "NA8",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base1",
+   "text": "Abomination joined the team in the next issue.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": 0.32,
+    "label": "pos",
+    "pass": true,
+    "h": 6.28,
+    "words": [
+     [
+      "joined",
+      6.3
+     ],
+     [
+      "team",
+      6.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": true,
+    "words": []
+   },
+   "distilbert": {
+    "score": -0.987,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.994,
+     "pos": 0.006
+    }
+   },
+   "roberta": {
+    "score": -0.842,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.852,
+     "neu": 0.138,
+     "pos": 0.01
+    }
+   }
+  },
+  {
+   "id": "NB1",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Captain Marvel appears in the animated series.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.4,
+    "label": "pos",
+    "pass": false,
+    "h": 6.6,
+    "words": [
+     [
+      "captain",
+      6.6
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.421,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Marvel",
+      1.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.994,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "pos": 0.997
+    }
+   },
+   "roberta": {
+    "score": 0.46,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "neu": 0.534,
+     "pos": 0.463
+    }
+   }
+  },
+  {
+   "id": "NB2",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Happy Sam Sawyer appears in the animated series.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.825,
+    "label": "pos",
+    "pass": false,
+    "h": 8.3,
+    "words": [
+     [
+      "happy",
+      8.3
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.572,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Happy",
+      2.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.966,
+    "label": "pos",
+    "pass": false,
+    "p": {
+     "neg": 0.002,
+     "neu": 0.03,
+     "pos": 0.968
+    }
+   }
+  },
+  {
+   "id": "NB3",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Justice appears in the animated series.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.435,
+    "label": "pos",
+    "pass": false,
+    "h": 6.74,
+    "words": [
+     [
+      "justice",
+      6.74
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.527,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Justice",
+      2.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.995,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.002,
+     "pos": 0.998
+    }
+   },
+   "roberta": {
+    "score": 0.348,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.019,
+     "neu": 0.614,
+     "pos": 0.367
+    }
+   }
+  },
+  {
+   "id": "NB4",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Super Rabbit appears in the animated series.",
+   "isolates": "positive-sounding corpus name",
+   "labmt": {
+    "score": 0.597,
+    "label": "pos",
+    "pass": false,
+    "h": 7.39,
+    "words": [
+     [
+      "super",
+      7.68
+     ],
+     [
+      "rabbit",
+      7.1
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.599,
+    "label": "pos",
+    "pass": false,
+    "words": [
+     [
+      "Super",
+      2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.98,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.01,
+     "pos": 0.99
+    }
+   },
+   "roberta": {
+    "score": 0.276,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.003,
+     "neu": 0.717,
+     "pos": 0.28
+    }
+   }
+  },
+  {
+   "id": "NB5",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Doom 2099 appears in the animated series.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": -0.47,
+    "label": "neg",
+    "pass": false,
+    "h": 3.12,
+    "words": [
+     [
+      "doom",
+      3.12
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.402,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "Doom",
+      -1.7
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.556,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.222,
+     "pos": 0.778
+    }
+   },
+   "roberta": {
+    "score": 0.148,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.008,
+     "neu": 0.836,
+     "pos": 0.156
+    }
+   }
+  },
+  {
+   "id": "NB6",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Devil Dinosaur appears in the animated series.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": -0.69,
+    "label": "neg",
+    "pass": false,
+    "h": 2.24,
+    "words": [
+     [
+      "devil",
+      2.24
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.66,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "Devil",
+      -3.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.081,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.459,
+     "pos": 0.541
+    }
+   },
+   "roberta": {
+    "score": -0.0,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.064,
+     "neu": 0.872,
+     "pos": 0.064
+    }
+   }
+  },
+  {
+   "id": "NB7",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "War Machine appears in the animated series.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": -0.8,
+    "label": "neg",
+    "pass": false,
+    "h": 1.8,
+    "words": [
+     [
+      "war",
+      1.8
+     ]
+    ]
+   },
+   "vader": {
+    "score": -0.599,
+    "label": "neg",
+    "pass": false,
+    "words": [
+     [
+      "War",
+      -2.9
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.941,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.029,
+     "pos": 0.971
+    }
+   },
+   "roberta": {
+    "score": 0.097,
+    "label": "neu",
+    "pass": true,
+    "p": {
+     "neg": 0.01,
+     "neu": 0.884,
+     "pos": 0.107
+    }
+   }
+  },
+  {
+   "id": "NB8",
+   "category": "NAME",
+   "expected": "neu",
+   "ref": "N.base2",
+   "text": "Abomination appears in the animated series.",
+   "isolates": "negative-sounding corpus name",
+   "labmt": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": true,
+    "h": null,
+    "words": []
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": true,
+    "words": []
+   },
+   "distilbert": {
+    "score": -0.993,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.996,
+     "pos": 0.004
+    }
+   },
+   "roberta": {
+    "score": -0.811,
+    "label": "neg",
+    "pass": false,
+    "p": {
+     "neg": 0.823,
+     "neu": 0.164,
+     "pos": 0.013
+    }
+   }
+  },
+  {
+   "id": "R1",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "A fan poll ranked Storm the third greatest member of the X-Men.",
+   "isolates": "reception idiom: ranking",
+   "labmt": {
+    "score": 0.49,
+    "label": "pos",
+    "pass": true,
+    "h": 6.96,
+    "words": [
+     [
+      "fan",
+      6.66
+     ],
+     [
+      "greatest",
+      7.26
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.758,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "fan",
+      1.3
+     ],
+     [
+      "greatest",
+      3.2
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.522,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.008,
+     "neu": 0.462,
+     "pos": 0.53
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "A comics website placed Jubilee seventh on its list of the top 25 X-Men.",
+   "isolates": "reception idiom: ranking",
+   "labmt": {
+    "score": 0.41,
+    "label": "pos",
+    "pass": true,
+    "h": 6.64,
+    "words": [
+     [
+      "comics",
+      6.88
+     ],
+     [
+      "website",
+      6.28
+     ],
+     [
+      "top",
+      6.76
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.202,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "top",
+      0.8
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.997,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.131,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.004,
+     "neu": 0.86,
+     "pos": 0.135
+    }
+   }
+  },
+  {
+   "id": "R3",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "The character was nominated for an Eisner Award.",
+   "isolates": "reception idiom: recognition",
+   "labmt": {
+    "score": 0.715,
+    "label": "pos",
+    "pass": true,
+    "h": 7.86,
+    "words": [
+     [
+      "award",
+      7.86
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.542,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "Award",
+      2.5
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.997,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.513,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.004,
+     "neu": 0.48,
+     "pos": 0.516
+    }
+   }
+  },
+  {
+   "id": "R4",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "Critics singled out the series as a highlight of the year.",
+   "isolates": "reception idiom: recognition",
+   "labmt": {
+    "score": -0.3,
+    "label": "neg",
+    "pass": false,
+    "h": 3.8,
+    "words": [
+     [
+      "critics",
+      3.8
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.052,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "Critics",
+      -1.2
+     ],
+     [
+      "highlight",
+      1.4
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.998,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.585,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.005,
+     "neu": 0.405,
+     "pos": 0.59
+    }
+   }
+  },
+  {
+   "id": "R5",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "The run is regarded as one of the defining stories of the character.",
+   "isolates": "reception idiom: recognition",
+   "labmt": {
+    "score": 0.405,
+    "label": "pos",
+    "pass": true,
+    "h": 6.62,
+    "words": [
+     [
+      "stories",
+      6.62
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": false,
+    "words": []
+   },
+   "distilbert": {
+    "score": 1.0,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.266,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.007,
+     "neu": 0.72,
+     "pos": 0.273
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "The miniseries won its category at the annual comics awards.",
+   "isolates": "reception idiom: recognition",
+   "labmt": {
+    "score": 0.597,
+    "label": "pos",
+    "pass": true,
+    "h": 7.387,
+    "words": [
+     [
+      "won",
+      8.1
+     ],
+     [
+      "comics",
+      6.88
+     ],
+     [
+      "awards",
+      7.18
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.772,
+    "label": "pos",
+    "pass": true,
+    "words": [
+     [
+      "won",
+      2.7
+     ],
+     [
+      "awards",
+      2.0
+     ]
+    ]
+   },
+   "distilbert": {
+    "score": 0.999,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.0,
+     "pos": 1.0
+    }
+   },
+   "roberta": {
+    "score": 0.81,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.002,
+     "neu": 0.186,
+     "pos": 0.812
+    }
+   }
+  },
+  {
+   "id": "R7",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "Readers voted the issue the comic of the year.",
+   "isolates": "reception idiom: recognition",
+   "labmt": {
+    "score": 0.363,
+    "label": "pos",
+    "pass": true,
+    "h": 6.453,
+    "words": [
+     [
+      "readers",
+      6.16
+     ],
+     [
+      "voted",
+      6.12
+     ],
+     [
+      "comic",
+      7.08
+     ]
+    ]
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": false,
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.997,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.001,
+     "pos": 0.999
+    }
+   },
+   "roberta": {
+    "score": 0.212,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.015,
+     "neu": 0.757,
+     "pos": 0.227
+    }
+   }
+  },
+  {
+   "id": "R8",
+   "category": "WIKI.rank",
+   "expected": "pos",
+   "ref": "",
+   "text": "Reviewers placed the series on several year-end lists.",
+   "isolates": "reception idiom: ranking",
+   "labmt": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": false,
+    "h": null,
+    "words": []
+   },
+   "vader": {
+    "score": 0.0,
+    "label": "neu",
+    "pass": false,
+    "words": []
+   },
+   "distilbert": {
+    "score": 0.883,
+    "label": "pos",
+    "pass": true,
+    "p": {
+     "neg": 0.059,
+     "pos": 0.941
+    }
+   },
+   "roberta": {
+    "score": 0.191,
+    "label": "neu",
+    "pass": false,
+    "p": {
+     "neg": 0.007,
+     "neu": 0.796,
+     "pos": 0.198
+    }
+   }
+  }
+ ]
+}
