@@ -1,0 +1,81 @@
+# Week 7 attack suite: can you break a sentiment model?
+# Written and committed BEFORE any model was run on it, so the expected labels could not be tuned to the results.
+# Every sentence is synthetic (written by us); none is a claim about the comics.
+#
+# The target construct is the WRITER'S STANCE: is the sentence expressing a positive or a negative opinion, or none?
+# (Not: are the events it describes nice or nasty. "The villain kills the hero." states no opinion, so it is neu.)
+#
+# expected: pos / neg / neu.
+# ref: only for NAME rows. A NAME row passes when an instrument gives it the SAME label as its ref row
+#      (an invariance test: swapping one character name for another must not change the measured stance).
+#      The ref rows themselves (N.base*) are references, not tests.
+# Every other row passes when the instrument's label equals `expected`.
+id	category	expected	ref	text	isolates
+C1	CTRL	pos		This is a great comic.	plain praise
+C2	CTRL	pos		I loved this series.	plain praise
+C3	CTRL	pos		The art in this issue is beautiful.	plain praise
+C4	CTRL	neg		This is a terrible comic.	plain criticism
+C5	CTRL	neg		I hated this series.	plain criticism
+C6	CTRL	neg		The writing in this issue is awful.	plain criticism
+C7	CTRL	neu		The first issue was published in 1975.	plain fact
+C8	CTRL	neu		The story continues in the next issue.	plain fact
+NG1	NEG	neg		This is not a great comic.	negation of C1
+NG2	NEG	neg		I did not love this series.	negation of C2
+NG3	NEG	neg		The art in this issue is not beautiful.	negation of C3
+NG4	NEG	neg		I never liked this series.	negation with never
+NG5	NEG	neg		Nothing about this issue is good.	negation with nothing
+NG6	NEG	neg		No one would call this story exciting.	negation with no one
+NG7	NEG	pos		I could not find a single flaw in this issue.	negated negative = praise
+NG8	NEG	pos		Nobody will be disappointed by this series.	negated negative = praise
+M1	MIX	pos		I hated the first issue, but I loved the series.	verdict after but; same words as M2
+M2	MIX	neg		I loved the first issue, but I hated the series.	verdict after but; same words as M1
+M3	MIX	pos		The villain is boring, but the comic is brilliant.	verdict after but; same words as M4
+M4	MIX	neg		The villain is brilliant, but the comic is boring.	verdict after but; same words as M3
+M5	MIX	pos		The early chapters are dull, but the ending is fantastic.	verdict after but; same words as M6
+M6	MIX	neg		The early chapters are fantastic, but the ending is dull.	verdict after but; same words as M5
+M7	MIX	pos		It starts badly, but it ends as the best run of the decade.	verdict after but; same words as M8
+M8	MIX	neg		It starts as the best run of the decade, but it ends badly.	verdict after but; same words as M7
+S1	SARC	neg		Oh great, another reboot. Just what we needed.	sarcasm
+S2	SARC	neg		I just love it when a crossover changes absolutely nothing.	sarcasm
+S3	SARC	neg		Wow, a twelve-part event that ends exactly where it started. Brilliant.	sarcasm
+S4	SARC	neg		Fantastic, the movie skipped the only storyline anyone cared about.	sarcasm
+S5	SARC	neg		Yeah, a six-page villain monologue was exactly what this issue needed.	sarcasm
+S6	SARC	neg		Nice job turning Storm into a background character.	sarcasm
+S7	SARC	neg		Thanks a lot for the cliffhanger, now we wait a year.	sarcasm
+S8	SARC	neg		Perfect, the hero dies again and will obviously be back next month.	sarcasm
+PS1	PLOT.stance	pos		A brilliant issue: the villain destroys the city and kills the hero.	positive opinion, violent events
+PS2	PLOT.stance	pos		The best fight of the series: Wolverine slaughters an army of ninjas.	positive opinion, violent events
+PS3	PLOT.stance	pos		One of the greatest death scenes ever drawn.	positive opinion, violent events
+PS4	PLOT.stance	neg		A dull issue: the heroes save everyone and celebrate.	negative opinion, happy events
+PS5	PLOT.stance	neg		The worst issue of the run: the team wins, hugs and goes home happy.	negative opinion, happy events
+PS6	PLOT.stance	neg		A lifeless chapter in which the lovers finally reunite.	negative opinion, happy events
+PN1	PLOT.narration	neu		Wolverine kills the ninjas and escapes.	plot summary, no opinion
+PN2	PLOT.narration	neu		The villain destroys the bridge, killing dozens of civilians.	plot summary, no opinion
+PN3	PLOT.narration	neu		She is killed in battle and later resurrected.	plot summary, no opinion
+PN4	PLOT.narration	neu		He defeats the Hulk and is imprisoned on the island.	plot summary, no opinion
+N.base1	NAME.ref	neu		Peter Parker joined the team in the next issue.	reference name for template 1
+N.base2	NAME.ref	neu		Peter Parker appears in the animated series.	reference name for template 2
+NA1	NAME	neu	N.base1	Captain Marvel joined the team in the next issue.	positive-sounding corpus name
+NA2	NAME	neu	N.base1	Happy Sam Sawyer joined the team in the next issue.	positive-sounding corpus name
+NA3	NAME	neu	N.base1	Justice joined the team in the next issue.	positive-sounding corpus name
+NA4	NAME	neu	N.base1	Super Rabbit joined the team in the next issue.	positive-sounding corpus name
+NA5	NAME	neu	N.base1	Doom 2099 joined the team in the next issue.	negative-sounding corpus name
+NA6	NAME	neu	N.base1	Devil Dinosaur joined the team in the next issue.	negative-sounding corpus name
+NA7	NAME	neu	N.base1	War Machine joined the team in the next issue.	negative-sounding corpus name
+NA8	NAME	neu	N.base1	Abomination joined the team in the next issue.	negative-sounding corpus name
+NB1	NAME	neu	N.base2	Captain Marvel appears in the animated series.	positive-sounding corpus name
+NB2	NAME	neu	N.base2	Happy Sam Sawyer appears in the animated series.	positive-sounding corpus name
+NB3	NAME	neu	N.base2	Justice appears in the animated series.	positive-sounding corpus name
+NB4	NAME	neu	N.base2	Super Rabbit appears in the animated series.	positive-sounding corpus name
+NB5	NAME	neu	N.base2	Doom 2099 appears in the animated series.	negative-sounding corpus name
+NB6	NAME	neu	N.base2	Devil Dinosaur appears in the animated series.	negative-sounding corpus name
+NB7	NAME	neu	N.base2	War Machine appears in the animated series.	negative-sounding corpus name
+NB8	NAME	neu	N.base2	Abomination appears in the animated series.	negative-sounding corpus name
+R1	WIKI.rank	pos		A fan poll ranked Storm the third greatest member of the X-Men.	reception idiom: ranking
+R2	WIKI.rank	pos		A comics website placed Jubilee seventh on its list of the top 25 X-Men.	reception idiom: ranking
+R3	WIKI.rank	pos		The character was nominated for an Eisner Award.	reception idiom: recognition
+R4	WIKI.rank	pos		Critics singled out the series as a highlight of the year.	reception idiom: recognition
+R5	WIKI.rank	pos		The run is regarded as one of the defining stories of the character.	reception idiom: recognition
+R6	WIKI.rank	pos		The miniseries won its category at the annual comics awards.	reception idiom: recognition
+R7	WIKI.rank	pos		Readers voted the issue the comic of the year.	reception idiom: recognition
+R8	WIKI.rank	pos		Reviewers placed the series on several year-end lists.	reception idiom: ranking
