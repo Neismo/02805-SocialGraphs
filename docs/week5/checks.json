@@ -1,0 +1,330 @@
+{
+ "census": {
+  "n": 104,
+  "exact": 66,
+  "FEUD": {
+   "said": 22,
+   "real": 15,
+   "both": 9,
+   "false_alarm": 13,
+   "missed": 6,
+   "precision": 0.4090909090909091,
+   "precision_ci": [
+    0.23255559668820378,
+    0.6126552261710619
+   ],
+   "recall": 0.6
+  },
+  "ALLY": {
+   "said": 21,
+   "real": 21,
+   "both": 11,
+   "false_alarm": 10,
+   "missed": 10,
+   "precision": 0.5238095238095238,
+   "precision_ci": [
+    0.32369217900266756,
+    0.7165628770323705
+   ],
+   "recall": 0.5238095238095238
+  },
+  "FAMILY": {
+   "said": 3,
+   "real": 3,
+   "both": 2,
+   "false_alarm": 1,
+   "missed": 1,
+   "precision": 0.6666666666666666,
+   "precision_ci": [
+    0.2076549551264879,
+    0.9385096847238394
+   ],
+   "recall": 0.6666666666666666
+  },
+  "ROMANCE": {
+   "said": 2,
+   "real": 1,
+   "both": 1,
+   "false_alarm": 1,
+   "missed": 0,
+   "precision": 0.5,
+   "precision_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "recall": 1.0
+  },
+  "NONE": {
+   "said": 63,
+   "real": 66,
+   "both": 51,
+   "false_alarm": 12,
+   "missed": 15,
+   "precision": 0.8095238095238095,
+   "precision_ci": [
+    0.6959297958482789,
+    0.8875391815550149
+   ],
+   "recall": 0.7727272727272727
+  }
+ },
+ "random": {
+  "n": 60,
+  "exact": 33,
+  "FEUD": {
+   "said": 15,
+   "real": 7,
+   "both": 4,
+   "false_alarm": 11,
+   "missed": 3,
+   "precision": 0.26666666666666666,
+   "precision_ci": [
+    0.1089727610318281,
+    0.5195088965768675
+   ],
+   "recall": 0.5714285714285714
+  },
+  "ALLY": {
+   "said": 16,
+   "real": 18,
+   "both": 7,
+   "false_alarm": 9,
+   "missed": 11,
+   "precision": 0.4375,
+   "precision_ci": [
+    0.2309836333518552,
+    0.6682180439322347
+   ],
+   "recall": 0.3888888888888889
+  },
+  "FAMILY": {
+   "said": 2,
+   "real": 2,
+   "both": 2,
+   "false_alarm": 0,
+   "missed": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "recall": 1.0
+  },
+  "ROMANCE": {
+   "said": 3,
+   "real": 2,
+   "both": 2,
+   "false_alarm": 1,
+   "missed": 0,
+   "precision": 0.6666666666666666,
+   "precision_ci": [
+    0.2076549551264879,
+    0.9385096847238394
+   ],
+   "recall": 1.0
+  },
+  "NONE": {
+   "said": 31,
+   "real": 33,
+   "both": 22,
+   "false_alarm": 9,
+   "missed": 11,
+   "precision": 0.7096774193548387,
+   "precision_ci": [
+    0.5340734004245933,
+    0.8390437928156713
+   ],
+   "recall": 0.6666666666666666
+  }
+ },
+ "census_false_feud": {
+  "n": 13,
+  "read_as_ally": 8,
+  "read_as_none": 5
+ },
+ "census_title": 35,
+ "random_title": 6,
+ "census_title_ci": [
+  0.25298725446630643,
+  0.43173552412748306
+ ],
+ "random_title_ci": [
+  0.04664219945723587,
+  0.20149694492511044
+ ],
+ "recount": {
+  "lines": 1551,
+  "disagree": 0
+ },
+ "links": {
+  "edges": 1784,
+  "into_spiderman": 106,
+  "into_spiderman_with_line": 104,
+  "into_spiderman_substring": 105
+ },
+ "no_line": {
+  "edges": 233,
+  "absent": 209,
+  "other": 9,
+  "own_name": 15
+ },
+ "title_rule": {
+  "rule": 28,
+  "reading": 35,
+  "both": 27,
+  "rule_only": [
+   "Kristoff_Vernard"
+  ],
+  "reading_only": [
+   "Anne_Weying",
+   "Anya_Corazon",
+   "Betsy_Braddock",
+   "Brian_Braddock",
+   "Machine_Man",
+   "Ravage_2099",
+   "Spider-Woman_(Gwen_Stacy)",
+   "Thunderclap_(comics)"
+  ]
+ },
+ "reader2": {
+  "n": 164,
+  "same": 154,
+  "per_class": {
+   "FEUD": {
+    "agree": 0.9695121951219512,
+    "kappa": 0.8607336956521738,
+    "us": 22,
+    "them": 19
+   },
+   "ALLY": {
+    "agree": 0.975609756097561,
+    "kappa": 0.9302572825855836,
+    "us": 39,
+    "them": 35
+   },
+   "FAMILY": {
+    "agree": 0.9939024390243902,
+    "kappa": 0.8857938718662955,
+    "us": 5,
+    "them": 4
+   },
+   "ROMANCE": {
+    "agree": 1.0,
+    "kappa": 1.0,
+    "us": 3,
+    "them": 3
+   }
+  },
+  "census": {
+   "FEUD": 13,
+   "ALLY": 19,
+   "FAMILY": 3,
+   "ROMANCE": 1,
+   "NONE": 70
+  },
+  "census_vs_wordlist": {
+   "n": 104,
+   "exact": 67,
+   "FEUD": {
+    "said": 22,
+    "real": 13,
+    "both": 8,
+    "false_alarm": 14,
+    "missed": 5,
+    "precision": 0.36363636363636365,
+    "precision_ci": [
+     0.19732972772607899,
+     0.5704865065628195
+    ],
+    "recall": 0.6153846153846154
+   },
+   "ALLY": {
+    "said": 21,
+    "real": 19,
+    "both": 11,
+    "false_alarm": 10,
+    "missed": 8,
+    "precision": 0.5238095238095238,
+    "precision_ci": [
+     0.32369217900266756,
+     0.7165628770323705
+    ],
+    "recall": 0.5789473684210527
+   },
+   "FAMILY": {
+    "said": 3,
+    "real": 3,
+    "both": 2,
+    "false_alarm": 1,
+    "missed": 1,
+    "precision": 0.6666666666666666,
+    "precision_ci": [
+     0.2076549551264879,
+     0.9385096847238394
+    ],
+    "recall": 0.6666666666666666
+   },
+   "ROMANCE": {
+    "said": 2,
+    "real": 1,
+    "both": 1,
+    "false_alarm": 1,
+    "missed": 0,
+    "precision": 0.5,
+    "precision_ci": [
+     0.09452865480086614,
+     0.9054713451991339
+    ],
+    "recall": 1.0
+   },
+   "NONE": {
+    "said": 63,
+    "real": 70,
+    "both": 53,
+    "false_alarm": 10,
+    "missed": 17,
+    "precision": 0.8412698412698413,
+    "precision_ci": [
+     0.7318819237681832,
+     0.9114300256764741
+    ],
+    "recall": 0.7571428571428571
+   }
+  }
+ },
+ "quote": "In the first issue of The Amazing Spider-Man, J. Jonah Jameson, publisher of the Daily Bugle, launches an editorial campaign against the \"Spider-Man menace\".",
+ "villains_in_network": {
+  "Green Goblin": false,
+  "Doctor Octopus": false
+ },
+ "network": {
+  "lines": 1551,
+  "ALLY": 479,
+  "NONE": 736,
+  "FEUD": 328,
+  "FAMILY": 147,
+  "ROMANCE": 73
+ },
+ "in_degree_rank": [
+  [
+   "Spider-Man",
+   106
+  ],
+  [
+   "Hulk",
+   64
+  ],
+  [
+   "Wolverine_(character)",
+   60
+  ],
+  [
+   "Doctor_Strange",
+   50
+  ],
+  [
+   "Deadpool",
+   33
+  ]
+ ]
+}

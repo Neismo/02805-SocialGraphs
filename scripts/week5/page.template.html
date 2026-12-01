@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!-- GENERATED from scripts/week5/page.template.html by scripts/week5/build_page.py.
+     Edit the template, not docs/week5/index.html: every number below is filled in from
+     docs/week5/checks.json and docs/week5/lines.json. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man: Threat or Menace? | Week 5 | DTU 02805</title>
+  <meta name="description" content="Week 5 go-nuts post: one concordance line per Marvel link, a word list that labels them, and a reading that checks it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bugle.css" />
+</head>
+<body>
+<div class="sheet">
+
+  <nav class="utility" aria-label="Site">
+    <a href="../index.html">&larr; Back to the hub</a>
+    <span>DTU 02805 Social Graphs &amp; Interactions &middot; Week 5 &middot; Exercise 5.9</span>
+  </nav>
+
+  <header class="masthead">
+    <div class="ear ear-left">
+      <span class="ear-head">Weather</span>
+      Scattered feuds. {{ pct census.FEUD.precision }} chance any given one is real.
+    </div>
+    <div class="nameplate">
+      <p class="nameplate-title">The Daily Bugle</p>
+      <p class="nameplate-motto">&ldquo;All the words that fit, counted&rdquo;</p>
+    </div>
+    <div class="ear ear-right">
+      <span class="ear-head">Inside</span>
+      {{ n stats.with_line }} link lines &middot; {{ derived.n_read }} read in full &middot; one word list on trial
+    </div>
+  </header>
+
+  <div class="folio">
+    <span>Kgs. Lyngby</span>
+    <span>Week 5 Edition &middot; From language to numbers</span>
+    <span>{{ n stats.pages }} pages &middot; {{ n stats.edges }} links &middot; {{ n stats.sentences }} sentences</span>
+  </div>
+
+  <main>
+    <article>
+      <header class="splash">
+        <p class="kicker">Exclusive &middot; The Marvel link investigation</p>
+        <h1>Spider-Man: Threat or Menace?</h1>
+        <p class="deck">
+          The Bugle&rsquo;s word counter read the {{ census.n }} sentences in which other heroes&rsquo;
+          Wikipedia pages first name the wall-crawler, and called {{ census.FEUD.said }} of them feuds.
+          Our reporters read the same {{ census.n }} lines. They found {{ census.FEUD.real }} feuds
+          &mdash; and {{ census.ALLY.real }} friends.
+        </p>
+        <p class="byline">By <strong>Noah Ruy</strong> (s244207) &amp; <strong>Oliver</strong> (s194591), staff word-counters</p>
+      </header>
+
+      <div class="front">
+        <div class="lead">
+          <section class="lede" aria-labelledby="asked">
+            <h2 id="asked" class="section-label">What we asked</h2>
+            <p class="dropcap">For over sixty years this newspaper has asked one question about the masked
+              nuisance of Queens. This week we finally have the tools to answer it with numbers.</p>
+            <p>Spider-Man is the most-linked page in our Marvel network: {{ in_degree_rank.0.1 }} other
+              hero pages link to him, more than to anyone else (the Hulk is second with
+              {{ in_degree_rank.1.1 }}). A link says two pages are connected. It does not say how.</p>
+            <p>So we asked the week-5 version of the Bugle&rsquo;s question: <strong>when another
+              hero&rsquo;s page names Spider-Man, what does that sentence say they are to each other
+              &mdash; foe, friend, family, romance, or nothing at all?</strong></p>
+            <p>Counting words gives a fast answer. Reading gives a slow one. This page is about how
+              far apart the two land.</p>
+          </section>
+
+          <figure class="exhibit" id="figure" aria-labelledby="fig-title">
+            <div class="exhibit-head">
+              <p class="exhibit-kicker">Exhibit A</p>
+              <h2 id="fig-title">The word list vs. the reading</h2>
+              <p class="exhibit-sub">Lines naming the character, by relationship. In each pair the
+                upper bar is what the word list said, the lower bar what our reading found.
+                <strong>Click any bar to read the lines behind it.</strong></p>
+            </div>
+            <div class="toggle" role="group" aria-label="Which lines">
+              <button type="button" data-set="census" aria-pressed="true">Spider-Man &middot; {{ census.n }} lines</button>
+              <button type="button" data-set="random" aria-pressed="false">Random other links &middot; {{ random.n }} lines</button>
+            </div>
+            <ul class="legend" aria-label="Legend">
+              <li><span class="sw sw-both"></span>Both say so</li>
+              <li><span class="sw sw-false"></span>Word list only (false alarm)</li>
+              <li><span class="sw sw-missed"></span>Reading only (missed by the word list)</li>
+            </ul>
+            <div class="chart" id="chart" role="img" aria-label="Paired bars comparing word-list labels with read labels per relationship class; the same numbers are in the table below."></div>
+            <div class="tooltip" id="tooltip" role="status" hidden></div>
+            <figcaption class="editor">
+              <span class="editor-tag">Editor&rsquo;s note</span>
+              Red ink is the word list crying wolf. Yellow is a story it slept through. Blue is the
+              only colour I pay for. Of the {{ census.n }} Spider-Man lines the word list got every
+              label exactly right on {{ census.exact }}; on the {{ random.n }} random lines, {{ random.exact }}.
+            </figcaption>
+            <details class="table-view">
+              <summary>The numbers as a table</summary>
+              <div class="table-wrap"><table id="scorecard"></table></div>
+              <p class="table-note">&ldquo;Word list right&rdquo; = both &divide; word list said
+                (precision), with a 95% Wilson interval; &ldquo;caught&rdquo; = both &divide; reading
+                found (recall). A line can carry more than one label.</p>
+            </details>
+          </figure>
+
+          <section class="story" aria-labelledby="surprise1">
+            <p class="section-label">What surprised us &middot; 1</p>
+            <h2 id="surprise1" class="headline-2">Fighting words! In Marvel, you fight <em>with</em> your friends</h2>
+            <p>The word list&rsquo;s feud words &mdash; fight, battle, attack, defeat, kill &mdash;
+              turned up in {{ census.FEUD.said }} Spider-Man lines. Only {{ census.FEUD.both }} of
+              them put Spider-Man and the page&rsquo;s hero on opposite sides
+              ({{ pct census.FEUD.precision }}, 95% interval {{ ci census.FEUD.precision_ci }}).
+              Of the {{ census_false_feud.n }} it got wrong, <strong>{{ census_false_feud.read_as_ally }}
+              are team-ups</strong>:</p>
+            <blockquote class="clip">
+              <p><q data-edge="She-Hulk->Spider-Man">With Spider-Man, she defeated the Headmen</q></p>
+              <cite>She-Hulk&rsquo;s page</cite>
+            </blockquote>
+            <blockquote class="clip">
+              <p><q data-edge="Ghost_Rider_(Johnny_Blaze)->Spider-Man">Alongside the Ghost Rider and Spider-Man, Blaze then fought the Hobgoblin.</q></p>
+              <cite>Ghost Rider (Johnny Blaze)&rsquo;s page</cite>
+            </blockquote>
+            <p>The other {{ census_false_feud.read_as_none }} mention violence that never sets him against
+              the page&rsquo;s hero: battles with third parties (<q data-edge="Doctor_Nemesis->Spider-Man">Ant-Man and Spider-Man battle Tete&#39;s gang</q>),
+              a murder he discovers, a writer musing about a fight he could not picture.
+              A bag of words sees that a fight happened. It cannot see who stood on which side, because
+              that lives in word order, which a bag of words throws away. Off Spider-Man it is no
+              better: on the random sample the word list&rsquo;s feud calls held up
+              {{ random.FEUD.both }} times in {{ random.FEUD.said }}.</p>
+          </section>
+
+          <section class="story" aria-labelledby="surprise2">
+            <p class="section-label">What surprised us &middot; 2</p>
+            <h2 id="surprise2" class="headline-2">Shock: most-linked hero is a magazine</h2>
+            <p>{{ census_title }} of the {{ census.n }} lines name Spider-Man only as part of a title:
+              <q data-edge="Venom_(character)->Spider-Man">The Amazing Spider-Man #252</q>,
+              <q data-edge="Blade_(character)->Spider-Man">Spider-Man: The Animated Series</q>,
+              <q data-edge="Anne_Weying->Spider-Man">Sony&#39;s Spider-Man Universe</q>. In our random
+              sample of other links that happened {{ random_title }} times in {{ random.n }}. A third of
+              what the network &ldquo;says&rdquo; about its most-linked hero is a credit for the comic
+              with his name on the cover &mdash; a concordance shows it in one glance, a word count never would.</p>
+          </section>
+
+          <section class="story verdict" aria-labelledby="verdict">
+            <p class="section-label">The verdict</p>
+            <h2 id="verdict" class="headline-2">Neither threat nor menace. Mostly nothing.</h2>
+            <p>Of the {{ census.n }} lines, {{ census.NONE.real }} state no relationship at all. Among
+              the {{ derived.census_with_rel }} that do, friends outnumber foes
+              <strong>{{ census.ALLY.real }} to {{ census.FEUD.real }}</strong> (our second reader:
+              {{ reader2.census.ALLY }} to {{ reader2.census.FEUD }}), with {{ census.FAMILY.real }} family
+              ties and {{ census.ROMANCE.real }} romance. The Bugle&rsquo;s own instrument had called it a
+              dead heat: {{ census.FEUD.said }} feuds to {{ census.ALLY.said }} alliances.</p>
+          </section>
+
+          <section class="smallprint" aria-labelledby="limits">
+            <h2 id="limits" class="box-head">The small print</h2>
+            <p><strong>One line per link, and only the first.</strong> Black Cat&rsquo;s page names
+              Spider-Man again and again; it gets one vote, cast by its first sentence about him (which
+              happens to sum up the lot: adversary, later love interest and ally). A richer sentence
+              further down is never seen, and {{ census_title }} of Spider-Man&rsquo;s votes were cast by a
+              magazine credit.</p>
+            <p><strong>A network of heroes only.</strong> The node list is Wikipedia&rsquo;s category of
+              superheroes, so the enemies Spider-Man&rsquo;s own page lists first &mdash; the Green Goblin,
+              Doctor Octopus &mdash; are not in it. Every feud on this page is hero against hero.</p>
+            <p><strong>Small samples.</strong> {{ derived.n_read }} lines were read. The intervals are
+              wide: the word list&rsquo;s Spider-Man feud precision is somewhere between
+              {{ ci census.FEUD.precision_ci }}.</p>
+          </section>
+        </div>
+
+        <aside class="sidebar" aria-label="Method">
+          <div class="photo halftone" role="img" aria-label="Halftone panel with a quotation from Wikipedia's Spider-Man article">
+            <p class="photo-quote">{{ quote }}</p>
+            <p class="photo-credit">From Wikipedia&rsquo;s <em>Spider-Man</em> article, verbatim.
+              Our usual photographer could not be reached for comment.</p>
+          </div>
+
+          <section class="box" aria-labelledby="did">
+            <h2 id="did" class="box-head">How the Bugle got the story</h2>
+            <ol class="steps">
+              <li><strong>One line per link.</strong> For each of the {{ n stats.edges }} links
+                A&nbsp;&rarr;&nbsp;B we pulled the first sentence on A&rsquo;s page that names B
+                (Wikipedia links a name where it first appears): a concordance with one line per
+                edge. That gave {{ n stats.with_line }} lines. For {{ no_line.edges }} links there is
+                none, mostly ({{ no_line.absent }}) because A&rsquo;s text never spells B&rsquo;s title
+                name &mdash; Darkhawk links to Spider-Man, but his page never writes &ldquo;Spider-Man&rdquo;.</li>
+              <li><strong>Tokens.</strong> Lower-case, split into runs of letters, and blank out every
+                character name first, so Father Time is nobody&rsquo;s father.</li>
+              <li><strong>A word list, as a bag of words.</strong> {{ derived.n_cues }} cue words in four
+                classes (see the classified below). A line&nbsp;&times;&nbsp;cue-word count matrix
+                (scikit-learn&rsquo;s <code>CountVectorizer</code> with a fixed vocabulary) times a
+                cue-word&nbsp;&times;&nbsp;class matrix gives each line its labels. Several can fire; no cue word,
+                no label.</li>
+              <li><strong>Then we read them.</strong> All {{ census.n }} Spider-Man lines plus
+                {{ random.n }} random lines from the rest of the network, each judged without seeing the
+                word list&rsquo;s label, against five written rules: FEUD, ALLY, FAMILY, ROMANCE or NONE
+                &mdash; the relationship between A and B <em>as stated in that sentence</em>.</li>
+            </ol>
+          </section>
+
+          <section class="classified" aria-labelledby="wanted">
+            <h2 id="wanted" class="classified-head">Classifieds</h2>
+            <p class="classified-title">Wanted: words for trouble</p>
+            <dl class="cues">
+              <dt>FEUD</dt><dd>{{ cues FEUD }}</dd>
+              <dt>ALLY</dt><dd>{{ cues ALLY }}</dd>
+              <dt>FAMILY</dt><dd>{{ cues FAMILY }}</dd>
+              <dt>ROMANCE</dt><dd>{{ cues ROMANCE }}</dd>
+            </dl>
+            <p class="classified-fine">Written once, before any line was read, from the course&rsquo;s
+              starter list (enemy, ally, married, teammate, killed). Not tuned afterwards &mdash; the
+              scores on this page are for this list.</p>
+          </section>
+
+          <section class="box box-numbers" aria-labelledby="network">
+            <h2 id="network" class="box-head">By the numbers: the whole network</h2>
+            <p>Across all {{ n stats.with_line }} link lines the word list calls {{ network.FEUD }}
+              feuds, {{ network.ALLY }} alliances, {{ network.FAMILY }} family ties and
+              {{ network.ROMANCE }} romances; {{ network.NONE }} lines get no label. Nobody has read
+              those. Given how its feud calls fared on the random sample ({{ random.FEUD.both }} of
+              {{ random.FEUD.said }}), the Bugle is not printing that {{ network.FEUD }}.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="wire-section" id="wire" aria-labelledby="wire-title">
+        <div class="wire-head">
+          <p class="section-label">What we checked in the text</p>
+          <h2 id="wire-title" class="headline-2">The wire: every line we read</h2>
+          <p class="wire-sub">Keyword in context: the name as matched sits in the middle. <b>WL</b> is
+            the word list&rsquo;s label, <b>READ</b> ours. Tap a line for the full sentence and the
+            reasons. Lines come straight from <code>lines.json</code>; verdicts from
+            <code>hand_labels.tsv</code>.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the wire">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="wrong" aria-pressed="false">Word list wrong</button>
+          <button type="button" data-filter="falsefeud" aria-pressed="false">False feuds</button>
+          <button type="button" data-filter="title" aria-pressed="false">Titles only</button>
+          <button type="button" data-filter="reader2" aria-pressed="false">Readers disagree</button>
+        </div>
+        <p class="wire-status" id="wire-status" aria-live="polite"></p>
+        <ol class="wire" id="wire-list"></ol>
+      </section>
+
+      <div class="back">
+        <section class="corrections" aria-labelledby="checked">
+          <h2 id="checked" class="box-head">Corrections &amp; clarifications: how we checked</h2>
+          <ol>
+            <li><strong>Labels counted twice.</strong> A second implementation (plain regular
+              expressions, no scikit-learn) relabels all {{ n recount.lines }} lines:
+              {{ n derived.recount_agree }} agree, {{ recount.disagree }} differ.</li>
+            <li><strong>Counts from the raw file.</strong> Reading <code>week1_edges.tsv</code> with
+              Python&rsquo;s <code>csv</code> module (no networkx): {{ n links.edges }} links,
+              {{ links.into_spiderman }} into Spider-Man. The string &ldquo;Spider-Man&rdquo; occurs on
+              {{ links.into_spiderman_substring }} of those {{ links.into_spiderman }} pages (not on
+              Darkhawk&rsquo;s); we have a line for {{ census.n }}. The other one is Spider-Man (Marvel
+              Mangaverse), whose own name is &ldquo;Spider-Man&rdquo;; a page&rsquo;s own name never
+              counts as a mention of someone else.</li>
+            <li><strong>The reading, read twice.</strong> A second reader labelled all
+              {{ reader2.n }} lines blind to our verdicts and agreed exactly on {{ reader2.same }}.
+              Per class, Cohen&rsquo;s &kappa; runs from {{ f2 reader2.per_class.FEUD.kappa }} (FEUD)
+              to {{ f2 reader2.per_class.ROMANCE.kappa }} (ROMANCE). Most of the
+              {{ derived.reader2_disagree }} disagreements are lines where a side is only implied: we
+              said FEUD or ALLY, they said NONE. Under their reading the word list&rsquo;s Spider-Man
+              feud calls hold up {{ reader2.census_vs_wordlist.FEUD.both }} times in
+              {{ census.FEUD.said }}.</li>
+            <li><strong>The magazine count, by rule.</strong> A mechanical rule (issue numbers,
+              subtitles, &ldquo;Amazing&rdquo;, &ldquo;Spectacular&rdquo;, &ldquo;Web of&rdquo;) flags
+              {{ title_rule.rule }} lines as title-only; our reading noted {{ title_rule.reading }};
+              {{ title_rule.both }} overlap. The rule misses titles it has no marker for (Sony&rsquo;s Spider-Man
+              Universe, <i>Spider-Man Unlimited</i>, <i>Spider-Man Weekly</i>) and flags one line we read as a feud (Kristoff
+              Vernard, <q data-edge="Kristoff_Vernard->Spider-Man">the main antagonist in the Spider-Man/Fantastic Four miniseries</q>).</li>
+            <li><strong>A catch in the course data.</strong> The <code>name</code> column of
+              <code>week1_nodes.tsv</code> disagrees with the page for {{ derived.name_mismatch }} of
+              {{ stats.pages }} nodes: <code>Phoenix_Force</code> is labelled &ldquo;Phoenix (Guardians
+              of the Galaxy)&rdquo;, <code>Anne_Weying</code> &ldquo;She-Venom (Patricia
+              Robertson)&rdquo;. Searching for those names hunts the wrong character, so we take names
+              from the <code>node_id</code> (the page title) instead.</li>
+            <li><strong>The reading is pinned to the data.</strong> <code>validate.py</code> refuses to
+              run if any read line differs from what <code>link_lines.py</code> produces today, and
+              <code>build_page.py</code> checks every quote on this page against the data.</li>
+          </ol>
+          <p class="who-read"><strong>Who read.</strong> Our reading (<code>hand_labels.tsv</code>)
+            was drafted line by line with our coding agent under the five rules, with a reason for every
+            verdict; the second reader (<code>second_reading.tsv</code>) was a separate agent session
+            that never saw it. Both files are in the repo so any verdict can be overruled &mdash; change
+            one, rerun <code>validate.py</code> and <code>build_page.py</code>, and every number here
+            follows.</p>
+        </section>
+
+      </div>
+
+      <section class="morgue" id="morgue" aria-labelledby="morgue-title">
+        <p class="section-label">From the archive</p>
+        <h2 id="morgue-title" class="headline-2">The morgue: every link line in the network</h2>
+        <p class="morgue-sub">Pick a character to see the first sentence each linking page wrote about
+          them. <strong>Word-list labels only &mdash; nobody has read these.</strong> Judge for yourself.</p>
+        <label class="morgue-pick">Character
+          <select id="morgue-select"></select>
+        </label>
+        <p class="wire-status" id="morgue-status" aria-live="polite"></p>
+        <ol class="wire" id="morgue-list"></ol>
+      </section>
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <p><a href="../index.html">&larr; Back to the hub</a></p>
+    <p>The Daily Bugle is a newspaper in Marvel&rsquo;s fiction; this page is a student homage for
+      DTU 02805 and is not affiliated with Marvel. Text: Wikipedia (CC BY-SA), the course&rsquo;s
+      frozen snapshot of 26 August 2026. Pipeline: <code>scripts/week5/</code> &mdash;
+      <code>link_lines.py</code> &rarr; <code>reading_sheet.py</code> &rarr; <code>validate.py</code>
+      &rarr; <code>build_page.py</code>.</p>
+  </footer>
+</div>
+<script src="bugle.js"></script>
+</body>
+</html>
