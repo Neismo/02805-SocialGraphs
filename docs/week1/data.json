@@ -1,0 +1,1703 @@
+{
+ "snapshot": {
+  "n": 303,
+  "m": 1784,
+  "components": 19,
+  "giant": 277,
+  "isolates": 17,
+  "island": [
+   "Backhand (character)",
+   "Blackthorn (character)",
+   "Radian (Morituri)",
+   "Scaredycat",
+   "Scatterbrain (Morituri)",
+   "Shear (character)",
+   "Snapdragon (Morituri)",
+   "Toxyn",
+   "Vyking"
+  ]
+ },
+ "opened": {
+  "n": 790,
+  "m": 11048,
+  "behind": 487,
+  "components": 11,
+  "giant": 775,
+  "isolates": 7,
+  "subcats": [
+   "Marvel Comics female superheroes",
+   "Marvel Comics male superheroes",
+   "Marvel Comics American superheroes",
+   "Marvel Comics child superheroes",
+   "Marvel Comics extraterrestrial superheroes",
+   "Marvel Comics LGBTQ superheroes",
+   "Marvel Comics superheroes who debuted as supervillains"
+  ],
+  "all_subcats": [
+   "Marvel Comics female superheroes",
+   "Marvel Comics male superheroes",
+   "Marvel Comics superhero teams",
+   "Marvel Comics American superheroes",
+   "Captain Britain",
+   "Marvel Comics child superheroes",
+   "Marvel Comics extraterrestrial superheroes",
+   "Hawkeye (comics)",
+   "Marvel Comics LGBTQ superheroes",
+   "Marvel Comics superheroes who debuted as supervillains"
+  ],
+  "links_roster_to_behind": 2363,
+  "loners": [
+   "Charcoal (comics)",
+   "Doctor Gorpon",
+   "Illuminator (Marvel Comics)",
+   "Judex",
+   "Marshal Law",
+   "Sean and Chris",
+   "Solarman"
+  ],
+  "loner_plain_mentions": 0,
+  "latest_text": "2026-08-26T23:32:04Z"
+ },
+ "check_extractor": {
+  "snapshot": 1784,
+  "ours": 1784,
+  "both": 1784,
+  "only_snapshot": [],
+  "only_ours": []
+ },
+ "outsiders": [
+  {
+   "id": "Bird-Brain_(Marvel_Comics)",
+   "name": "Bird-Brain (Marvel Comics)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 4,
+   "new": [
+    "Cypher (Marvel Comics)",
+    "Magik",
+    "Warlock (New Mutants)",
+    "Wolfsbane (character)"
+   ],
+   "new_out": [
+    "Cypher (Marvel Comics)",
+    "Magik",
+    "Warlock (New Mutants)",
+    "Wolfsbane (character)"
+   ],
+   "new_in": [
+    "Cypher (Marvel Comics)"
+   ],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": null
+  },
+  {
+   "id": "Ogre_(Marvel_Comics)",
+   "name": "Ogre (Marvel Comics)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 4,
+   "new": [
+    "Banshee (character)",
+    "Hawkeye (Clint Barton)",
+    "Mimic (Marvel Comics)",
+    "Professor X"
+   ],
+   "new_out": [
+    "Banshee (character)",
+    "Hawkeye (Clint Barton)",
+    "Mimic (Marvel Comics)",
+    "Professor X"
+   ],
+   "new_in": [
+    "Banshee (character)",
+    "Mimic (Marvel Comics)"
+   ],
+   "joins_giant": true,
+   "debut": 1967,
+   "today": {
+    "what": "redirected",
+    "to": "List of Marvel Comics characters: O",
+    "on": "2026-11-12"
+   }
+  },
+  {
+   "id": "Baymax",
+   "name": "Baymax",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 3,
+   "new": [
+    "Fredzilla",
+    "Hiro Takachiho",
+    "Wasabi-No-Ginger"
+   ],
+   "new_out": [
+    "Fredzilla",
+    "Hiro Takachiho"
+   ],
+   "new_in": [
+    "Hiro Takachiho",
+    "Wasabi-No-Ginger"
+   ],
+   "joins_giant": true,
+   "debut": 1998,
+   "today": null
+  },
+  {
+   "id": "Father_Time_(Marvel_Comics)",
+   "name": "Father Time (Marvel Comics)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 3,
+   "new": [
+    "Blonde Phantom",
+    "Captain America",
+    "Hawkeye (Clint Barton)"
+   ],
+   "new_out": [
+    "Blonde Phantom",
+    "Captain America",
+    "Hawkeye (Clint Barton)"
+   ],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1941,
+   "today": null
+  },
+  {
+   "id": "Happy_Sam_Sawyer",
+   "name": "Happy Sam Sawyer",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 3,
+   "new": [
+    "Captain America",
+    "Dum Dum Dugan",
+    "Nick Fury"
+   ],
+   "new_out": [
+    "Captain America",
+    "Nick Fury"
+   ],
+   "new_in": [
+    "Dum Dum Dugan",
+    "Nick Fury"
+   ],
+   "joins_giant": true,
+   "debut": 1963,
+   "today": null
+  },
+  {
+   "id": "Hellfire_(J._T._Slade)",
+   "name": "Hellfire (J. T. Slade)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 3,
+   "new": [
+    "Eden Fesi",
+    "Nick Fury",
+    "Phantom Rider"
+   ],
+   "new_out": [
+    "Nick Fury",
+    "Phantom Rider"
+   ],
+   "new_in": [
+    "Eden Fesi",
+    "Nick Fury"
+   ],
+   "joins_giant": true,
+   "debut": 2008,
+   "today": null
+  },
+  {
+   "id": "Miracleman_(character)",
+   "name": "Miracleman (character)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 3,
+   "new": [
+    "Kid Miracleman",
+    "Miraclewoman",
+    "Young Miracleman"
+   ],
+   "new_out": [
+    "Kid Miracleman",
+    "Miraclewoman",
+    "Young Miracleman"
+   ],
+   "new_in": [
+    "Miraclewoman",
+    "Young Miracleman"
+   ],
+   "joins_giant": false,
+   "debut": null,
+   "today": null
+  },
+  {
+   "id": "Brain_Drain_(character)",
+   "name": "Brain Drain (character)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 2,
+   "new": [
+    "Captain America",
+    "Squirrel Girl"
+   ],
+   "new_out": [
+    "Captain America",
+    "Squirrel Girl"
+   ],
+   "new_in": [
+    "Squirrel Girl"
+   ],
+   "joins_giant": true,
+   "debut": 1975,
+   "today": null
+  },
+  {
+   "id": "Breeze_Barton",
+   "name": "Breeze Barton",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 2,
+   "new": [
+    "Dum Dum Dugan",
+    "Howard the Duck"
+   ],
+   "new_out": [
+    "Dum Dum Dugan",
+    "Howard the Duck"
+   ],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1940,
+   "today": null
+  },
+  {
+   "id": "Captain_Midlands",
+   "name": "Captain Midlands",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 2,
+   "new": [
+    "Captain America",
+    "Pete Wisdom"
+   ],
+   "new_out": [
+    "Captain America",
+    "Pete Wisdom"
+   ],
+   "new_in": [
+    "Pete Wisdom"
+   ],
+   "joins_giant": true,
+   "debut": 2007,
+   "today": null
+  },
+  {
+   "id": "Yo-Yo_Rodriguez",
+   "name": "Yo-Yo Rodriguez",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 2,
+   "new": [
+    "Al MacKenzie",
+    "Nick Fury"
+   ],
+   "new_out": [
+    "Al MacKenzie",
+    "Nick Fury"
+   ],
+   "new_in": [
+    "Nick Fury"
+   ],
+   "joins_giant": true,
+   "debut": 2008,
+   "today": null
+  },
+  {
+   "id": "Black_Fox_(Robert_Paine)",
+   "name": "Black Fox (Robert Paine)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 1,
+   "new": [
+    "Tigra"
+   ],
+   "new_out": [
+    "Tigra"
+   ],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 2000,
+   "today": null
+  },
+  {
+   "id": "Super_Rabbit",
+   "name": "Super Rabbit",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 1,
+   "new": [
+    "Captain America"
+   ],
+   "new_out": [
+    "Captain America"
+   ],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1943,
+   "today": null
+  },
+  {
+   "id": "Charcoal_(comics)",
+   "name": "Charcoal (comics)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 0,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": false,
+   "debut": 1998,
+   "today": null
+  },
+  {
+   "id": "Illuminator_(Marvel_Comics)",
+   "name": "Illuminator (Marvel Comics)",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 0,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": false,
+   "debut": 1993,
+   "today": null
+  },
+  {
+   "id": "Sean_and_Chris",
+   "name": "Sean and Chris",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 0,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": false,
+   "debut": 2010,
+   "today": null
+  },
+  {
+   "id": "Solarman",
+   "name": "Solarman",
+   "group": "isolate",
+   "k_before": 0,
+   "k_after": 0,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": false,
+   "debut": 1979,
+   "today": null
+  },
+  {
+   "id": "Radian_(Morituri)",
+   "name": "Radian (Morituri)",
+   "group": "island",
+   "k_before": 6,
+   "k_after": 6,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1986,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Scaredycat",
+   "name": "Scaredycat",
+   "group": "island",
+   "k_before": 3,
+   "k_after": 3,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Shear_(character)",
+   "name": "Shear (character)",
+   "group": "island",
+   "k_before": 2,
+   "k_after": 3,
+   "new": [
+    "Punisher"
+   ],
+   "new_out": [
+    "Punisher"
+   ],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Snapdragon_(Morituri)",
+   "name": "Snapdragon (Morituri)",
+   "group": "island",
+   "k_before": 3,
+   "k_after": 3,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1986,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Toxyn",
+   "name": "Toxyn",
+   "group": "island",
+   "k_before": 3,
+   "k_after": 3,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Vyking",
+   "name": "Vyking",
+   "group": "island",
+   "k_before": 3,
+   "k_after": 3,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1986,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Backhand_(character)",
+   "name": "Backhand (character)",
+   "group": "island",
+   "k_before": 2,
+   "k_after": 2,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Blackthorn_(character)",
+   "name": "Blackthorn (character)",
+   "group": "island",
+   "k_before": 2,
+   "k_after": 2,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1986,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  },
+  {
+   "id": "Scatterbrain_(Morituri)",
+   "name": "Scatterbrain (Morituri)",
+   "group": "island",
+   "k_before": 2,
+   "k_after": 2,
+   "new": [],
+   "new_out": [],
+   "new_in": [],
+   "joins_giant": true,
+   "debut": 1987,
+   "today": {
+    "what": "redirected",
+    "to": "Strikeforce: Morituri",
+    "on": "2026-09-19"
+   }
+  }
+ ],
+ "gained": [
+  {
+   "id": "Al_MacKenzie",
+   "name": "Al MacKenzie",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Banshee_(character)",
+   "name": "Banshee (character)",
+   "from_roster": 8,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Blonde_Phantom",
+   "name": "Blonde Phantom",
+   "from_roster": 3,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Captain_America",
+   "name": "Captain America",
+   "from_roster": 100,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Cypher_(Marvel_Comics)",
+   "name": "Cypher (Marvel Comics)",
+   "from_roster": 6,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Dum_Dum_Dugan",
+   "name": "Dum Dum Dugan",
+   "from_roster": 5,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Eden_Fesi",
+   "name": "Eden Fesi",
+   "from_roster": 4,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Fredzilla",
+   "name": "Fredzilla",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Hawkeye_(Clint_Barton)",
+   "name": "Hawkeye (Clint Barton)",
+   "from_roster": 37,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Hiro_Takachiho",
+   "name": "Hiro Takachiho",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Howard_the_Duck",
+   "name": "Howard the Duck",
+   "from_roster": 12,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Kid_Miracleman",
+   "name": "Kid Miracleman",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": false
+  },
+  {
+   "id": "Magik",
+   "name": "Magik",
+   "from_roster": 14,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Mimic_(Marvel_Comics)",
+   "name": "Mimic (Marvel Comics)",
+   "from_roster": 4,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Miraclewoman",
+   "name": "Miraclewoman",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": false
+  },
+  {
+   "id": "Nick_Fury",
+   "name": "Nick Fury",
+   "from_roster": 42,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Pete_Wisdom",
+   "name": "Pete Wisdom",
+   "from_roster": 5,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Phantom_Rider",
+   "name": "Phantom Rider",
+   "from_roster": 10,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Professor_X",
+   "name": "Professor X",
+   "from_roster": 27,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Punisher",
+   "name": "Punisher",
+   "from_roster": 30,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Squirrel_Girl",
+   "name": "Squirrel Girl",
+   "from_roster": 7,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Tigra",
+   "name": "Tigra",
+   "from_roster": 18,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Warlock_(New_Mutants)",
+   "name": "Warlock (New Mutants)",
+   "from_roster": 4,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Wasabi-No-Ginger",
+   "name": "Wasabi-No-Ginger",
+   "from_roster": 0,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Wolfsbane_(character)",
+   "name": "Wolfsbane (character)",
+   "from_roster": 5,
+   "in_roster": false,
+   "in_giant": true
+  },
+  {
+   "id": "Young_Miracleman",
+   "name": "Young Miracleman",
+   "from_roster": 1,
+   "in_roster": false,
+   "in_giant": false
+  }
+ ],
+ "links": [
+  {
+   "a": "Baymax",
+   "b": "Fredzilla",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Baymax",
+   "b": "Hiro_Takachiho",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Baymax",
+   "b": "Wasabi-No-Ginger",
+   "out": false,
+   "in": true
+  },
+  {
+   "a": "Bird-Brain_(Marvel_Comics)",
+   "b": "Cypher_(Marvel_Comics)",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Bird-Brain_(Marvel_Comics)",
+   "b": "Magik",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Bird-Brain_(Marvel_Comics)",
+   "b": "Warlock_(New_Mutants)",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Bird-Brain_(Marvel_Comics)",
+   "b": "Wolfsbane_(character)",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Black_Fox_(Robert_Paine)",
+   "b": "Tigra",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Brain_Drain_(character)",
+   "b": "Captain_America",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Brain_Drain_(character)",
+   "b": "Squirrel_Girl",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Breeze_Barton",
+   "b": "Dum_Dum_Dugan",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Breeze_Barton",
+   "b": "Howard_the_Duck",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Captain_Midlands",
+   "b": "Captain_America",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Captain_Midlands",
+   "b": "Pete_Wisdom",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Father_Time_(Marvel_Comics)",
+   "b": "Blonde_Phantom",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Father_Time_(Marvel_Comics)",
+   "b": "Captain_America",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Father_Time_(Marvel_Comics)",
+   "b": "Hawkeye_(Clint_Barton)",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Happy_Sam_Sawyer",
+   "b": "Captain_America",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Happy_Sam_Sawyer",
+   "b": "Dum_Dum_Dugan",
+   "out": false,
+   "in": true
+  },
+  {
+   "a": "Happy_Sam_Sawyer",
+   "b": "Nick_Fury",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Hellfire_(J._T._Slade)",
+   "b": "Eden_Fesi",
+   "out": false,
+   "in": true
+  },
+  {
+   "a": "Hellfire_(J._T._Slade)",
+   "b": "Nick_Fury",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Hellfire_(J._T._Slade)",
+   "b": "Phantom_Rider",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Miracleman_(character)",
+   "b": "Kid_Miracleman",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Miracleman_(character)",
+   "b": "Miraclewoman",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Miracleman_(character)",
+   "b": "Young_Miracleman",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Ogre_(Marvel_Comics)",
+   "b": "Banshee_(character)",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Ogre_(Marvel_Comics)",
+   "b": "Hawkeye_(Clint_Barton)",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Ogre_(Marvel_Comics)",
+   "b": "Mimic_(Marvel_Comics)",
+   "out": true,
+   "in": true
+  },
+  {
+   "a": "Ogre_(Marvel_Comics)",
+   "b": "Professor_X",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Shear_(character)",
+   "b": "Punisher",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Super_Rabbit",
+   "b": "Captain_America",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Yo-Yo_Rodriguez",
+   "b": "Al_MacKenzie",
+   "out": true,
+   "in": false
+  },
+  {
+   "a": "Yo-Yo_Rodriguez",
+   "b": "Nick_Fury",
+   "out": true,
+   "in": true
+  }
+ ],
+ "subcat_size": {
+  "Marvel Comics female superheroes": 268,
+  "Marvel Comics male superheroes": 376,
+  "Marvel Comics American superheroes": 90,
+  "Marvel Comics child superheroes": 18,
+  "Marvel Comics extraterrestrial superheroes": 74,
+  "Marvel Comics LGBTQ superheroes": 65,
+  "Marvel Comics superheroes who debuted as supervillains": 9
+ },
+ "share_kept": 0.43,
+ "counts": {
+  "teams_dropped": 14,
+  "renamed_or_merged": 21,
+  "island_merged": 9,
+  "evidence_links": 67,
+  "isolate_pairs": 33,
+  "isolate_neighbours": 25,
+  "captain_america_isolates": 5,
+  "isolates_still_alone": 4,
+  "miracleman_family": 4,
+  "nick_fury_isolates": 3
+ },
+ "reconnected": 13,
+ "joined_giant": 12,
+ "behind_top": [
+  {
+   "name": "Captain America",
+   "from_roster": 100,
+   "k_in": 215,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Iron Man",
+   "from_roster": 88,
+   "k_in": 184,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Namor",
+   "from_roster": 46,
+   "k_in": 96,
+   "subcats": "Marvel Comics male superheroes"
+  },
+  {
+   "name": "Thor (Marvel Comics)",
+   "from_roster": 43,
+   "k_in": 116,
+   "subcats": "Marvel Comics male superheroes"
+  },
+  {
+   "name": "Nick Fury",
+   "from_roster": 42,
+   "k_in": 92,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Mister Fantastic",
+   "from_roster": 40,
+   "k_in": 89,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Daredevil (Marvel Comics character)",
+   "from_roster": 39,
+   "k_in": 72,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Thing (Marvel Comics)",
+   "from_roster": 38,
+   "k_in": 75,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes"
+  },
+  {
+   "name": "Hawkeye (Clint Barton)",
+   "from_roster": 37,
+   "k_in": 77,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics male superheroes;Marvel Comics superheroes who debuted as supervillains"
+  },
+  {
+   "name": "Punisher",
+   "from_roster": 30,
+   "k_in": 55,
+   "subcats": "Marvel Comics superheroes who debuted as supervillains"
+  },
+  {
+   "name": "Carol Danvers",
+   "from_roster": 29,
+   "k_in": 75,
+   "subcats": "Marvel Comics American superheroes;Marvel Comics female superheroes"
+  },
+  {
+   "name": "Magneto (Marvel Comics)",
+   "from_roster": 29,
+   "k_in": 107,
+   "subcats": "Marvel Comics male superheroes"
+  }
+ ],
+ "leaderboard": [
+  {
+   "name": "Spider-Man",
+   "k_in": 226,
+   "in_roster": true
+  },
+  {
+   "name": "Captain America",
+   "k_in": 215,
+   "in_roster": false
+  },
+  {
+   "name": "Iron Man",
+   "k_in": 184,
+   "in_roster": false
+  },
+  {
+   "name": "Wolverine (character)",
+   "k_in": 161,
+   "in_roster": true
+  },
+  {
+   "name": "Hulk",
+   "k_in": 160,
+   "in_roster": true
+  },
+  {
+   "name": "Doctor Strange",
+   "k_in": 126,
+   "in_roster": true
+  },
+  {
+   "name": "Thor (Marvel Comics)",
+   "k_in": 116,
+   "in_roster": false
+  },
+  {
+   "name": "Professor X",
+   "k_in": 113,
+   "in_roster": false
+  },
+  {
+   "name": "Magneto (Marvel Comics)",
+   "k_in": 107,
+   "in_roster": false
+  },
+  {
+   "name": "Cyclops (Marvel Comics)",
+   "k_in": 96,
+   "in_roster": true
+  },
+  {
+   "name": "Namor",
+   "k_in": 96,
+   "in_roster": false
+  },
+  {
+   "name": "Scarlet Witch",
+   "k_in": 95,
+   "in_roster": true
+  }
+ ],
+ "spiderman": {
+  "k_in_snapshot": 106,
+  "k_in_opened": 226,
+  "rank_opened": 1
+ },
+ "since": [
+  {
+   "node_id": "Backhand_(character)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Betsy_Braddock",
+   "what": "redirected",
+   "to": "Psylocke",
+   "on": "2026-11-29"
+  },
+  {
+   "node_id": "Blackthorn_(character)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Blue_Eagle_(character)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: B",
+   "on": "2026-11-15"
+  },
+  {
+   "node_id": "Box_(comics)",
+   "what": "redirected",
+   "to": "Alpha Flight",
+   "on": "2026-11-12"
+  },
+  {
+   "node_id": "Dargo_Ktor",
+   "what": "redirected",
+   "to": "Alternative versions of Thor (Marvel Comics)",
+   "on": "2026-09-15"
+  },
+  {
+   "node_id": "Emrys_Killebrew",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: K",
+   "on": "2026-11-06"
+  },
+  {
+   "node_id": "Gargoyle_(comics)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: G",
+   "on": "2026-10-24"
+  },
+  {
+   "node_id": "Gorgon_(Inhuman)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: G",
+   "on": "2026-11-30"
+  },
+  {
+   "node_id": "Ogre_(Marvel_Comics)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: O",
+   "on": "2026-11-12"
+  },
+  {
+   "node_id": "Powerhouse_(Marvel_Comics)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: P",
+   "on": "2026-11-01"
+  },
+  {
+   "node_id": "Radian_(Morituri)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Scaredycat",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Scatterbrain_(Morituri)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Shear_(character)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Silencer_(comics)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Snapdragon_(Morituri)",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Toxyn",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "Vindicator_(comics)",
+   "what": "renamed",
+   "to": "Heather Hudson",
+   "on": "2026-09-29"
+  },
+  {
+   "node_id": "Vyking",
+   "what": "redirected",
+   "to": "Strikeforce: Morituri",
+   "on": "2026-09-19"
+  },
+  {
+   "node_id": "White_Tiger_(Heroes_for_Hire)",
+   "what": "redirected",
+   "to": "List of Marvel Comics characters: W",
+   "on": "2026-11-20"
+  }
+ ],
+ "evidence": [
+  {
+   "source": "Backhand_(character)",
+   "target": "Vyking",
+   "snippet": "n [[New York City]]. Mattingly introduced himself to the team member he would portray, unofficial team leader \u00ab[[Vyking]]\u00bb. Vyking immediately joked on how Mattingly should have landed a part that would last longer, hinting at his o",
+   "via": ""
+  },
+  {
+   "source": "Banshee_(character)",
+   "target": "Ogre_(Marvel_Comics)",
+   "snippet": "s him to join [[Factor Three]]. Cassidy declines upon learning Factor Three's goals. Factor Three, along with \u00ab[[Ogre (Marvel Comics)|Ogre]]\u00bb, captures him and places a headband containing explosives around his head to force him to obey their commands",
+   "via": ""
+  },
+  {
+   "source": "Baymax",
+   "target": "Fredzilla",
+   "snippet": "drones who maintain the team's costumes, and Mini-Max (voiced by [[John Michael Higgins]]), who watches over \u00ab[[Fredzilla|Fred]]\u00bb.<ref>{{cite news |last=Petski |first=Denise |date=November 3, 2016 |title='Big Hero 6': Maya Rudolph & More R",
+   "via": ""
+  },
+  {
+   "source": "Baymax",
+   "target": "Hiro_Takachiho",
+   "snippet": "Synthetic entity | homeworld = | alliances = [[Big Hero 6 (comics)|Big Hero 6]] | partners = \u00ab[[Hiro Takachiho]]\u00bb | supports = | aliases = | powers = Morph body into [[dragon]] or [[mecha]] | cat",
+   "via": ""
+  },
+  {
+   "source": "Bird-Brain_(Marvel_Comics)",
+   "target": "Cypher_(Marvel_Comics)",
+   "snippet": "s among the Ani-Mates created by the [[Ani-Mator]], a mad geneticist. Bird-Brain befriends New Mutants member \u00ab[[Cypher (Marvel Comics)|Cypher]]\u00bb, who is able to comprehend his language and is ultimately killed in a mission to free the Ani-Mates from the",
+   "via": ""
+  },
+  {
+   "source": "Bird-Brain_(Marvel_Comics)",
+   "target": "Magik",
+   "snippet": "eturns with the New Mutants to free them. The Ani-Mator, attempting to shoot Wolfsbane, instead kills Cypher. \u00ab[[Magik]]\u00bb exiles the Ani-Mator to [[Otherplace|Limbo]] in retaliation, where he is eaten by demons.<ref name=\"Scariest",
+   "via": ""
+  },
+  {
+   "source": "Bird-Brain_(Marvel_Comics)",
+   "target": "Warlock_(New_Mutants)",
+   "snippet": "to resurrect himself. Bird-Brain does not recognize the New Mutants and attacks them before being stopped by \u00ab[[Warlock (New Mutants)|Warlock]]\u00bb. The New Mutants destroy the virus, restoring Bird-Brain to normal.<ref>{{cite comic |date=April 2012 |title=",
+   "via": ""
+  },
+  {
+   "source": "Bird-Brain_(Marvel_Comics)",
+   "target": "Wolfsbane_(character)",
+   "snippet": "}</ref> Bird-Brain develops close relationships with Cypher (who is fascinated by Bird-Brain's language) and \u00ab[[Wolfsbane (character)|Wolfsbane]]\u00bb, who he views as a kindred spirit.<ref name=\"A Bird in the Hand\">{{cite comic |date=December 1987 |title=[[Th",
+   "via": ""
+  },
+  {
+   "source": "Black_Fox_(Robert_Paine)",
+   "target": "Tigra",
+   "snippet": "world]] domain of the Deadlands as a [[zombie]]. He and the other zombies tried to catch an exiled version of \u00ab[[Tigra]]\u00bb only to come into conflict with some [[Ultron]] Sentinels.<ref>''Age of Ultron vs. Marvel Zombies'' #1. Marve",
+   "via": ""
+  },
+  {
+   "source": "Blackthorn_(character)",
+   "target": "Radian_(Morituri)",
+   "snippet": "ray them in an upcoming video series. Blackthorn meets Guy Harding, a famous actor who portrays her teammate, \u00ab[[Radian (Morituri)|Radian]]\u00bb, in the series, and begins flirting with him.<ref>''Strikeforce: Morituri'' #4</ref> Blackthorn then begins a",
+   "via": ""
+  },
+  {
+   "source": "Brain_Drain_(character)",
+   "target": "Captain_America",
+   "snippet": "r II]] superhero team the Invaders. Brain Drain recounts in [[Flashback (narrative)|flashback]] his origin to \u00ab[[Captain America]]\u00bb, explaining how a falling meteorite all but killed him. The \"meteorite\" was in fact a spaceship, with the fou",
+   "via": ""
+  },
+  {
+   "source": "Brain_Drain_(character)",
+   "target": "Squirrel_Girl",
+   "snippet": "erican comic book]]s published by [[Marvel Comics]]. Introduced as a supervillain, he later became an ally of \u00ab[[Squirrel Girl]]\u00bb. ==Publication history== {{expand section|date=April 2017}} Brain Drain first appeared in ''[[Invaders (comi",
+   "via": ""
+  },
+  {
+   "source": "Breeze_Barton",
+   "target": "Dum_Dum_Dugan",
+   "snippet": "ard the Duck]] and [[S.H.I.E.L.D.]] (Strategic Hazard Intervention Espionage Logistics Directorate) operative \u00ab[[Dum Dum Dugan]]\u00bb recruit Barton and a few other alternate reality superheroes to battle \"Nazi zombies\" looking to subjugate pa",
+   "via": ""
+  },
+  {
+   "source": "Breeze_Barton",
+   "target": "Howard_the_Duck",
+   "snippet": "=A.R.M.O.R.=== Generations later, [[A.R.M.O.R.]] (Altered-Reality Monitoring and Operational Response) leader \u00ab[[Howard the Duck]]\u00bb and [[S.H.I.E.L.D.]] (Strategic Hazard Intervention Espionage Logistics Directorate) operative [[Dum Dum Duga",
+   "via": ""
+  },
+  {
+   "source": "Captain_Midlands",
+   "target": "Captain_America",
+   "snippet": "7). ==Characterization== Captain Midlands is a [[patriotic]] British Army veteran and a British analogue of \u00ab[[Captain America]]\u00bb. An eighty-year-old [[Brummie dialect|Brummie]]<ref name=\"meet\">[https://web.archive.org/web/20080927021654/h",
+   "via": ""
+  },
+  {
+   "source": "Captain_Midlands",
+   "target": "Pete_Wisdom",
+   "snippet": "idlands as depicted in ''Wisdom'' #6 (July 2007). Art by Manuel Garcia. |publisher=[[Marvel Comics]] |debut=''\u00ab[[Pete Wisdom|Wisdom]]\u00bb'' #1<br>(January 2007) |creators=[[Paul Cornell]] (writer)<br>[[Trevor Hairsine]] (artist) |alter_ego = Sid R",
+   "via": ""
+  },
+  {
+   "source": "Cypher_(Marvel_Comics)",
+   "target": "Bird-Brain_(Marvel_Comics)",
+   "snippet": "tile state.<ref name=\"NM#49\"/><ref name=\"NM#50\"/> After the New Mutants rescue a humanoid bird creature named \u00ab[[Bird-Brain (Marvel Comics)|Bird-Brain]]\u00bb, Cypher is initially jealous of Wolfsbane's affection for him, but after he manages to understand and transla",
+   "via": ""
+  },
+  {
+   "source": "Dum_Dum_Dugan",
+   "target": "Happy_Sam_Sawyer",
+   "snippet": "g [[World War II]], while working as a [[Strongman (circus)|circus strongman]], Dugan helps [[Nick Fury]] and \u00ab[[Happy Sam Sawyer|Sam \"Happy\" Sawyer]]\u00bb escape the Nazis during a mission. Dugan joins the [[British Army]], and when Sawyer is charged with creating",
+   "via": ""
+  },
+  {
+   "source": "Eden_Fesi",
+   "target": "Hellfire_(J._T._Slade)",
+   "snippet": "t Warriors'' #8 (November 2009)</ref><ref>''Secret Warriors #''20 (November 2010)</ref> The team disbands, as \u00ab[[Hellfire (J.T. Slade)|Hellfire]]\u00bb had betrayed them and Eden slips into a coma.<ref>''Secret Warriors #''23 (February 2011)</ref> Eden eventual",
+   "via": "Hellfire (J.T. Slade)"
+  },
+  {
+   "source": "Father_Time_(Marvel_Comics)",
+   "target": "Blonde_Phantom",
+   "snippet": "Sues.{{citation needed|date=May 2020}} A different, non-superhero Father Time appeared as a character in the \u00ab[[Blonde Phantom]]\u00bb story \"Doomed for Death\" in ''Blonde Phantom Comics'' #22 (March 1949). [[Hawkeye (Clint Barton)|Hawkeye]] (",
+   "via": ""
+  },
+  {
+   "source": "Father_Time_(Marvel_Comics)",
+   "target": "Captain_America",
+   "snippet": "lowing the United States entry into World War II. He was assigned to the Crazy S.U.E.S., under the command of \u00ab[[Captain America]]\u00bb. His involvement with the squad is unrecorded, however, he is one of the few members to survive, as he was on",
+   "via": ""
+  },
+  {
+   "source": "Father_Time_(Marvel_Comics)",
+   "target": "Hawkeye_(Clint_Barton)",
+   "snippet": "character in the [[Blonde Phantom]] story \"Doomed for Death\" in ''Blonde Phantom Comics'' #22 (March 1949). \u00ab[[Hawkeye (Clint Barton)|Hawkeye]]\u00bb (Clint Barton), the superhero archer of the team the [[Avengers (comics)|Avengers]], disguised himself as an",
+   "via": ""
+  },
+  {
+   "source": "Happy_Sam_Sawyer",
+   "target": "Captain_America",
+   "snippet": "]] creates a [[Life Model Decoy]] (LMD) based on Sawyer who attacks the original Howling Commandos as well as \u00ab[[Captain America]]\u00bb. Sawyer sacrifices himself to stop the LMD after it self-destructs while trying to gain missile navigation ov",
+   "via": ""
+  },
+  {
+   "source": "Happy_Sam_Sawyer",
+   "target": "Nick_Fury",
+   "snippet": "y. He trained for parachuting in Britain in 1940 with Finley's Flying Circus, alongside daredevil parachutist \u00ab[[Nick Fury]]\u00bb and pilot Red Hargroves. They gave him the nickname \"Happy Sam\" because of his serious and consistently stony",
+   "via": ""
+  },
+  {
+   "source": "Hellfire_(J._T._Slade)",
+   "target": "Nick_Fury",
+   "snippet": "biography == The grandson of [[Carter Slade]], James Taylor James (also known as J. T. Slade) is recruited by \u00ab[[Nick Fury]]\u00bb to battle the \"[[Secret Invasion]]\" of the shape-shifting alien [[Skrull]]s.<ref>''[[Secret Invasion]]'' #3 (",
+   "via": ""
+  },
+  {
+   "source": "Hellfire_(J._T._Slade)",
+   "target": "Phantom_Rider",
+   "snippet": "created by [[Brian Michael Bendis]] and [[Alex Maleev]]. == Fictional character biography == The grandson of \u00ab[[Carter Slade]]\u00bb, James Taylor James (also known as J. T. Slade) is recruited by [[Nick Fury]] to battle the \"[[Secret Invasio",
+   "via": "Carter Slade"
+  },
+  {
+   "source": "Hiro_Takachiho",
+   "target": "Baymax",
+   "snippet": "y for invention and innovation was discovered. He created his first and greatest invention to date, the robot \u00ab[[Baymax]]\u00bb, as a project for the institute's science fair.<ref name=\"Hero #1\">''Big Hero 6'' #1 (2008)</ref> At age 13,",
+   "via": ""
+  },
+  {
+   "source": "Mimic_(Marvel_Comics)",
+   "target": "Ogre_(Marvel_Comics)",
+   "snippet": "#27 (December 1966)</ref> As a member of the X-Men, he aids them against [[Banshee (character)|Banshee]] and \u00ab[[Ogre (Marvel Comics)|Ogre]]\u00bb of [[Factor Three]],<ref>''Uncanny X-Men'' #28 (January 1967)</ref> but soon begins to antagonize the other X",
+   "via": ""
+  },
+  {
+   "source": "Miracleman_(character)",
+   "target": "Kid_Miracleman",
+   "snippet": "ces = [[Miracleman Family]] | partners = {{ubl|Young Miracleman<ref group=Note name=N1/>|\u00ab[[Kid Miracleman]]\u00bb<ref group=Note name=N1/>|[[Miraclewoman]]|Qys|[[Warpsmith]]s|Huey Moon}} | aliases = Micky<br>Mar",
+   "via": ""
+  },
+  {
+   "source": "Miracleman_(character)",
+   "target": "Miraclewoman",
+   "snippet": "ners = {{ubl|Young Miracleman<ref group=Note name=N1/>|[[Kid Miracleman]]<ref group=Note name=N1/>|\u00ab[[Miraclewoman]]\u00bb|Qys|[[Warpsmith]]s|Huey Moon}} | aliases = Micky<br>Marvelman | powers = * Superhum",
+   "via": ""
+  },
+  {
+   "source": "Miracleman_(character)",
+   "target": "Young_Miracleman",
+   "snippet": "bility of the superhero.<ref name=KMA/> While Marvelman and (less frequently, despite debuting concurrently) \u00ab[[Young Miracleman|Young Marvelman]]\u00bb are occasionally called the first British superheroes this is not the case as the short-lived [[DC Thomson]]",
+   "via": ""
+  },
+  {
+   "source": "Miraclewoman",
+   "target": "Miracleman_(character)",
+   "snippet": "6]] and debuting in ''[[Miracleman]]'' #10, dated December of that year. ==Creation== While [[Mick Anglo]]'s \u00ab[[Miracleman (character)|Marvelman]]\u00bb and [[Young Miracleman|Young Marvelman]] characters were based on [[Shazam (DC Comics)|Captain Marvel]] and [",
+   "via": ""
+  },
+  {
+   "source": "Nick_Fury",
+   "target": "Happy_Sam_Sawyer",
+   "snippet": "g]] and parachuting act. In the early 1940s, their death-defying stunts catch the attention of [[Lieutenant]] \u00ab[[Happy Sam Sawyer|Samuel \"Happy Sam\" Sawyer]]\u00bb, who was then training with the [[British Commandos]], who enlists them for a special mission in the [[Nether",
+   "via": ""
+  },
+  {
+   "source": "Nick_Fury",
+   "target": "Hellfire_(J._T._Slade)",
+   "snippet": "omics)|Ares]] and himself the young god of fear; [[Yo-Yo Rodriguez|Yo-Yo]], a misunderstood mutant speedster; \u00ab[[Hellfire (J. T. Slade)|Hellfire]]\u00bb, a relative of [[Phantom Rider]] with supernatural powers; Druid, a magician and son of [[Doctor Druid]]; and",
+   "via": ""
+  },
+  {
+   "source": "Nick_Fury",
+   "target": "Yo-Yo_Rodriguez",
+   "snippet": "vel Comics)|Phobos]], the 10-year-old son of [[Ares (Marvel Comics)|Ares]] and himself the young god of fear; \u00ab[[Yo-Yo Rodriguez|Yo-Yo]]\u00bb, a misunderstood mutant speedster; [[Hellfire (J. T. Slade)|Hellfire]], a relative of [[Phantom Rider]] with",
+   "via": ""
+  },
+  {
+   "source": "Ogre_(Marvel_Comics)",
+   "target": "Banshee_(character)",
+   "snippet": "nt powers, but uses technological gadgets to give him super-abilities. Ogre uses an explosive helmet to force \u00ab[[Banshee (character)|Banshee]]\u00bb into battling the original [[X-Men]]. When Banshee is defeated, Ogre attempts to kill him and capture [[Profe",
+   "via": ""
+  },
+  {
+   "source": "Ogre_(Marvel_Comics)",
+   "target": "Hawkeye_(Clint_Barton)",
+   "snippet": "taking Charteris as their base, the Thunderbolts encounter Ogre and convince him that they mean no harm, with \u00ab[[Hawkeye (Clint Barton)|Hawkeye]]\u00bb offering him membership.<ref>''Thunderbolts'' #29 (August 1999)</ref><ref name=\"autogenerated1\">''Thunderbolt",
+   "via": ""
+  },
+  {
+   "source": "Ogre_(Marvel_Comics)",
+   "target": "Mimic_(Marvel_Comics)",
+   "snippet": "Banshee is defeated, Ogre attempts to kill him and capture [[Professor X|Charles Xavier]], but is thwarted by \u00ab[[Mimic (Marvel Comics)|Mimic]]\u00bb.<ref name=\"The X-Men, #28, 1967\"/> When Factor Three disbands, Ogre remains behind in Mount Charteris (outsi",
+   "via": ""
+  },
+  {
+   "source": "Ogre_(Marvel_Comics)",
+   "target": "Professor_X",
+   "snippet": "nshee]] into battling the original [[X-Men]]. When Banshee is defeated, Ogre attempts to kill him and capture \u00ab[[Professor X|Charles Xavier]]\u00bb, but is thwarted by [[Mimic (Marvel Comics)|Mimic]].<ref name=\"The X-Men, #28, 1967\"/> When Factor Three dis",
+   "via": ""
+  },
+  {
+   "source": "Pete_Wisdom",
+   "target": "Captain_Midlands",
+   "snippet": "had gotten killed still being alive.<ref>''Captain Britain and MI:13'' #7. Marvel Comics.</ref> His teammate \u00ab[[Captain Midlands]]\u00bb betrays them to Plokta in order to live in a fantasy where his wife had not died; disgusted and angry, Wisdom",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Blackthorn_(character)",
+   "snippet": "eat pressure, instead of waiting for months. The only member who did not undertake the \"Garden\" treatment was \u00ab[[Blackthorn (character)|Blackthorn]]\u00bb whose powers had already surfaced naturally. Armanetti exhibited extreme self-confidence upon entering the G",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Scaredycat",
+   "snippet": "is desire to evade the certain death that awaited him, which to him equalled suicide. That same day, teammate \u00ab[[Scaredycat]]\u00bb presented him with a communication she had intercepted, which proved that the team's employers, the Paedia Co",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Shear_(character)",
+   "snippet": "d confronted his teammates. They all lashed at him for his perceived betrayal and one of them, the aggressive \u00ab[[Shear (character)|Shear]]\u00bb, mortally wounded him. As he lay dying, Radian confessed to Blackthorn, by then his closest confidant, that t",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Snapdragon_(Morituri)",
+   "snippet": "lized that his powers were even more effective when combined with the plasma blasts released by his teammate, \u00ab[[Snapdragon (Morituri)|Snapdragon]]\u00bb.<ref>{{Cite comic |writer=[[Peter B. Gillis|Gillis, Peter B.]] |penciller=[[Brent Anderson (comics)|Anderson,",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Toxyn",
+   "snippet": "d to taking orders in battle, began looking for another leader figure and tried to pressure his new teammate, \u00ab[[Toxyn]]\u00bb, into this position, much against her chagrin.<ref>{{Cite comic |writer=[[Peter B. Gillis|Gillis, Peter B.]]",
+   "via": ""
+  },
+  {
+   "source": "Radian_(Morituri)",
+   "target": "Vyking",
+   "snippet": "=}}</ref> Radian was the first team member to show visible concern over their lives being thrown away. After \u00ab[[Vyking]]\u00bb's death in a spaceship en route to the Horde fleet, Radian was the only one to oppose the idea of continuing",
+   "via": ""
+  },
+  {
+   "source": "Scaredycat",
+   "target": "Radian_(Morituri)",
+   "snippet": "ed him to focus his researches on other things. Scaredycat immediately revealed this message to her teammate, \u00ab[[Radian (Morituri)|Radian]]\u00bb.<ref>''Strikeforce: Morituri'' #9</ref> Increasingly distrustful of her superiors and feeling that the Moritu",
+   "via": ""
+  },
+  {
+   "source": "Scaredycat",
+   "target": "Scatterbrain_(Morituri)",
+   "snippet": "the humorous codename \"Scaredycat\" by her teammate, Will Deguchi. In retaliation, she gave him the codename \"\u00ab[[Scatterbrain (Morituri)|Scatterbrain]]\u00bb\", owing for his ability to project unfocused psychological conditions on many people at once. Scaredycat, to",
+   "via": ""
+  },
+  {
+   "source": "Scaredycat",
+   "target": "Toxyn",
+   "snippet": "roject unfocused psychological conditions on many people at once. Scaredycat, together with Scatterbrain and \u00ab[[Toxyn]]\u00bb, soon debuted publicly as the second generation of Morituri and met with their veteran teammates, before part",
+   "via": ""
+  },
+  {
+   "source": "Scatterbrain_(Morituri)",
+   "target": "Scaredycat",
+   "snippet": "the last of the so-called second generation of Morituri to go through the process, preceded by [[Toxyn]] and \u00ab[[Scaredycat]]\u00bb.<ref>''[[Strikeforce: Morituri]]'' #6 (May 1987)</ref> Having now developed the ability to project emotions,",
+   "via": ""
+  },
+  {
+   "source": "Scatterbrain_(Morituri)",
+   "target": "Toxyn",
+   "snippet": "it. Deguchi is the last of the so-called second generation of Morituri to go through the process, preceded by \u00ab[[Toxyn]]\u00bb and [[Scaredycat]].<ref>''[[Strikeforce: Morituri]]'' #6 (May 1987)</ref> Having now developed the ability to",
+   "via": ""
+  },
+  {
+   "source": "Shear_(character)",
+   "target": "Backhand_(character)",
+   "snippet": "Strikeforce #22\" /> ===Death=== During a battle in which the team is protecting a TV station from the Horde, \u00ab[[Backhand (character)|Backhand]]\u00bb explodes due to the Morituri effect.<ref name=\"Strikeforce #22\" /> As a result, Shear is injured in the head.",
+   "via": ""
+  },
+  {
+   "source": "Shear_(character)",
+   "target": "Punisher",
+   "snippet": "battle. To demonstrate that he has no mercy for his enemies, he starts wearing a costume based on that of the \u00ab[[Punisher]]\u00bb, drawing parallels between Punisher's lack of mercy towards enemies and his own.<ref name=\"Strikeforce #22\">'",
+   "via": ""
+  },
+  {
+   "source": "Shear_(character)",
+   "target": "Radian_(Morituri)",
+   "snippet": "nt, feeling that the Morituri are being exploited and used as expendable pawns. When one of the team members, \u00ab[[Radian (Morituri)|Radian]]\u00bb, is perceived as having gone traitorous, Shear kills him in retaliation.<ref>''Strikeforce: Morituri'' #15</r",
+   "via": ""
+  },
+  {
+   "source": "Snapdragon_(Morituri)",
+   "target": "Blackthorn_(character)",
+   "snippet": "comics character |image=Snapdragon Morituri.jpg |converted=y |caption='''Snapdragon''' (center), next to '''\u00ab[[Blackthorn (character)|Blackthorn]]\u00bb''' (right) <br> Art by [[Brent Anderson (comics)|Brent Anderson]] |character_name='''Snapdragon''' |real_name",
+   "via": ""
+  },
+  {
+   "source": "Snapdragon_(Morituri)",
+   "target": "Radian_(Morituri)",
+   "snippet": "f the team, in [[Kramatorsk]], [[Soviet Union]], Snapdragon proved exceptionally effective when her teammate, \u00ab[[Radian (Morituri)|Radian]]\u00bb used his E-M radiation emissions to help propel her plasma bursts.<ref>''Strikeforce: Morituri'' #3</ref> ==",
+   "via": ""
+  },
+  {
+   "source": "Snapdragon_(Morituri)",
+   "target": "Vyking",
+   "snippet": "threatened by any of the myriad traps of the Garden. Instead, her powers surfaced when her panicked teammate, \u00ab[[Vyking]]\u00bb, snapped out and accused their Commander, Beth Nion, of trying to kill them, seeing how she had not aborted t",
+   "via": ""
+  },
+  {
+   "source": "Squirrel_Girl",
+   "target": "Brain_Drain_(character)",
+   "snippet": "able Squirrel Girl'' #1\u20138. Marvel Comics.</ref> During their second college year, Doreen and Nancy encounter \u00ab[[Brain Drain (character)|Brain Drain]]\u00bb and quickly defeat him due to his outdated technology and crucial design flaws. Upon realizing that he did no",
+   "via": ""
+  },
+  {
+   "source": "Super_Rabbit",
+   "target": "Captain_America",
+   "snippet": "pen\", edited by [[Vincent Fago]] and largely separate from the [[superhero]] group producing comics featuring \u00ab[[Captain America]]\u00bb and other such characters<ref>{{cite web|last=Vassallo |first= Michael J. | url=http://www.comicartville.com/",
+   "via": ""
+  },
+  {
+   "source": "Toxyn",
+   "target": "Scaredycat",
+   "snippet": "ize poisons and their antidotes.<ref>''Strikeforce: Morituri'' #6 (May 1987)</ref> Ruth as Toxyn, along with \u00ab[[Scaredycat]]\u00bb and [[Scatterbrain (Morituri)|Scatterbrain]], joins the second-generation Morituri team. Having watched her a",
+   "via": ""
+  },
+  {
+   "source": "Toxyn",
+   "target": "Scatterbrain_(Morituri)",
+   "snippet": "ir antidotes.<ref>''Strikeforce: Morituri'' #6 (May 1987)</ref> Ruth as Toxyn, along with [[Scaredycat]] and \u00ab[[Scatterbrain (Morituri)|Scatterbrain]]\u00bb, joins the second-generation Morituri team. Having watched her achievements through the media, Nikos congratu",
+   "via": ""
+  },
+  {
+   "source": "Vyking",
+   "target": "Backhand_(character)",
+   "snippet": "Terrifed, Vyking managed to suppress it. In the party, Vyking met the actor that depicted him in the series, \u00ab[[Backhand (character)|Greg Mattingly]]\u00bb. Vyking again proved his leading skills, when the team battled some Hordians who crushed the party. Shortly a",
+   "via": ""
+  },
+  {
+   "source": "Vyking",
+   "target": "Snapdragon_(Morituri)",
+   "snippet": "hanks to his ability to give orders and form strategic plans. He also started growing closer to his teammate, \u00ab[[Snapdragon (Morituri)|Snapdragon]]\u00bb. He also began recording his book in a recorder. In the team's first official mission, in [[Kramatorsk]], [[S",
+   "via": ""
+  },
+  {
+   "source": "Wasabi-No-Ginger",
+   "target": "Baymax",
+   "snippet": "gain with his teammates, this time helping [[Spider-Man]] take out [[Doctor Octopus]]' satellites. Wasabi and \u00ab[[Baymax]]\u00bb jump head on into battle, taking on Everwraith.<ref>''[[The Amazing Spider-Man]]'' #685 (July 2012)</ref><ref",
+   "via": ""
+  },
+  {
+   "source": "Yo-Yo_Rodriguez",
+   "target": "Al_MacKenzie",
+   "snippet": "he [[National Police of Colombia]]'s corrupt members after they kill her cousin Francisco. She grows close to \u00ab[[Al MacKenzie|Mack]]\u00bb, who nicknames her \"Yo-Yo\" due to her powers,<ref>{{cite episode|title=[[Bouncing Back]]|series=Marvel's Agen",
+   "via": ""
+  },
+  {
+   "source": "Yo-Yo_Rodriguez",
+   "target": "Nick_Fury",
+   "snippet": "rant\" /> Following the [[Secret Invasion]] event, taking on the name Slingshot, she was one of the members of \u00ab[[Nick Fury]]\u00bb's black-ops team called the [[Secret Warriors (2009 series)|Secret Warriors]], which was written by Bendis an",
+   "via": ""
+  },
+  {
+   "source": "Young_Miracleman",
+   "target": "Miracleman_(character)",
+   "snippet": "action from [[DC Comics]]. Anglo thus converted the character into Young Marvelman as a junior counterpart to \u00ab[[Miracleman (character)|Marvelman]]\u00bb, the similarly reinvented [[Shazam (DC Comics)|Captain Marvel]].<ref name=KMA>{{cite book |last=Khoury |first",
+   "via": ""
+  }
+ ],
+ "meta": {
+  "parent": "Category:Marvel Comics superheroes",
+  "snapshot_end": "2026-08-26T23:59:59Z",
+  "all_subcats": [
+   "Category:Marvel Comics female superheroes",
+   "Category:Marvel Comics male superheroes",
+   "Category:Marvel Comics superhero teams",
+   "Category:Marvel Comics American superheroes",
+   "Category:Captain Britain",
+   "Category:Marvel Comics child superheroes",
+   "Category:Marvel Comics extraterrestrial superheroes",
+   "Category:Hawkeye (comics)",
+   "Category:Marvel Comics LGBTQ superheroes",
+   "Category:Marvel Comics superheroes who debuted as supervillains"
+  ],
+  "opened_subcats": [
+   "Category:Marvel Comics female superheroes",
+   "Category:Marvel Comics male superheroes",
+   "Category:Marvel Comics American superheroes",
+   "Category:Marvel Comics child superheroes",
+   "Category:Marvel Comics extraterrestrial superheroes",
+   "Category:Marvel Comics LGBTQ superheroes",
+   "Category:Marvel Comics superheroes who debuted as supervillains"
+  ],
+  "direct_pages_today": 348,
+  "joined_parent_since_snapshot": 40,
+  "subfolder_entries": 744,
+  "subfolder_redirect_entries": 63,
+  "subfolder_articles": 681,
+  "subfolder_articles_not_in_roster": 501,
+  "behind_the_fence": 487,
+  "not_yet_an_article_in_august": 0,
+  "team_pages_dropped": [
+   "Avengers (comics)",
+   "Daughters of the Dragon",
+   "Defenders (comics)",
+   "Fantastic Four",
+   "Guardians of the Galaxy (1969 team)",
+   "Guardians of the Galaxy (2008 team)",
+   "Guardians of the Galaxy (New Guard)",
+   "Illuminati (comics)",
+   "Power Pack",
+   "Starjammers",
+   "X-Babies",
+   "X-Force",
+   "X-Men",
+   "Young Allies (Marvel Comics)"
+  ],
+  "same_article_as_roster_page": {
+   "Heather Hudson": "Vindicator_(comics)"
+  }
+ }
+}

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 go-nuts: the fence around the network</title>
+<meta name="description" content="17 Marvel heroes have no links in the course network. Did the category boundary cut off their friends? We opened the folder one level down and looked again.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- our own pixel-ish glyphs; nothing borrowed -->
+  <symbol id="i-folder" viewBox="0 0 32 32">
+    <path d="M2 8h11l3 3h14v17H2z" fill="#e9c94a" stroke="#0a0a0a"/>
+    <path d="M2 13h28v15H2z" fill="#f7dc6f" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-folder-open" viewBox="0 0 32 32">
+    <path d="M2 8h11l3 3h12v4H2z" fill="#e9c94a" stroke="#0a0a0a"/>
+    <path d="M2 28l5-13h24l-5 13z" fill="#f7dc6f" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 32 32">
+    <path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M20 3v6h6" fill="#d9d9d9" stroke="#0a0a0a"/>
+    <path d="M10 14h12M10 18h12M10 22h8" stroke="#828282"/>
+  </symbol>
+  <symbol id="i-file-lone" viewBox="0 0 32 32">
+    <path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M20 3v6h6" fill="#d9d9d9" stroke="#0a0a0a"/>
+    <circle cx="16" cy="19" r="4" fill="#c8501e" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-net" viewBox="0 0 32 32">
+    <path d="M8 9L22 7M8 9l7 15M22 7l-7 17M22 7l6 13M15 24l13-4" stroke="#0a0a0a" stroke-width="1.6"/>
+    <circle cx="8" cy="9" r="4" fill="#1f5fbf" stroke="#0a0a0a"/>
+    <circle cx="22" cy="7" r="4" fill="#e9c94a" stroke="#0a0a0a"/>
+    <circle cx="15" cy="24" r="4" fill="#c8501e" stroke="#0a0a0a"/>
+    <circle cx="28" cy="20" r="3" fill="#0a8a4a" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-chart" viewBox="0 0 32 32">
+    <path d="M3 4h26v24H3z" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M7 24V16h4v8zM14 24V9h4v15zM21 24v-5h4v5z" fill="#1f5fbf" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-dos" viewBox="0 0 32 32">
+    <path d="M3 5h26v22H3z" fill="#000" stroke="#828282"/>
+    <path d="M7 12l4 3-4 3M13 19h7" stroke="#d7d7d7" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="i-notepad" viewBox="0 0 32 32">
+    <path d="M6 5h20v24H6z" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M6 5h20v5H6z" fill="#7fb0e8" stroke="#0a0a0a"/>
+    <path d="M9 15h14M9 19h14M9 23h10" stroke="#828282"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="13" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M9 16l5 5 9-10" stroke="#0a7a2a" stroke-width="3.2" fill="none"/>
+  </symbol>
+  <symbol id="i-warn" viewBox="0 0 32 32">
+    <path d="M16 3l14 25H2z" fill="#f2c230" stroke="#0a0a0a" stroke-width="1.4"/>
+    <path d="M16 11v9" stroke="#0a0a0a" stroke-width="3"/>
+    <circle cx="16" cy="24" r="1.8" fill="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="13" fill="#fff" stroke="#0a0a0a"/>
+    <circle cx="16" cy="9.5" r="2" fill="#0a1f8f"/>
+    <path d="M16 14v11" stroke="#0a1f8f" stroke-width="3.4"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 32 32">
+    <path d="M4 15L16 5l12 10" stroke="#0a0a0a" stroke-width="2" fill="none"/>
+    <path d="M7 14v14h18V14" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M14 28v-8h5v8" fill="#1f5fbf" stroke="#0a0a0a"/>
+  </symbol>
+  <symbol id="i-power" viewBox="0 0 32 32">
+    <path d="M3 6h26v18H3z" fill="#bfe1ff" stroke="#0a0a0a"/>
+    <path d="M12 28h8M16 24v4" stroke="#0a0a0a" stroke-width="2"/>
+    <path d="M12 12a6 6 0 1 0 8 0M16 9v6" stroke="#0a1f8f" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 32 32">
+    <path d="M4 5h24v22H4z" fill="#fff" stroke="#0a0a0a"/>
+    <path d="M12 11l-5 5 5 5M20 11l5 5-5 5" stroke="#0a1f8f" stroke-width="2" fill="none"/>
+  </symbol>
+</svg>
+
+<main class="desktop">
+
+  <nav class="icons" aria-label="Desktop">
+    <a class="icon" href="https://sunelehmann.com/socialgraphs2026-web/weeks/week1.html"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Course week 1</span></a>
+    <a class="icon" href="https://en.wikipedia.org/wiki/Category:Marvel_Comics_superheroes"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>The folder on Wikipedia</span></a>
+    <a class="icon" href="#figure"><svg aria-hidden="true"><use href="#i-net"/></svg><span>Network Neighborhood</span></a>
+    <a class="icon" href="#surprised"><svg aria-hidden="true"><use href="#i-notepad"/></svg><span>surprised.txt</span></a>
+    <a class="icon" href="https://github.com/Neismo/02805-SocialGraphs/tree/master/scripts/week1"><svg aria-hidden="true"><use href="#i-code"/></svg><span>Scripts</span></a>
+  </nav>
+
+  <!-- 1. the question ------------------------------------------------------------ -->
+  <section class="win raised drag" id="question" data-task="Properties" aria-labelledby="t-question">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-folder"/></svg>
+      <h2 id="t-question">Marvel Comics superheroes Properties</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="body">
+      <div class="tabs" aria-hidden="true"><span class="raised on">General</span><span class="raised">Links</span><span class="raised">Sharing</span></div>
+      <div class="raised" style="padding:16px">
+        <div class="props">
+          <svg aria-hidden="true"><use href="#i-folder"/></svg>
+          <div class="name sunken">Category:Marvel Comics superheroes</div>
+        </div>
+        <dl class="facts">
+          <dt>Type:</dt><dd>Wikipedia category, read one level deep (no subfolders)</dd>
+          <dt>Contains:</dt><dd><span data-k="snapshot.n">303</span> pages, <span data-k="snapshot.m">1,784</span> links</dd>
+          <dt>Components:</dt><dd><span data-k="snapshot.components">19</span>: one of <span data-k="snapshot.giant">277</span>, an island of 9, and <span data-k="snapshot.isolates">17</span> pages with no links at all</dd>
+          <dt>Snapshot:</dt><dd>26 August 2026, the course's Week 1 network</dd>
+        </dl>
+        <hr class="etched">
+        <p class="kicker">Week 1 · exercise 1.8 · go nuts with your LLM</p>
+        <p class="big">17 heroes in the course network have no links at all. Are they really alone, or did the folder's edge cut off their friends?</p>
+        <p>The network is every page filed <em>directly</em> in one Wikipedia category. Wikipedia also files heroes one folder down: Captain America sits in <q>male superheroes</q> and <q>American superheroes</q>, not in the parent. So when Super Rabbit's page mentions Captain America, the course network can't see it. We opened the folder one level down and looked again.</p>
+        <p class="answer"><b>Mostly the fence.</b> <span data-k="reconnected">13</span> of the 17 have a neighbour just over it, and <span data-k="joined_giant">12</span> of them land in the big component. <span data-k="counts.isolates_still_alone">4</span> are alone for real: no hero page in the opened folder links to them, or even names them.</p>
+        <div class="buttons">
+          <button class="btn default" type="button" data-next="what">OK</button>
+          <a class="btn" href="#figure">Show me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. what we did ------------------------------------------------------------- -->
+  <section class="win raised drag offset-2" id="what" data-task="MS-DOS Prompt" aria-labelledby="t-what">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-dos"/></svg>
+      <h2 id="t-what">MS-DOS Prompt: what we did</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="body">
+<pre class="dos sunken"><span class="cmd">C:\MARVEL&gt; dir "Category:Marvel Comics superheroes" /subfolders</span>
+ 10 subfolders. We open the 7 that hold characters:
+   female superheroes ............. <span data-k="subcat_size.Marvel Comics female superheroes">268</span>
+   male superheroes ............... <span data-k="subcat_size.Marvel Comics male superheroes">376</span>
+   American superheroes ........... <span data-k="subcat_size.Marvel Comics American superheroes">90</span>
+   extraterrestrial superheroes ... <span data-k="subcat_size.Marvel Comics extraterrestrial superheroes">74</span>
+   LGBTQ superheroes .............. <span data-k="subcat_size.Marvel Comics LGBTQ superheroes">65</span>
+   child superheroes .............. <span data-k="subcat_size.Marvel Comics child superheroes">18</span>
+   debuted as supervillains ....... <span data-k="subcat_size.Marvel Comics superheroes who debuted as supervillains">9</span>
+ <span class="note">(pages of our network filed there; a page can sit in several)</span>
+ Left shut: superhero teams, Captain Britain, Hawkeye (comics)
+ <span class="note">(a team folder and two topic folders, not characters)</span>
+
+<span class="cmd">C:\MARVEL&gt; del redirects</span>
+ <span data-k="meta.subfolder_redirect_entries">63</span> entries only point into list pages
+<span class="cmd">C:\MARVEL&gt; del teams</span>
+ <span data-k="counts.teams_dropped">14</span> team pages filed among the heroes (Avengers, X-Men, Fantastic Four ...)
+<span class="cmd">C:\MARVEL&gt; read /asof:2026-08-26</span>
+ every page as it stood on the snapshot date
+<span class="cmd">C:\MARVEL&gt; links</span>
+ [[wiki-links]] between pages, same rule as the course
+ <span class="ok"><span data-k="opened.n">790</span> pages</span> = 303 roster + <span data-k="opened.behind">487</span> behind the fence
+ <span class="ok"><span data-k="opened.m">11,048</span> links</span>
+<span class="cmd">C:\MARVEL&gt; components /weak</span>
+ a link either way joins two pages
+ <span class="hl"><span data-k="opened.components">11</span> components: one of <span data-k="opened.giant">775</span>, then 4, 2, 2 and <span data-k="opened.isolates">7</span> loners</span></pre>
+      <div class="paper sunken" style="margin-top:10px">
+        <p><b>Why August text?</b> The course froze its network on 26 August 2026, and Wikipedia has moved since: <span data-k="counts.renamed_or_merged">21</span> of the roster pages have been renamed or merged into other pages. So we read every page's last revision on or before that day. That lets us check our link reader against the course file link by link (see <a href="#checked">How we checked</a>).</p>
+        <p><b>The roster stays as the course froze it.</b> We only add pages around it. The old 303 still have the same 1,784 links between them.</p>
+      </div>
+      <div class="statusbar"><div class="sunken">scripts/week1/fetch_fence.py → analyze_fence.py</div><div class="sunken">uv run</div></div>
+    </div>
+  </section>
+
+  <!-- 3. the figure -------------------------------------------------------------- -->
+  <section class="win raised drag offset-1" id="figure" data-task="Network Neighborhood" aria-labelledby="t-figure">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-net"/></svg>
+      <h2 id="t-figure">Network Neighborhood: the 17 isolates</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+    <div class="body">
+      <div class="toggle" role="group" aria-label="Which network">
+        <button class="btn" type="button" data-fence="shut" aria-pressed="false">Fence shut (course network)</button>
+        <button class="btn" type="button" data-fence="open" aria-pressed="true">Fence opened</button>
+      </div>
+      <div class="chartwrap sunken">
+        <p class="chart-title">Who the 17 isolates link with once the fence is opened</p>
+        <p class="chart-sub">Left: the isolates. Right: the <span data-k="counts.isolate_neighbours">25</span> pages they gain a link with, all from behind the fence. <span class="wide-only">The number after a name is how many of the 303 roster pages link there. </span>Hover or tap a line to read the sentence the link comes from; click or tap a name to keep its links lit.</p>
+        <div class="legend">
+          <span><i style="background:var(--in)"></i>link to a page in the big component</span>
+          <span><i style="background:var(--out)"></i>link inside the Miracleman family, a <span data-k="counts.miracleman_family">4</span>-page island of its own</span>
+          <span><i style="background:#fff;border:2px solid #6b6b6b"></i>no link to any hero page</span>
+        </div>
+        <div id="chart" role="img" aria-label="Lines from 13 of the 17 isolates to 25 pages behind the fence. Five isolates link with Captain America and three with Nick Fury. Four isolates have no lines."></div>
+      </div>
+      <p class="figure-note">The same links as a table, with every quote: <a href="#explorer">Explorer</a>.</p>
+      <div class="statusbar"><div class="sunken" id="fig-status">13 of 17 reconnect · 12 join the big component · 4 alone</div><div class="sunken"><span data-k="counts.isolate_pairs">33</span> links</div></div>
+    </div>
+  </section>
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <!-- 4. explorer ---------------------------------------------------------------- -->
+  <section class="win raised drag" id="explorer" data-task="Exploring" aria-labelledby="t-explorer">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-folder-open"/></svg>
+      <h2 id="t-explorer">Exploring: C:\Marvel</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Help</span></div>
+    <div class="body">
+      <div class="explorer">
+        <div class="tree sunken" role="tree" aria-label="Folders" id="tree"></div>
+        <div>
+          <div class="list sunken" id="list"></div>
+          <div class="paper sunken explain" id="detail" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="statusbar"><div class="sunken" id="list-status"></div><div class="sunken">August 2026 text</div></div>
+    </div>
+  </section>
+
+  <!-- 5. what surprised us -------------------------------------------------------- -->
+  <section class="win raised drag offset-2" id="surprised" data-task="surprised.txt" aria-labelledby="t-surprised">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-notepad"/></svg>
+      <h2 id="t-surprised">surprised.txt - Notepad</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+    <div class="body">
+<div class="notepad sunken">WHAT SURPRISED US
+=================
+
+1. The missing friends are the biggest names. <span data-k="counts.captain_america_isolates">5</span> isolates reconnect through Captain America, <span data-k="counts.nick_fury_isolates">3</span> through Nick Fury. Neither is in the course network. Captain America is linked from <span data-k="behind_top.0.from_roster">100</span> of the 303 roster pages, Iron Man from <span data-k="behind_top.1.from_roster">88</span>, Namor <span data-k="behind_top.2.from_roster">46</span>, Thor <span data-k="behind_top.3.from_roster">43</span>.
+
+2. The fence cuts more links than it keeps. Roster pages link <span data-k="opened.links_roster_to_behind">2,363</span> times to pages behind the fence and <span data-k="check_extractor.snapshot">1,784</span> times to each other. The course network keeps <span data-k="share_kept">43%</span> of their links into the opened folder.
+
+3. Spider-Man still wins. In-degree <span data-k="spiderman.k_in_snapshot">106</span> in the course network, <span data-k="spiderman.k_in_opened">226</span> once opened: still number one, with Captain America (<span data-k="leaderboard.1.k_in">215</span>) just behind.
+
+4. The real loners sit at the edge of Marvel's catalogue. Illuminator: a 1993 Christian hero made with publisher Thomas Nelson. Solarman: a Pendulum Press hero who got two Marvel issues in 1989. Sean and Chris: twins from NEW-GEN (2010), a series with its own world and cast. Charcoal is the odd one: a Thunderbolts member whose page links only to a team and two villains.
+
+5. The island hangs on one thread. The 9 Morituri pages reach the big component only through Shear → Punisher. And the island is gone now: on 19 Sep 2026 all <span data-k="counts.island_merged">9</span> pages were merged into "Strikeforce: Morituri".</div>
+    </div>
+  </section>
+
+  <!-- 6. how we checked ------------------------------------------------------------ -->
+  <section class="win raised drag offset-1" id="checked" data-task="How we checked" aria-labelledby="t-checked">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-check"/></svg>
+      <h2 id="t-checked">How we checked</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="body">
+      <div class="dialog-row">
+        <svg aria-hidden="true"><use href="#i-check"/></svg>
+        <div>
+          <p>Every headline number, found a second way. All checks run inside <code>analyze_fence.py</code> and stop the script if they fail.</p>
+          <ul class="checks">
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>Our link reader vs the course file.</b> We re-read the roster→roster links from the August text: <span data-k="check_extractor.both">1,784</span> of 1,784 match, 0 extra. <b>Catch:</b> the first run matched 1,780. All four misses were links to Vindicator, whose page was moved to <q>Heather Hudson</q> on 29 Sep 2026; its old title now leads to a disambiguation page. Following the move log instead of today's redirect fixed it.</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>The 17 isolates, two ways.</b> networkx's isolates are exactly the node ids that never appear in the edge file.</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>Components, two ways.</b> networkx's weak components match a hand-written union-find on the raw link list: 19 in the course network (277, 9, 17 × 1), 11 once opened (775, 4, 2, 2, 7 × 1).</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>Every new link read by eye.</b> All <span data-k="counts.evidence_links">67</span> links that touch an isolate or the island come with the sentence they sit in. We read them all: each is a real mention, e.g. Super Rabbit's page says Timely's humour comics were <q>largely separate from the superhero group producing comics featuring Captain America</q>. Hover the figure or open Explorer to read them.</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>The loners, a second way.</b> We searched all 790 August texts for the 7 loners' names as plain text: <span data-k="opened.loner_plain_mentions">0</span> hits. Nobody names them without linking, either.</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>Snapshot date.</b> The newest revision we read is from <span data-k="opened.latest_text">2026-08-26T23:32:04Z</span>, before the course's cut-off.</div></li>
+            <li><span class="mark pass" aria-hidden="true">✓</span><div><b>The numbers on this page.</b> Each number is marked in the HTML; the script compares it with what it computed.</div></li>
+            <li><span class="mark warn" aria-hidden="true">!</span><div><b>Catch: teams among the heroes.</b> <q>American superheroes</q> also files the Avengers, X-Men and Fantastic Four. We drop pages whose <em>first</em> infobox is a team's. Our first rule looked at any infobox and wrongly dropped Quentin Quire, a person whose page has a team box further down.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="buttons"><button class="btn default" type="button" data-next="limits">OK</button></div>
+    </div>
+  </section>
+
+  <!-- 7. limitation -------------------------------------------------------------- -->
+  <section class="win raised drag offset-3 narrow" id="limits" data-task="Limitation" aria-labelledby="t-limits">
+    <div class="titlebar">
+      <svg class="appicon" aria-hidden="true"><use href="#i-warn"/></svg>
+      <h2 id="t-limits">Limitation</h2>
+      <button class="btn ctl" type="button" data-min aria-expanded="true" aria-label="Minimise">_</button>
+    </div>
+    <div class="body">
+      <div class="dialog-row">
+        <svg aria-hidden="true"><use href="#i-warn"/></svg>
+        <div>
+          <p><b>The folders are today's; the text is August's.</b> Wikipedia keeps old page text but not old category lists, so who stands behind the fence is read from today's subfolders. <span data-k="meta.joined_parent_since_snapshot">40</span> pages have even joined the parent folder since August.</p>
+          <p>We also opened one level only, and teams and villains stay outside. So <q>alone</q> means alone among hero pages: Charcoal links to the Thunderbolts and to Arnim Zola and Graviton, and none of them is in the folders we opened.</p>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="btn default" href="#question">OK</a>
+        <a class="btn" href="https://en.wikipedia.org/wiki/Category:Marvel_Comics_superheroes">Open the folder on Wikipedia</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="startmenu raised" id="startmenu" role="menu" aria-label="Start menu">
+  <div class="band" aria-hidden="true">Week 1</div>
+  <ul>
+    <li><a role="menuitem" href="#question"><svg aria-hidden="true"><use href="#i-folder"/></svg>The question</a></li>
+    <li><a role="menuitem" href="#what"><svg aria-hidden="true"><use href="#i-dos"/></svg>What we did</a></li>
+    <li><a role="menuitem" href="#figure"><svg aria-hidden="true"><use href="#i-net"/></svg>Network Neighborhood</a></li>
+    <li><a role="menuitem" href="#explorer"><svg aria-hidden="true"><use href="#i-folder-open"/></svg>Explorer (table)</a></li>
+    <li><a role="menuitem" href="#surprised"><svg aria-hidden="true"><use href="#i-notepad"/></svg>What surprised us</a></li>
+    <li><a role="menuitem" href="#checked"><svg aria-hidden="true"><use href="#i-check"/></svg>How we checked</a></li>
+    <li><a role="menuitem" href="#limits"><svg aria-hidden="true"><use href="#i-warn"/></svg>Limitation</a></li>
+    <li class="sep" role="separator"></li>
+    <li><a role="menuitem" href="https://sunelehmann.com/socialgraphs2026-web/weeks/week1.html"><svg aria-hidden="true"><use href="#i-home"/></svg>Course Week 1 page</a></li>
+    <li><a role="menuitem" href="https://github.com/Neismo/02805-SocialGraphs/tree/master/scripts/week1"><svg aria-hidden="true"><use href="#i-code"/></svg>Scripts on GitHub</a></li>
+  </ul>
+</div>
+
+<footer class="taskbar">
+  <button class="btn start" type="button" aria-expanded="false" aria-controls="startmenu" aria-pressed="false">
+    <svg aria-hidden="true"><use href="#i-net"/></svg>Start
+  </button>
+  <div class="tasks" aria-label="Open windows"></div>
+  <div class="tray sunken"><time>12:00</time></div>
+</footer>
+
+<script src="desktop.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>
