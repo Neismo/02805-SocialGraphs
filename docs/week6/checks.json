@@ -1,0 +1,80 @@
+{
+ "ppmi_cell": {
+  "word": "gamma",
+  "context": "radiation",
+  "count": 13,
+  "total": 751022,
+  "ppmi": 6.577617391515124,
+  "build": 6.577617391515124,
+  "ok": true
+ },
+ "tfidf": {
+  "page": "Isaiah_Bradley",
+  "word": "serum",
+  "count": 5,
+  "df": 25,
+  "length": 1998,
+  "value": 0.006243385837440361,
+  "build": 0.006243385837440361,
+  "ok": true
+ },
+ "position": {
+  "page": "Emma_Frost",
+  "value": 0.20766141262752458,
+  "build": 0.20766141262752463,
+  "same_fingerprint": true,
+  "ok": true
+ },
+ "mutant_auc": {
+  "pages": 22,
+  "value": 0.9551116143642834,
+  "build": 0.9551924943384018,
+  "ok": true
+ },
+ "xy_rho": {
+  "value": 0.033401523698232675,
+  "build": 0.0334270574146993,
+  "ok": true
+ },
+ "quotes": {
+  "n": 26,
+  "missing": [],
+  "ok": true
+ },
+ "label_by_eye": {
+  "pages": 22,
+  "confirmed": 21,
+  "not_a_mutant": {
+   "G._W._Bridge": "a human S.H.I.E.L.D. liaison on 'mutant affairs'"
+  }
+ },
+ "doubtful": {
+  "stars": {
+   "uses": 36,
+   "other_sense": 19,
+   "share": 0.5277777777777778
+  },
+  "birth": {
+   "uses": 57,
+   "other_sense": 20,
+   "share": 0.3508771929824561
+  },
+  "evolution": {
+   "uses": 28,
+   "other_sense": 11,
+   "share": 0.39285714285714285
+  }
+ },
+ "wolverine": {
+  "mutant": 12,
+  "weapon_x": 17,
+  "adamantium": 19,
+  "x": 0.096
+ },
+ "all_ok": true,
+ "page_numbers": {
+  "spans": 78,
+  "mismatches": [],
+  "ok": true
+ }
+}

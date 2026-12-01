@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Here be Mutants · Week 6 · 02805 Social Graphs</title>
+<meta name="description" content="A map of the Marvel universe drawn from 303 Wikipedia pages with our own PPMI word vectors, and checked against the pages at both ends of every axis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<a class="skip" href="#chart-leg">Skip to the chart</a>
+
+<div class="topbar">
+  <a href="../index.html">&larr; Back to the hub</a>
+  <span>Week VI &middot; Go nuts with your LLM</span>
+</div>
+
+<header class="cartouche">
+  <svg class="corner tl" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V3h40M9 37V9h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 3c10 2 14 6 16 16M3 3c2 10 6 14 16 16" fill="none" stroke="currentColor"/><circle cx="19" cy="19" r="2.4" fill="currentColor"/></svg>
+  <svg class="corner tr" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V3h40M9 37V9h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 3c10 2 14 6 16 16M3 3c2 10 6 14 16 16" fill="none" stroke="currentColor"/><circle cx="19" cy="19" r="2.4" fill="currentColor"/></svg>
+  <svg class="corner bl" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V3h40M9 37V9h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 3c10 2 14 6 16 16M3 3c2 10 6 14 16 16" fill="none" stroke="currentColor"/><circle cx="19" cy="19" r="2.4" fill="currentColor"/></svg>
+  <svg class="corner br" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V3h40M9 37V9h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 3c10 2 14 6 16 16M3 3c2 10 6 14 16 16" fill="none" stroke="currentColor"/><circle cx="19" cy="19" r="2.4" fill="currentColor"/></svg>
+  <p class="kicker">A new chart of the Marvel universe &middot; Exercise 6.11</p>
+  <h1>Here be <em>Mutants</em></h1>
+  <p class="sub">Drawn from <span data-n="meta.pages">303</span> Wikipedia pages with word vectors of our own making &mdash; and then checked on foot, page by page, for the parts that are only mirage.</p>
+  <div class="rule-orn" aria-hidden="true">&#10022;</div>
+  <p class="byline">Surveyed by Noah Ruy (s244207) &amp; Oliver (s194591) &middot; DTU 02805 &middot; Week 6, from counts to meaning</p>
+</header>
+
+<main>
+
+<!-- ============ I. the question ============ -->
+<section class="leg" id="question">
+  <h2><span class="legno">Leg I</span>What we asked</h2>
+  <p>The course's universe map places every character along directions built from words: the average vector of <i>magic, spell, sorcerer</i> minus the average vector of <i>science, technology, experiment</i>. The trouble with that recipe is that it never fails. Any two word lists, even random ones, will spread <span data-n="meta.pages">303</span> dots into something that looks like a map.</p>
+  <p>So we drew our own map, with word vectors learned from nothing but these pages, and asked one question of it: <b>which of its directions are real coastline, and which are mirage?</b> A direction counts as real only if it survives three things: re-drawing it from half of its own words, a second instrument, and reading the pages at both of its ends.</p>
+
+  <div class="slip">
+    <h3>The short answer</h3>
+    <ul>
+      <li><b>Two bearings hold.</b> <i>Born &harr; made</i> (mutants against the serum-and-radiation crowd) and <i>street &harr; space</i>. When we redraw each from half its words, the halves agree at &rho;&nbsp;=&nbsp;<span data-n="axes.born_made.split_half" data-d="2">0.52</span> and <span data-n="axes.space_street.split_half" data-d="2">0.63</span>; directions made of random words stay below <span data-n="null.split_half.2" data-d="2">0.30</span> in 95% of draws. The pages at both ends say what the bearing says.</li>
+      <li><b>The first axis any fan would draw, <i>hero &harr; villain</i>, is a mirage.</b> Its halves agree at only <span data-n="axes.hero_villain.split_half" data-d="2">0.12</span>, well inside the random band, and its &ldquo;hero&rdquo; end is three pages that all open with Wikipedia's stock sentence: <i>&ldquo;&hellip; is a superhero appearing in American comic books published by Marvel Comics.&rdquo;</i></li>
+      <li><b>What surprised us:</b> on the mutant question our small home-made vectors beat GloVe, trained on 6&nbsp;billion words. Asked to put the <span data-n="mutant.label_pages">22</span> pages that call their character a mutant on the &ldquo;born&rdquo; side, ours score AUC <span data-n="mutant.ppmi" data-d="2">0.96</span>, GloVe&rsquo;s <span data-n="mutant.glove" data-d="2">0.68</span>.</li>
+    </ul>
+  </div>
+  <aside class="note">The rule of the expedition: whatever the map claims, go and read the page underneath it.</aside>
+</section>
+
+<!-- ============ II. the legend ============ -->
+<section class="leg" id="method">
+  <h2><span class="legno">Leg II</span>How the chart was drawn</h2>
+  <p>Every step is one of this week's tools, used the way the course defines it. The code is <a href="https://github.com/Neismo/02805-SocialGraphs/blob/master/scripts/week6/build_atlas.py"><code>scripts/week6/build_atlas.py</code></a>, with every parameter explained in a comment.</p>
+  <ol class="legend-steps">
+    <li><div><b>Strike out the names.</b> We use the course's rule: a word that is capitalised in most of its uses is a name. That flags <span data-n="meta.name_types">9,026</span> word types as names, and we also drop English stop words. The <span data-n="meta.vocab">6,180</span> words with at least <span data-n="meta.min_count">5</span> uses that remain are the only ones the map can see.</div></li>
+    <li><div><b>Learn our own word vectors.</b> We count which words occur within &plusmn;<span data-n="meta.window">5</span> positions of each other across all <span data-n="meta.tokens">702,401</span> tokens, then turn the counts into PPMI. A word's vector is then the list of contexts it keeps more often than chance would predict. <span class="formula">PPMI(w,c) = max(log<sub>2</sub> P(w,c) / P(w)P(c), 0)</span></div></li>
+    <li><div><b>Fingerprint each character.</b> We take the <span data-n="meta.k">50</span> words with the highest TF-IDF on the character's page (<span class="formula">tf = count/|d|, idf = ln N/df</span>). The character's vector is the average of those 50 word vectors, weighted by TF-IDF.</div></li>
+    <li><div><b>Lay a bearing.</b> We take the average vector of 7&ndash;10 words for one pole and subtract the average for the other. A character's position is the <b>cosine</b> between its vector and that direction, shown as a z-score, where 0 is the average Marvel page.</div></li>
+  </ol>
+  <p>We wrote down eight candidate bearings before looking at any positions. Each pole word had to survive step&nbsp;I; the ones that didn't are listed in the survey below.</p>
+  <aside class="note">N.B. the name rule also struck <b>war, young, universe, soldier, city, dark</b>. They are capitalised too often (Civil War, Young Avengers, Marvel Universe&hellip;), so no bearing of ours can use them.</aside>
+</section>
+
+<!-- ============ III. the chart ============ -->
+<section class="leg" id="chart-leg">
+  <h2><span class="legno">Leg III</span>The chart</h2>
+  <p>East&ndash;west is <b>born &harr; made</b>, north&ndash;south is <b>street &harr; space</b>. The two bearings share almost nothing (&rho;&nbsp;=&nbsp;<span data-n="meta.map_xy_rho" data-d="2">0.03</span>), so the chart really does use both of its dimensions. Hover or tap a character to see the words pulling it in each direction. The dotted route walks from the centre of the map, first east or west, then north or south.</p>
+  <figure class="wide">
+    <div class="plate">
+      <div class="controls">
+        <label>Find a character <input id="find" type="search" list="names" placeholder="Storm, Hulk, Silk&hellip;" autocomplete="off"></label>
+        <span class="seg" role="group" aria-label="North-south bearing">
+          <button type="button" id="bear-real" aria-pressed="true">street &harr; space</button>
+          <button type="button" id="bear-mirage" aria-pressed="false">hero &harr; villain (mirage)</button>
+        </span>
+        <datalist id="names"></datalist>
+      </div>
+      <div id="chart" role="img" aria-label="Scatter chart of 303 Marvel characters on two word-vector bearings: born versus made, and street versus space"></div>
+      <div class="key" aria-hidden="true">
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#5a4630" fill-opacity=".55" stroke="#2b1d0e" stroke-width=".8"/></svg>a character (size = Wikipedia in-links)</span>
+        <span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="rgba(143,45,20,.25)" stroke="#8f2d14" stroke-width="2"/></svg>lead paragraph calls them a mutant (<span data-n="mutant.label_pages">22</span>)</span>
+        <span><svg width="34" height="10"><path d="M2 5h30" stroke="#8f2d14" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>route from the centre</span>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+    </div>
+    <figcaption><b>Figure 1.</b> All <span data-n="meta.pages">303</span> characters, placed by our own PPMI vectors. The coordinates are z-scores, so &ldquo;2&nbsp;E&rdquo; means two standard deviations more &ldquo;born&rdquo; than the average page. Switch the north&ndash;south bearing to <i>hero&nbsp;&harr; villain</i> to see the mirage drawn as if it were land.</figcaption>
+  </figure>
+  <div class="note-pair wide">
+  <aside class="note">The red rings crowd the east. <b>Wolverine</b> is the exception that proves the instrument: he sits almost on the meridian (<span data-c="wolverine.x" data-d="2">0.10</span>). His page says mutant <span data-c="wolverine.mutant">12</span>&times; and Weapon&nbsp;X <span data-c="wolverine.weapon_x">17</span>&times;. Born, then remade.</aside>
+  <aside class="note">North-east: Jean Grey, Rachel Summers and the Phoenix Force they carry. Mutant and cosmic at once.</aside>
+  </div>
+</section>
+
+<!-- ============ IV. walking to the edges ============ -->
+<section class="leg" id="ends">
+  <h2><span class="legno">Leg IV</span>Walking to the edges</h2>
+  <p>A bearing is only as good as what sits at its ends. Below are the three characters furthest out in each direction, the fingerprint words that pull them there, and the first sentence on their page that uses the strongest of those words, quoted exactly as it stands in the corpus.</p>
+  <div class="ends wide" id="end-cards"></div>
+  <p>Eleven of the twelve hold up on reading. The weak one is <b>Silk</b>. Her strongest &ldquo;street&rdquo; word is <i>gang</i>, and the line it comes from is a supporting-cast list about the Black Cat's gang, not about Silk. We leave her on the map and flag her here.</p>
+  <h3>A ground truth for the born end</h3>
+  <p>One end of one bearing has a label we can check without any vectors: <span data-n="mutant.label_pages">22</span> pages use the lower-case word <i>mutant</i> in their lead paragraph. Pick one of those pages and one other page at random, and the first lies further east <span data-n="mutant.ppmi" data-d="2">0.96</span> of the time (AUC). Part of that is circular, since <i>mutant</i> is a pole word and also sits in those fingerprints. So we hid every pole word from every fingerprint and placed the characters again. The AUC drops to <span data-n="mutant.ppmi_hidden" data-d="2">0.78</span>, still well above a coin flip&rsquo;s 0.5: the bearing finds mutants through words like <i>telepathic</i>, <i>subspecies</i> and <i>humans</i> as well.</p>
+  <aside class="note">The first label we tried was case-blind and found <span data-n="mutant.naive_pages">27</span> &ldquo;mutants&rdquo;. Five of them only mention the comic <b>New Mutants</b>. Title &ne; species.</aside>
+</section>
+
+<!-- ============ V. the survey ============ -->
+<section class="leg" id="survey-leg">
+  <h2><span class="legno">Leg V</span>Which bearings are real?</h2>
+  <p>To tell coastline from mirage, we split each pole's word list in half at random, <span data-n="meta.splits">200</span> times, and drew the map twice, once from each half. If a bearing means something, both halves should put the characters in the same order. To see what &ldquo;same order&rdquo; looks like by chance, we did the same for <span data-n="meta.null_axes">200</span> bearings made of random words. That gives the <b>sea of noise</b>: from <span data-n="null.split_half.0" data-d="2">−0.24</span> to <span data-n="null.split_half.2" data-d="2">0.30</span> (5&ndash;95%).</p>
+  <figure class="wide">
+    <div class="plate">
+      <div class="plate-title">A survey of eight bearings</div>
+      <div id="survey" role="img" aria-label="Dot chart: split-half agreement and agreement with GloVe for eight candidate bearings, against bands for random-word bearings"></div>
+    </div>
+    <figcaption><b>Figure 2.</b> Left: how well the two halves of each word list agree (Spearman &rho;). The dot is the median over <span data-n="meta.splits">200</span> random splits, and the whisker runs from the 5th to the 95th percentile. Right: agreement with a second instrument, GloVe (trained on Wikipedia and newswire, never on our pages). The shaded bands show the same two measurements for <span data-n="meta.null_axes">200</span> random-word bearings. A dot is filled when it clears the band in its own panel; red marks the two bearings on our chart.</figcaption>
+  </figure>
+  <p>The second instrument needs its own band. GloVe and our vectors read the same 50-word fingerprints, so even random bearings agree at &rho;&nbsp;&asymp;&nbsp;<span data-n="null.agreement.1" data-d="2">0.34</span>. <i>Street &harr; space</i> clears that band (<span data-n="axes.space_street.glove_agreement" data-d="2">0.66</span>). <i>Born &harr; made</i> does not (<span data-n="axes.born_made.glove_agreement" data-d="2">0.49</span>), and the mutant label tells us which instrument to believe. GloVe places the <span data-n="mutant.label_pages">22</span> mutants with AUC <span data-n="mutant.glove" data-d="2">0.68</span>, and with the pole words hidden only <span data-n="mutant.glove_hidden" data-d="2">0.52</span>. In our vectors, <i>mutant</i>'s nearest words are <i id="nb-ppmi">mutants, powers, later, human, abilities</i>. In GloVe they are <i id="nb-glove">mutants, mutated, ninja, superhero, cyborg</i>: a generic comic-book word (we suspect the ninja is a Turtle). Six billion words of news know a different mutant from Marvel's. Our 700 thousand know Marvel's.</p>
+  <p>Two more bearings pass the left test, and we still left them off the chart. <i>Myth &harr; machine</i> (<span data-n="axes.myth_machine.split_half" data-d="2">0.70</span>) is half the same map as born &harr; made (&rho;&nbsp;=&nbsp;<span data-n="overlap.myth_machine.x" data-d="2">0.47</span> between them). <i>Comedy &harr; grim</i> (<span data-n="axes.comedy_grim.split_half" data-d="2">0.71</span>) is reliable, but reliable is not the same as right. Its first four are genuinely comic (Super Rabbit, Patsy Walker, Deadpool, Captain Ultra). After them, the pull comes from <i>grade</i>, <i>list</i> and <i>spot</i>, the vocabulary of review sections: &ldquo;Marvel #1 a grade of A&minus;&rdquo;. Jessica Jones' <i>spot</i> is the title <i>Blind Spot</i>.</p>
+  <aside class="note">Agreement between two instruments is cheap when both look through the same 50 words. Always draw the band.</aside>
+</section>
+
+<!-- ============ VI. the mirage ============ -->
+<section class="leg" id="mirage">
+  <h2><span class="legno">Leg VI</span>Here be monsters: <i>hero &harr; villain</i></h2>
+  <p>It is the first bearing anyone would draw. Its words were <i>hero, heroes, heroic, superhero, rescue, save, protect, saved</i> against <i>villain, villains, evil, criminal, enemy, kill, killed, murder</i>. Drawn on the chart, it spreads the characters as confidently as any other bearing. But its two halves agree at only <span data-n="axes.hero_villain.split_half" data-d="2">0.12</span>, inside the sea of noise. GloVe's halves agree at <span data-n="axes.hero_villain.glove_split_half" data-d="2">0.04</span>. Change the window or the fingerprint size and the characters reshuffle (&rho; as low as <span data-n="summary.hero_villain.sens_rho_min" data-d="2">0.60</span> against our default; the charted bearings never drop below <span data-n="summary.born_made.sens_rho_min" data-d="2">0.77</span>).</p>
+  <p>The ends show why:</p>
+  <div class="ends wide" id="mirage-cards"></div>
+  <p>The &ldquo;hero&rdquo; end is the same sentence three times. It is Wikipedia's opening template, and the pull word is <i>superhero</i>. The <span data-n="template.pages">95</span> pages whose first sentence calls the character &ldquo;a superhero&rdquo; sit further toward the hero end than the rest (AUC <span data-n="template.hero_villain" data-d="2">0.62</span>: a random template page outranks a random other page 62% of the time). Neither charted bearing cares about that template (<span data-n="template.born_made" data-d="2">0.47</span> and <span data-n="template.space_street" data-d="2">0.47</span>). The villain end is half right: Radioactive Man and Abomination did start as villains. But Radioactive Man is pulled by <i>evil</i> from the team name <i>Masters of Evil</i>, and Frog-Man is there because his costume was &ldquo;borrowed from a previously existing villain&rdquo;.</p>
+  <p>The deeper reason is the corpus. Every page is in Wikipedia's <i>Marvel Comics superheroes</i> category, and every page describes fights with villains. <i>Hero</i> and <i>villain</i> both occur everywhere, so there is no contrast for a bearing to find. The two other bearings we gave up on, <i>young &harr; old</i> and <i>team &harr; solo</i>, failed the same test (<span data-n="axes.young_old.split_half" data-d="2">0.08</span>, <span data-n="axes.team_solo.split_half" data-d="2">0.14</span>), and so did the class axis from Kozlowski et al.'s <i>Geometry of Culture</i>, <i>rich &harr; poor</i> (<span data-n="axes.rich_poor.split_half" data-d="2">0.21</span>).</p>
+  <aside class="note">Here the map is drawn with full confidence and nothing underneath it. The cosine never warned us. Only the split did.</aside>
+</section>
+
+<!-- ============ VII. how we checked ============ -->
+<section class="leg" id="checks">
+  <h2><span class="legno">Leg VII</span>How we checked</h2>
+  <p>The numbers above come from <code>build_atlas.py</code>. A second script, <a href="https://github.com/Neismo/02805-SocialGraphs/blob/master/scripts/week6/check_atlas.py"><code>check_atlas.py</code></a>, re-derives the headline ones a different way. It uses plain loops over the raw text where the first script uses sparse matrices, and a different library function where it can. It imports nothing from the first script.</p>
+  <div class="checks">
+    <h3>Field notes</h3>
+    <ol>
+      <li><span><b>One PPMI cell, by hand.</b> We recounted PPMI(<i>gamma</i>, <i>radiation</i>) pair by pair with a plain dictionary: <span data-c="ppmi_cell.count">13</span> co-occurrences, <span data-c="ppmi_cell.ppmi" data-d="2">6.58</span> bits. It matches the sparse matrix exactly.</span></li>
+      <li><span><b>One TF-IDF weight, by regex.</b> <i>Serum</i> on Isaiah Bradley's page: <span data-c="tfidf.count">5</span> uses in <span data-c="tfidf.length">1,998</span> tokens, on <span data-c="tfidf.df">25</span> of 303 pages, gives <span data-c="tfidf.value" data-d="4">0.0062</span>. Identical.</span></li>
+      <li><span><b>One position, end to end.</b> We rebuilt Emma Frost's cosine with born &harr; made from scratch: our own fingerprint, our own PPMI rows, and scikit-learn's <code>cosine_similarity</code>. Result <span data-c="position.value" data-d="3">0.208</span>, with the same 50 fingerprint words. Identical.</span></li>
+      <li><span><b>The AUC, a second way.</b> We recomputed it as a Mann&ndash;Whitney U (scipy) on a label we re-derived from the text: <span data-c="mutant_auc.value" data-d="3">0.955</span>, equal up to the rounding of the stored positions.</span></li>
+      <li class="flag"><span><b>The label, read by eye.</b> <span data-c="label_by_eye.confirmed">21</span> of the <span data-c="label_by_eye.pages">22</span> lead sentences say the character is a mutant. <b>G.&nbsp;W.&nbsp;Bridge</b> doesn't. He is a human S.H.I.E.L.D. liaison on &ldquo;mutant affairs&rdquo;. We kept the rule as it is and report the miss instead of patching it.</span></li>
+      <li class="flag"><span><b>Pole words, read in context.</b> <i>Stars</i> means &ldquo;stars in&hellip;&rdquo; <span data-c="doubtful.stars.other_sense">19</span> of <span data-c="doubtful.stars.uses">36</span> times. <i>Birth</i> is childbirth <span data-c="doubtful.birth.other_sense">20</span>/<span data-c="doubtful.birth.uses">57</span>, and <i>Evolution</i> is a TV title <span data-c="doubtful.evolution.other_sense">11</span>/<span data-c="doubtful.evolution.uses">28</span>. Striking them moves the positions only to &rho;&nbsp;=&nbsp;<span data-n="without_doubtful.born_made.rho" data-d="2">0.96</span> and <span data-n="without_doubtful.space_street.rho" data-d="2">0.99</span>, and no single word moves either bearing below <span data-n="summary.born_made.drop_one_min" data-d="2">0.97</span>. We kept the lists exactly as first written.</span></li>
+      <li><span><b>Other settings.</b> With windows of 2, 5 or 10 and fingerprints of 25, 50 or 100 words, the split-half agreement stays between <span data-n="summary.born_made.sens_min" data-d="2">0.35</span> and <span data-n="summary.born_made.sens_max" data-d="2">0.54</span> for born &harr; made and between <span data-n="summary.space_street.sens_min" data-d="2">0.41</span> and <span data-n="summary.space_street.sens_max" data-d="2">0.67</span> for street &harr; space. Hero &harr; villain never gets above <span data-n="summary.hero_villain.sens_max" data-d="2">0.18</span>.</span></li>
+      <li><span><b>Every quote.</b> All <span data-c="quotes.n">26</span> quoted sentences on this page were found verbatim in the page text.</span></li>
+      <li><span><b>Every number in this text</b> is compared with the JSON the scripts wrote, so the prose cannot drift from the data.</span></li>
+    </ol>
+  </div>
+  <aside class="note">The catch is worth more than the clean story: one mislabelled liaison, five comic titles, and a word that mostly means &ldquo;guest stars in&rdquo;.</aside>
+</section>
+
+<!-- ============ VIII. terra incognita ============ -->
+<section class="leg" id="terra">
+  <h2><span class="legno">Leg VIII</span>Terra incognita</h2>
+  <div class="terra">
+    <p><b>The limitation that matters most:</b> only one end of one bearing has a label. The mutants on the born end were checked against <span data-n="mutant.label_pages">22</span> lead sentences. The made end, and both ends of street &harr; space, rest on internal consistency, a second instrument, and the three pages we read at each end. A &ldquo;made&rdquo; label (serum, radiation, accident) would need a person to read the origin story on all 303 pages. We didn't do that.</p>
+    <p>And what the method cannot see at all:</p>
+    <ul>
+      <li><b>The comics.</b> This is a map of how Wikipedia writes, not of what happens in the stories. A long page that tells two origin stories, like Wolverine's, lands in the middle.</li>
+      <li><b>Capitals.</b> The vectors fold case, so <i>New Mutants</i> the comic and <i>mutants</i> the species become one token, and so do <i>Masters of Evil</i> and <i>evil</i>. Only the label is case-aware.</li>
+      <li><b>Absolute positions.</b> Z-scores are relative to this roster. &ldquo;Far east&rdquo; means &ldquo;more mutant than the average Marvel superhero page&rdquo;, not mutant in any absolute sense.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="fin">Finis.</span>
+  Reproduce: put <code>marvel_pages.zip</code> in <code>data/</code>, then run <code>uv run scripts/week6/build_atlas.py</code> (it downloads GloVe, 128&nbsp;MB, into <code>data/</code> on first run) and <code>uv run scripts/week6/check_atlas.py</code>. Seed <span data-n="meta.seed">0</span> throughout.<br>
+  <a href="../index.html">&larr; Back to the hub</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="atlas.js"></script>
+</body>
+</html>
